@@ -103,16 +103,41 @@ Simple cartoon illustration of <OBJETO>, bold thick black outlines, flat vibrant
 ```
 Revisa la portada antes de usarla: Gemini se equivoca con números y letras (p. ej. dorsales repetidos).
 
-## Texto del post (IG + TikTok)
+## Texto del post (IG + TikTok) — obligatorio en cada vídeo
+Cada vídeo lleva su descripción y sus hashtags en `posts.json` (o en la respuesta). Nunca uses un texto genérico.
+
+**Descripción** (3–5 líneas cortas, de 150 a 300 caracteres):
+1. **Gancho curioso** en la primera línea, que es lo único que se ve sin pulsar "más": un dato sorprendente o una
+   pregunta que pique, NO el título del vídeo repetido. Ejemplo: "En 1870 había partidos de 20 contra 20 😳".
+2. **Un dato extra que NO sale en el vídeo**, para premiar al que lee (y contrastado igual que el resto).
+3. **Pregunta para comentar**, concreta y fácil de contestar: "¿Con cuántos jugadores crees que se suspende un
+   partido? 👇". Los comentarios empujan el vídeo más que los likes.
+4. Palabras clave en lenguaje natural, como las buscaría la gente ("por qué se juega con 11 jugadores", "historia del
+   fútbol"). TikTok e Instagram usan el texto como buscador, así que no puede ser solo emojis.
+5. Firma: "Soy Tikitaka ⚽ y cada día te cuento una".
+
+**Hashtags** (6–8; en TikTok van en el texto, en Instagram al final):
+- 2 del nicho (siempre): `#futbol` `#curiosidadesdelfutbol`
+- 2–3 del tema concreto, que es lo que la gente busca: el reglamento, el objeto, el torneo, el país o el equipo del dato
+  (`#reglasdelfutbol` `#mundial` `#balondeoro` `#laliga`…). Si sale un club o una selección, su hashtag (solo el
+  nombre, sin usar su escudo en el vídeo).
+- 1–2 de actualidad: antes de cada tanda, busca en la web qué está sonando esa semana en el fútbol español
+  (partido grande, fichaje, torneo) y, si el vídeo tiene relación real, añade ese hashtag. Si no la tiene, no lo metas:
+  un hashtag sin relación hace que el vídeo llegue a gente a la que no le interesa y lo hunde.
+- 1 de formato: `#sabiasque` o `#datoscuriosos`. En TikTok añade `#fyp` o `#parati`; en Instagram, `#reels`.
+- No repitas exactamente el mismo bloque en todos los vídeos: varía los del tema y los de actualidad.
+
+Plantilla:
 ```
-<Gancho en 1 línea con emoji> ⚽
-<2–3 líneas con el dato clave, sin contar todo>
-¿Lo sabías? Cuéntamelo en comentarios 👇
-#futbol #curiosidadesdelfutbol #sabiasque #historiadelfutbol #<tema1> #<tema2> #futbolespañol #reels
+<Gancho curioso> 😳
+<Dato extra que no sale en el vídeo>
+<Pregunta concreta> 👇
+Soy Tikitaka ⚽ y cada día te cuento una
+#futbol #curiosidadesdelfutbol #<tema1> #<tema2> #<actualidad> #sabiasque #fyp
 ```
-De 5 a 8 hashtags: 2–3 amplios (#futbol, #sabiasque), 3–4 del tema concreto y 1 de formato.
-En TikTok añade #fyp. Los hashtags ayudan a clasificar el vídeo, pero lo que lo mete en el
-"Para ti" es la retención de los 3 primeros segundos: el gancho manda.
+En `posts.json` guarda `text` (descripción + hashtags) y `tiktokTitle` (título corto de 3–6 palabras con un emoji).
+Nota honesta: los hashtags ayudan a que la plataforma clasifique el vídeo; lo que de verdad lo mete en el "Para ti"
+es que la gente lo vea entero y comente. El gancho de los primeros 2 segundos es lo que más manda.
 
 ## Temas pendientes (ideas, sin verificar)
 Balón blanco y negro · El campo no mide siempre lo mismo · Portería de 7,32 m · Origen del fuera
