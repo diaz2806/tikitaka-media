@@ -1,0 +1,129 @@
+---
+name: futbol-curiosidades-video
+description: Crea los vídeos verticales de curiosidades de fútbol de Alberto con la mascota balón (voz IA, música y animación) a partir de un tema, más el texto del post con hashtags. Úsala cuando pida un vídeo, una tanda de vídeos o el post de la cuenta de curiosidades de fútbol.
+---
+
+# Vídeos de curiosidades de fútbol — Tikitaka (@tikitakadatos)
+
+Cuenta: **@tikitakadatos** en Instagram y TikTok. La mascota balón se llama **Tikitaka**.
+Publicación automática vía Metricool (marca blogId `8852471`, zona Europe/Madrid) y vídeos alojados
+en el repo público GitHub `diaz2806/tikitaka-media` (carpeta `videos/`).
+
+Formato: Reel/TikTok vertical 1080x1920, 30 fps, 30–45 s. Fondo de rayos que gira, títulos gruesos
+con contorno negro y sombra roja, subtítulos en cajas oscuras, la mascota balón que hace "pop",
+voz IA aguda y animada, música de marimba muy baja y sonidos de pop en cada elemento.
+Referencia completa: `examples/por-que-11/` (spec.json + imágenes).
+
+## Requisitos
+- La voz (Piper, `es_ES-davefx-medium`, licencia CC0) se descarga de huggingface.co en la primera
+  ejecución, a `~/.cache/piper-voices`. Si la descarga falla con 403, dile al usuario que en
+  claude.ai > Ajustes > Capacidades > "Sitios web permitidos" > Gestionar añada `huggingface.co`,
+  `*.huggingface.co` y `*.hf.co`.
+- `piper-tts` se instala solo. También hacen falta ffmpeg, numpy, opencv-python y Pillow.
+
+## Flujo para cada vídeo
+1. **Datos**: busca el tema en la web (fuentes oficiales primero: IFAB/FIFA o hemerotecas) y
+   contrasta cada cifra o fecha con al menos 2 fuentes. Lo que sea teoría se dice como teoría
+   ("nadie lo sabe al 100%"). La bio de la cuenta promete "datos contrastados": nunca inventes nada.
+2. **Guion**: 6–8 escenas. Gancho con la pregunta (portada), contexto, giro o dato sorprendente,
+   cierre con la voz "¡Soy Tikitaka! Síguenos para más curiosidades". Cada escena lleva una frase de voz de
+   2 a 6 s. En la voz, escribe los números con letras ("mil ochocientos noventa y siete",
+   "once") para que Piper no los lea mal; en pantalla van en cifras.
+3. **Portada automática (por defecto)**: la primera escena es
+   `{"autocover": "¿Pregunta?", "badge": "11", "pose": "point", "min_dur": 2.6, "voice": "..."}`
+   (pregunta enorme, Tikitaka señalando, chapa opcional, "¿LO SABÍAS?" y @tikitakadatos). No
+   hace falta Gemini. Solo si el usuario quiere una portada especial, dale el prompt de Gemini
+   y usa `{"cover": "cover.jpg"}`. Las ilustraciones sencillas se dibujan con Pillow, como
+   `cricket.png` y `marcador.png` del ejemplo.
+4. **Spec**: crea una carpeta de trabajo por vídeo con `spec.json` y sus imágenes (copia el
+   ejemplo y adáptalo).
+5. **Revisar sin renderizar**: `python3 scripts/make_video.py spec.json out.mp4 --stills`, junta
+   los fotogramas de `stills/` en una cuadrícula y míralos (textos que se salen, solapes).
+6. **Render**: `python3 scripts/make_video.py spec.json "Titulo del video.mp4"` (unos 45 s por
+   vídeo). Comprueba 1–2 fotogramas con ffmpeg `-ss`. Envía el mp4 con el texto del post.
+7. **Tandas**: si pide varios vídeos, investiga todos, escribe todos los specs y renderízalos
+   seguidos, para gastar menos mensajes.
+8. **Publicar** (si el usuario lo pide, o si es una tanda para programar):
+   - Clona `diaz2806/tikitaka-media` (pide acceso con add_repo, access push), copia el mp4 a
+     `videos/AAAA-MM-DD-slug.mp4`, haz commit y push a main. URL pública:
+     `https://raw.githubusercontent.com/diaz2806/tikitaka-media/main/videos/<archivo>`.
+   - Metricool `createScheduledPost` con blogId `8852471`, un post por vídeo, uno al día a las
+     19:30 (Europe/Madrid), en las redes instagram + tiktok. Campos que funcionan:
+     `media: [url]`, `videoCoverMilliseconds: 600`, `text` (el texto del post),
+     `instagramData: {type: "REEL", showReelOnFeed: true, isAiGenerated: true}`,
+     `tiktokData: {title: "<título corto>", privacyOption: "PUBLIC_TO_EVERYONE", isAigc: true, autoAddMusic: false}`.
+     El `title` de TikTok es OBLIGATORIO. Antes de elegir fechas, mira `getScheduledPosts` para
+     no repetir día.
+   - Comprueba el estado con `getScheduledPosts` y pásale al usuario el `plannerUrl`.
+
+## Formato de spec.json
+```json
+{"music": "a", "music_vol": 0.11,
+ "scenes": [
+   {"autocover": "¿Pregunta gancho?", "badge": "11", "min_dur": 2.6, "voice": "¿Pregunta gancho?"},
+   {"bg": "blue", "min_dur": 5.0, "voice": "Frase que dice la voz.",
+    "elements": [ {"type": "title", ...}, {"type": "mascot", ...} ]}
+ ]}
+```
+- `music`: "a" (marimba alegre, la elegida), "b" (ukelele) o "none". `music_vol`: 0.11 por defecto.
+- La duración de cada escena es `max(min_dur, duración de la voz + 0.8 s)`.
+- `bg`: green | blue | orange | purple | red. Alterna los colores entre escenas.
+- Todos los elementos aceptan `t` (segundo de la escena en que aparecen con pop), `x` e `y`
+  (centro en px; ancho 1080, alto 1920) y `wobble` (grados de balanceo).
+
+| type | campos | notas |
+|---|---|---|
+| title | text, size (90–160), color, color2 (alterna por líneas), maxw | MAYÚSCULAS, se parte solo en líneas. Arriba: y≈220–330 |
+| badge | text, size | chapa amarilla redonda para años o cifras ("1897", "11") |
+| caption | text, size (62) | se pone en mayúsculas; caja oscura, y≈1030–1220 |
+| pill | text, size, bg (red/yellow), fg | etiqueta tipo "¿LO SABÍAS?" o un dato extra |
+| image | path, h, cutout (true quita el fondo blanco) | ilustraciones de Gemini o PNG propios |
+| icons | count, cols, colors, stagger, spacing | muñequitos de jugadores que van apareciendo |
+| mascot | pose, x, y (base de los pies, ≈1800–1880), h (450–760), flip, enter ("run") | poses: wave, point, think, shock, run |
+
+Reglas de maquetación: el título arriba, la mascota abajo (el tercio inferior es suyo) y el
+caption entre los dos. Que no se solapen: deja 30 px o más entre las cajas. Un mensaje por escena.
+
+## Estilo y límites
+- Mascota: Tikitaka, siempre el balón con cara y zapatillas rojas (`assets/mascot/`). Si hacen falta poses
+  nuevas, el usuario se las pide a Gemini con la imagen de referencia, y se recortan con `cutout`.
+- Copyright: nada de imágenes de partidos, escudos de clubes, logos de competiciones ni fotos de
+  jugadores. Todo ilustrado. Sí se pueden usar banderas y nombres.
+- Tono: cercano, de España, con exclamaciones, sin tecnicismos. Primera frase = pregunta.
+
+## Prompts para Gemini
+Pide siempre subir la imagen de la mascota y hacerlo en el mismo chat de Gemini.
+**Portada**:
+```
+Vertical 9:16 social media cover. Dark green background with radial light rays from the center and a subtle soccer pitch texture. At the top, huge bold 3D cartoon text in Spanish: "<TÍTULO>" in white and yellow with thick black outline. In the center, a simple illustration of <ELEMENTO>. Bottom left, this mascot character pointing at the illustration. Small red rounded label: "¿LO SABÍAS?". Bold, high contrast, YouTube Shorts thumbnail style.
+```
+**Ilustración suelta** (para `image` con `cutout: true`):
+```
+Simple cartoon illustration of <OBJETO>, bold thick black outlines, flat vibrant colors, sticker style, pure white background, no text.
+```
+Revisa la portada antes de usarla: Gemini se equivoca con números y letras (p. ej. dorsales repetidos).
+
+## Texto del post (IG + TikTok)
+```
+<Gancho en 1 línea con emoji> ⚽
+<2–3 líneas con el dato clave, sin contar todo>
+¿Lo sabías? Cuéntamelo en comentarios 👇
+#futbol #curiosidadesdelfutbol #sabiasque #historiadelfutbol #<tema1> #<tema2> #futbolespañol #reels
+```
+De 5 a 8 hashtags: 2–3 amplios (#futbol, #sabiasque), 3–4 del tema concreto y 1 de formato.
+En TikTok añade #fyp. Los hashtags ayudan a clasificar el vídeo, pero lo que lo mete en el
+"Para ti" es la retención de los 3 primeros segundos: el gancho manda.
+
+## Temas pendientes (ideas, sin verificar)
+Balón blanco y negro · El campo no mide siempre lo mismo · Portería de 7,32 m · Origen del fuera
+de juego · Cambio de campo en el descanso · Si revienta el balón · Portero que marca de saque de
+puerta · Por qué el portero viste distinto · Tarjetas y el semáforo · Gol directo de saque de banda ·
+Balón de 32 paneles · Mínimo de jugadores · Desde cuándo hay dorsales · El penalti lo inventó un
+portero · Franjas del césped · Spray del árbitro · Km que corre un jugador · Por qué 90 minutos ·
+Tiempo añadido · Autogol de saque de banda.
+Hechos: "¿Por qué son 11 jugadores?" (ejemplo; programado el 14-12-2026).
+
+## Automatización
+`make_video.py` es un CLI sin interacción (spec.json → mp4). Un agente o un pipeline puede
+generar specs, llamarlo en bucle, hacer push al repo de media y programar con Metricool, sin
+ningún paso manual (la portada es automática).

@@ -1,0 +1,325 @@
+#!/usr/bin/env python3
+"""Motor de vídeos verticales (1080x1920, 30 fps) con la mascota balón.
+
+Uso:
+    python3 make_video.py spec.json salida.mp4 [--stills]
+
+--stills  solo guarda un fotograma por escena (stills/) para revisar sin renderizar.
+Las rutas relativas del spec se resuelven desde la carpeta del spec.
+Ver SKILL.md para el formato del spec.
+"""
+import sys, os, json, math, random, subprocess, wave, shutil
+import numpy as np, cv2
+from PIL import Image, ImageDraw, ImageFont
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)
+sys.path.insert(0, HERE)
+from music import style_a, style_b, master, SR
+
+W, H, FPS = 1080, 1920, 30
+FT = os.path.join(ROOT, 'assets/fonts/LuckiestGuy-Regular.ttf')
+MASCOT_DIR = os.path.join(ROOT, 'assets/mascot')
+VOICE_DIR = os.path.expanduser('~/.cache/piper-voices')
+VOICE = 'es_ES-davefx-medium'
+VOICE_URL = 'https://huggingface.co/rhasspy/piper-voices/resolve/main/es/es_ES/davefx/medium/'
+
+COLORS = {'white': (255,255,255), 'yellow': (255,215,40), 'red': (220,30,40), 'blue': (40,90,220),
+          'green': (40,160,60), 'black': (20,20,20), 'orange': (250,140,20)}
+def col(c): return tuple(c) if isinstance(c, (list, tuple)) else COLORS.get(c, (255,255,255))
+
+PAL = {'green': ((18,110,40),(70,170,60)), 'blue': ((18,40,120),(50,100,200)),
+       'orange': ((190,70,10),(250,150,30)), 'purple': ((60,20,120),(130,60,200)),
+       'red': ((140,15,25),(220,60,50))}
+
+def ease_back(x):
+    x = max(0, min(1, x)); c1, c3 = 1.70158, 2.70158
+    return 1 + c3*(x-1)**3 + c1*(x-1)**2
+def ease_out(x):
+    x = max(0, min(1, x)); return 1-(1-x)**3
+def font(s): return ImageFont.truetype(FT, s)
+
+_cache = {}
+def cached(key, fn):
+    if key not in _cache: _cache[key] = fn()
+    return _cache[key]
+
+# ---------------- fondo ----------------
+def rays_img(pal):
+    def mk():
+        D = 2400; dark, light = PAL[pal]
+        im = Image.new('RGB', (D, D), dark); d = ImageDraw.Draw(im); c = D/2; n = 24
+        for i in range(0, n, 2):
+            a0, a1 = 2*math.pi*i/n, 2*math.pi*(i+1)/n
+            d.polygon([(c,c),(c+D*math.cos(a0),c+D*math.sin(a0)),(c+D*math.cos(a1),c+D*math.sin(a1))], fill=light)
+        a = np.array(im); yy, xx = np.mgrid[0:D, 0:D]
+        r = np.sqrt((xx-c)**2+(yy-c)**2)/(D/2)
+        k = np.clip(1.25-0.75*r, 0.35, 1.2)[..., None]
+        return np.clip(a*k, 0, 255).astype(np.uint8)
+    return cached(('rays', pal), mk)
+def bg(pal, t, cy=900):
+    a = rays_img(pal); D = a.shape[0]
+    M = cv2.getRotationMatrix2D((D/2, D/2), t*6, 1.0)
+    M[0,2] += W/2 - D/2; M[1,2] += cy - D/2
+    return Image.fromarray(cv2.warpAffine(a, M, (W, H))).convert('RGBA')
+
+# ---------------- piezas ----------------
+def text_block(txt, size, fill, fill2=None, maxw=980, shadow=(160,20,30), stroke=10):
+    def mk():
+        f = font(size); lines = []
+        for para in txt.split('\n'):
+            cur = ''
+            for w_ in para.split():
+                test = (cur+' '+w_).strip()
+                if f.getlength(test) + 2*stroke > maxw and cur: lines.append(cur); cur = w_
+                else: cur = test
+            lines.append(cur)
+        lh = int(size*1.05)
+        bw = int(max(f.getlength(l) for l in lines)) + 4*stroke + 20
+        bh = lh*len(lines) + 4*stroke + 30
+        im = Image.new('RGBA', (bw, bh)); d = ImageDraw.Draw(im)
+        for i, l in enumerate(lines):
+            x = (bw - f.getlength(l))/2; y = 2*stroke + i*lh
+            c = fill if (fill2 is None or i % 2 == 0) else fill2
+            if shadow: d.text((x+7, y+9), l, font=f, fill=shadow, stroke_width=stroke, stroke_fill=shadow)
+            d.text((x, y), l, font=f, fill=c, stroke_width=stroke, stroke_fill=(15,15,15))
+        return im
+    return cached(('txt', txt, size, fill, fill2, maxw, shadow, stroke), mk)
+
+def paste_scaled(canvas, im, cx, cy, s, rot=0, alpha=1.0):
+    if s <= 0.01 or alpha <= 0: return
+    t = im.resize((max(1,int(im.width*s)), max(1,int(im.height*s))), Image.BILINEAR)
+    if rot: t = t.rotate(rot, resample=Image.BILINEAR, expand=True)
+    if alpha < 1: t.putalpha(t.getchannel('A').point(lambda v: int(v*alpha)))
+    canvas.alpha_composite(t, (int(cx - t.width/2), int(cy - t.height/2)))
+
+def pop(canvas, im, cx, cy, t, t0, dur=0.35, rot=0):
+    if t >= t0: paste_scaled(canvas, im, cx, cy, ease_back((t-t0)/dur), rot)
+
+def pill(txt, size, bgc, fg):
+    def mk():
+        f = font(size); pw, ph = int(f.getlength(txt) + size*1.4), int(size*1.6)
+        im = Image.new('RGBA', (pw+16, ph+20)); d = ImageDraw.Draw(im)
+        d.rounded_rectangle((8, 14, pw+8, ph+14), radius=ph//3, fill=(20,20,20))
+        d.rounded_rectangle((4, 4, pw+4, ph+4), radius=ph//3, fill=bgc, outline=(255,255,255), width=6)
+        d.text((4+pw/2, 4+ph/2+size*0.06), txt, font=f, fill=fg, anchor='mm')
+        return im
+    return cached(('pill', txt, size, bgc, fg), mk)
+
+def badge(txt, size=170, c=(255,200,30)):
+    def mk():
+        r = int(size*1.25); im = Image.new('RGBA', (2*r+40, 2*r+40)); d = ImageDraw.Draw(im); cc = r+20
+        d.ellipse((cc-r+10, cc-r+16, cc+r+10, cc+r+16), fill=(20,20,20))
+        d.ellipse((cc-r, cc-r, cc+r, cc+r), fill=c, outline=(20,20,20), width=12)
+        d.ellipse((cc-r+28, cc-r+28, cc+r-28, cc+r-28), outline=(255,235,140), width=8)
+        d.text((cc, cc+size*0.08), txt, font=font(size), fill=(255,255,255), anchor='mm', stroke_width=9, stroke_fill=(20,20,20))
+        return im
+    return cached(('badge', txt, size, c), mk)
+
+def player_icon(c, size=78):
+    def mk():
+        s = size; im = Image.new('RGBA', (s, int(s*1.5))); d = ImageDraw.Draw(im)
+        d.ellipse((s*0.3, 0, s*0.7, s*0.4), fill=(240,200,160), outline=(20,20,20), width=4)
+        d.rounded_rectangle((s*0.12, s*0.42, s*0.88, s*1.1), radius=int(s*0.15), fill=c, outline=(20,20,20), width=4)
+        d.rectangle((s*0.25, s*1.1, s*0.75, s*1.45), fill=(255,255,255), outline=(20,20,20), width=4)
+        return im
+    return cached(('pl', c, size), mk)
+
+def cutout(path):
+    """Quita el fondo blanco/gris claro conectado al borde (para imágenes de Gemini)."""
+    a = np.array(Image.open(path).convert('RGB')); g = cv2.cvtColor(a, cv2.COLOR_RGB2GRAY)
+    bright = (g > 225).astype(np.uint8)
+    n, lab = cv2.connectedComponents(bright, connectivity=4)
+    border = set(np.unique(np.concatenate([lab[0], lab[-1], lab[:,0], lab[:,-1]]))) - {0}
+    alpha = np.where(np.isin(lab, list(border)), 0, 255).astype(np.uint8)
+    im = Image.fromarray(np.dstack([a, cv2.GaussianBlur(alpha, (3,3), 0)]), 'RGBA')
+    return im.crop(im.getbbox())
+
+def load_img(path, do_cut):
+    def mk():
+        im = cutout(path) if do_cut else Image.open(path).convert('RGBA')
+        return im.crop(im.getbbox()) if im.getbbox() else im
+    return cached(('img', path, do_cut), mk)
+
+def draw_mascot(canvas, e, t):
+    m = cached(('m', e['pose']), lambda: Image.open(os.path.join(MASCOT_DIR, e['pose']+'.png')).convert('RGBA'))
+    if e.get('flip'): m = cached(('mf', e['pose']), lambda: m.transpose(Image.FLIP_LEFT_RIGHT))
+    t0 = e.get('t', 0.2); h = e.get('h', 500); base = e.get('y', 1850)
+    if e.get('enter') == 'run':
+        k = 1.0 if t >= t0 else 0; cx = -300 + ease_out((t-t0)/1.2)*(e.get('x', 540)+300)
+    else:
+        k = ease_back((t-t0)/0.4) if t >= t0 else 0; cx = e.get('x', 540)
+    s = h/m.height*k*(1+0.015*math.sin(t*5+1))
+    if s <= 0.01: return
+    w, hh = int(m.width*s), int(m.height*s)
+    sh = Image.new('RGBA', (int(w*0.8), 60)); ImageDraw.Draw(sh).ellipse((0,0,sh.width-1,59), fill=(0,0,0,90))
+    canvas.alpha_composite(sh, (int(cx-sh.width/2), int(base-30)))
+    canvas.alpha_composite(m.resize((w, hh), Image.BILINEAR), (int(cx-w/2), int(base - hh + math.sin(t*5)*10 - 10)))
+
+def draw_caption(canvas, e, t):
+    t0 = e.get('t', 0.9)
+    if t < t0: return
+    im = text_block(e['text'].upper(), e.get('size', 62), (255,255,255), shadow=None, stroke=7, maxw=960)
+    a = ease_out((t-t0)/0.3); pad = 30
+    box = cached(('capbox', e['text'], e.get('size', 62)), lambda: _capbox(im, pad))
+    paste_scaled(canvas, box, W/2, e.get('y', 1100) + (1-a)*60, 1.0, alpha=a)
+def _capbox(im, pad):
+    box = Image.new('RGBA', (im.width+2*pad, im.height+pad))
+    ImageDraw.Draw(box).rounded_rectangle((0,0,box.width-1,box.height-1), radius=34, fill=(10,10,25,190))
+    box.alpha_composite(im, (pad, pad//2)); return box
+
+def draw_element(fr, e, t, base_dir):
+    ty = e['type']; t0 = e.get('t', 0)
+    wob = math.sin(t*3)*e.get('wobble', 0)
+    if ty == 'title':
+        im = text_block(e['text'], e.get('size', 130), col(e.get('color', 'yellow')),
+                        col(e['color2']) if 'color2' in e else None, maxw=e.get('maxw', 1000))
+        pop(fr, im, e.get('x', W/2), e.get('y', 230), t, t0, rot=wob)
+    elif ty == 'badge':
+        pop(fr, badge(e['text'], e.get('size', 170)), e.get('x', W/2), e.get('y', 640), t, t0, rot=wob or math.sin(t*3)*4)
+    elif ty == 'caption':
+        draw_caption(fr, e, t)
+    elif ty == 'pill':
+        bgc = col(e.get('bg', 'red')); fg = col(e.get('fg', 'black' if e.get('bg') == 'yellow' else 'white'))
+        pop(fr, pill(e['text'], e.get('size', 54), bgc, fg), e.get('x', W/2), e.get('y', 560), t, t0)
+    elif ty == 'image':
+        im = load_img(os.path.join(base_dir, e['path']), e.get('cutout', False))
+        im = cached(('imgh', e['path'], e.get('h')), lambda: im.resize((int(im.width*e.get('h', im.height)/im.height), e.get('h', im.height)), Image.LANCZOS))
+        pop(fr, im, e.get('x', W/2), e.get('y', 640), t, t0, rot=wob)
+    elif ty == 'icons':
+        random.seed(e.get('seed', 4)); cols = [col(c) for c in e.get('colors', ['red', 'blue'])]
+        n, nc = e.get('count', 40), e.get('cols', 10); sp = e.get('spacing', 100)
+        x0 = W/2 - (nc-1)*sp/2
+        for i in range(n):
+            x = x0 + (i % nc)*sp + random.randint(-15, 15); y = e.get('y', 470) + (i//nc)*150 + random.randint(-15, 15)
+            pop(fr, player_icon(cols[(i//nc) % len(cols)]), x, y, t, t0 + i*e.get('stagger', 0.045), dur=0.25)
+    elif ty == 'mascot':
+        draw_mascot(fr, e, t)
+
+def autocover(scene, t):
+    """Portada automática sin Gemini: pregunta enorme + Tikitaka señalando + etiqueta."""
+    fr = bg(scene.get('bg', 'green'), t)
+    title = scene['autocover']
+    im = text_block(title.upper(), scene.get('size', 150), col('white'), col('yellow'), maxw=1000)
+    paste_scaled(fr, im, W/2, 420 + im.height*0.0, 1.0 + 0.03*math.sin(t*4))
+    if scene.get('badge'):
+        paste_scaled(fr, badge(scene['badge'], 150), 820, 1010, 1.0, rot=math.sin(t*3)*5)
+    draw_mascot(fr, {'pose': scene.get('pose', 'point'), 'x': 330, 'y': 1800, 'h': 640, 't': -1, 'flip': True}, t)
+    paste_scaled(fr, pill('¿LO SABÍAS?', 62, col('red'), col('white')), 800, 1560, 1.0)
+    paste_scaled(fr, text_block('@TIKITAKADATOS', 46, col('white'), shadow=None, stroke=6), W/2, 1850, 1.0)
+    if t < 0.12: fr = Image.blend(fr, Image.new('RGBA', (W, H), (255,255,255,255)), 1-t/0.12)
+    return fr
+
+def frame(scene, t, dur, base_dir):
+    if 'autocover' in scene:
+        return autocover(scene, t)
+    if 'cover' in scene:
+        def mk(): return Image.open(os.path.join(base_dir, scene['cover'])).convert('RGB')
+        c = cached(('cover', scene['cover']), mk)
+        s = (W/c.width)*(1.0+0.05*t/dur); w, h = int(c.width*s), int(c.height*s)
+        fr = Image.new('RGBA', (W, H)); fr.paste(c.resize((w, h), Image.BILINEAR), (int((W-w)/2), int((H-h)/2)))
+        if t < 0.12: fr = Image.blend(fr, Image.new('RGBA', (W, H), (255,255,255,255)), 1-t/0.12)
+        return fr
+    fr = bg(scene.get('bg', 'green'), t)
+    for e in scene.get('elements', []): draw_element(fr, e, t, base_dir)
+    return fr
+
+# ---------------- audio ----------------
+def ensure_voice():
+    os.makedirs(VOICE_DIR, exist_ok=True)
+    for ext in ['.onnx', '.onnx.json']:
+        p = os.path.join(VOICE_DIR, VOICE+ext)
+        if not os.path.exists(p) or os.path.getsize(p) < 1000:
+            subprocess.run(['curl', '-sSfL', '-o', p, VOICE_URL+VOICE+ext], check=True)
+    try: import piper  # noqa
+    except ImportError:
+        subprocess.run([sys.executable, '-m', 'pip', 'install', '-q', '--break-system-packages', 'piper-tts'], check=True)
+    return os.path.join(VOICE_DIR, VOICE+'.onnx')
+
+def tts(text, out, model):
+    """Voz 2 elegida: davefx rápida y expresiva, subida de tono (dibujo animado)."""
+    raw = out + '.raw.wav'
+    for _ in range(3):
+        subprocess.run([sys.executable, '-m', 'piper', '-m', model, '--length-scale', '0.80', '--noise-scale', '0.8',
+                        '--noise-w-scale', '0.8', '-f', raw], input=text.encode(), capture_output=True)
+        if os.path.exists(raw) and os.path.getsize(raw) > 1000: break
+    subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', raw, '-af', 'asetrate=22050*1.26,aresample=22050,atempo=0.85', out], check=True)
+
+def load_wav(f):
+    d = subprocess.run(['ffmpeg', '-v', 'error', '-i', f, '-ar', str(SR), '-ac', '1', '-f', 's16le', '-'], capture_output=True).stdout
+    return np.frombuffer(d, np.int16).astype(np.float32)/32768
+
+def pop_snd(f0):
+    t = np.arange(int(0.09*SR))/SR; f = f0*np.exp(-t*18)+300
+    return np.sin(2*np.pi*np.cumsum(f)/SR)*np.exp(-t*40)*0.5
+def whoosh():
+    n = int(0.35*SR); x = np.convolve(np.random.default_rng(1).standard_normal(n), np.ones(30)/30, 'same')
+    return x*np.sin(np.linspace(0, np.pi, n))**2*0.6
+
+def pop_times(scene):
+    ts = [0.0]
+    for e in scene.get('elements', []):
+        if e['type'] == 'icons':
+            ts += [e.get('t', 0) + i*e.get('stagger', 0.045) for i in range(0, e.get('count', 40), 5)]
+        elif e['type'] != 'mascot' or e.get('enter') != 'run':
+            ts.append(e.get('t', 0))
+    return sorted(set(ts))
+
+# ---------------- main ----------------
+def main():
+    spec_path, out = sys.argv[1], sys.argv[2]; stills = '--stills' in sys.argv
+    spec = json.load(open(spec_path)); base_dir = os.path.dirname(os.path.abspath(spec_path))
+    work = os.path.join(base_dir, 'build'); os.makedirs(work, exist_ok=True)
+    scenes = spec['scenes']
+    if stills:
+        sd = os.path.join(base_dir, 'stills'); os.makedirs(sd, exist_ok=True)
+        for i, sc in enumerate(scenes):
+            d = sc.get('min_dur', 5)
+            frame(sc, d-0.3, d, base_dir).convert('RGB').resize((540, 960)).save(os.path.join(sd, f's{i+1}.jpg'), quality=88)
+        print('stills en', sd); return
+    model = ensure_voice()
+    durs, voices = [], []
+    for i, sc in enumerate(scenes):
+        vf = os.path.join(work, f'v{i+1}.wav')
+        if sc.get('voice'):
+            tts(sc['voice'], vf, model); v = load_wav(vf)
+        else: v = np.zeros(1)
+        voices.append(v)
+        durs.append(round(max(sc.get('min_dur', 3.5), len(v)/SR + 0.25 + 0.55), 2))
+    # vídeo por escena
+    files = []
+    for i, (sc, d) in enumerate(zip(scenes, durs)):
+        f = os.path.join(work, f's{i+1}.mp4'); tmp = f + '.tmp.mp4'
+        p = subprocess.Popen(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS),
+                              '-i', '-', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '19', '-pix_fmt', 'yuv420p', tmp], stdin=subprocess.PIPE)
+        for k in range(int(round(d*FPS))): p.stdin.write(frame(sc, k/FPS, d, base_dir).convert('RGB').tobytes())
+        p.stdin.close()
+        if p.wait() != 0: sys.exit('fallo al codificar escena %d' % (i+1))
+        os.replace(tmp, f); files.append(f); print(f'escena {i+1}/{len(scenes)} ({d}s)', flush=True)
+    lst = os.path.join(work, 'list.txt')
+    open(lst, 'w').write(''.join(f"file '{f}'\n" for f in files))
+    silent = os.path.join(work, 'video.mp4')
+    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'concat', '-safe', '0', '-i', lst, '-c', 'copy', silent], check=True)
+    # audio
+    T = sum(durs); N = int(T*SR); voice = np.zeros(N); sfx = np.zeros(N); start = 0
+    for i, (sc, d, v) in enumerate(zip(scenes, durs, voices)):
+        a = int((start+0.25)*SR); voice[a:a+len(v)] += v[:N-a]
+        for j, pt in enumerate(pop_times(sc)):
+            s = whoosh() if pt == 0 else pop_snd(700 + (j*137) % 500)
+            b = int((start+pt)*SR); sfx[b:b+len(s)] += s[:N-b]
+        start += d
+    mstyle = spec.get('music', 'a')
+    mus = np.zeros(N)
+    if mstyle in ('a', 'b'):
+        m = master((style_a if mstyle == 'a' else style_b)(T), T); mus[:len(m)] = m[:N]
+    mix = voice + sfx*0.3 + mus*spec.get('music_vol', 0.11)
+    mix = mix/np.max(np.abs(mix))*0.89
+    wav = os.path.join(work, 'mix.wav')
+    with wave.open(wav, 'wb') as w:
+        w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((mix*32767).astype(np.int16).tobytes())
+    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', silent, '-i', wav, '-map', '0:v', '-map', '1:a', '-c:v', 'copy',
+                    '-c:a', 'aac', '-b:a', '160k', '-shortest', out], check=True)
+    print('OK', out, f'{T:.1f}s')
+
+if __name__ == '__main__':
+    main()

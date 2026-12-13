@@ -1,0 +1,67 @@
+{
+  "title": "¿Por qué son 11 jugadores?",
+  "music": "a",
+  "music_vol": 0.11,
+  "scenes": [
+    {"cover": "cover.jpg", "min_dur": 2.6,
+     "voice": "¿Por qué en el fútbol juegan once jugadores?"},
+    {"bg": "blue", "min_dur": 5.0,
+     "voice": "Al principio, las primeras reglas del fútbol ni siquiera decían cuántos jugadores había.",
+     "elements": [
+       {"type": "title", "text": "AL PRINCIPIO...", "size": 110, "color": "yellow", "y": 230, "t": 0},
+       {"type": "badge", "text": "1863", "y": 640, "t": 0.35},
+       {"type": "caption", "text": "Las primeras reglas del fútbol NO decían cuántos jugadores había", "y": 1080, "t": 0.9},
+       {"type": "mascot", "pose": "think", "x": 830, "h": 520, "t": 0.5}
+     ]},
+    {"bg": "orange", "min_dur": 5.0,
+     "voice": "Había partidos de quince, de veinte... ¡o más por equipo! Un caos total.",
+     "elements": [
+       {"type": "title", "text": "¡15, 20... O MÁS!", "size": 120, "color": "white", "y": 230, "t": 0},
+       {"type": "icons", "count": 40, "cols": 10, "y": 470, "t": 0.3, "colors": ["red", "blue"]},
+       {"type": "caption", "text": "jugadores por equipo. ¡Un caos total!", "y": 1170, "t": 2.2},
+       {"type": "mascot", "pose": "shock", "x": 540, "y": 1860, "h": 500, "t": 1.0}
+     ]},
+    {"bg": "purple", "min_dur": 4.2,
+     "voice": "¿Y por qué once? Nadie lo sabe al cien por cien... pero hay una teoría.",
+     "elements": [
+       {"type": "title", "text": "¿Y POR QUÉ 11?", "size": 150, "color": "yellow", "y": 330, "t": 0, "wobble": 2},
+       {"type": "caption", "text": "Nadie lo sabe al 100%... pero hay una teoría muy fuerte", "y": 780, "t": 0.8},
+       {"type": "mascot", "pose": "think", "x": 540, "y": 1800, "h": 760, "t": 0.4}
+     ]},
+    {"bg": "green", "min_dur": 5.0,
+     "voice": "El críquet era el deporte rey en Inglaterra, y ya se jugaba once contra once.",
+     "elements": [
+       {"type": "title", "text": "EL CRÍQUET", "size": 150, "color": "white", "y": 220, "t": 0},
+       {"type": "image", "path": "cricket.png", "x": 470, "y": 620, "t": 0.35},
+       {"type": "badge", "text": "11", "size": 150, "x": 860, "y": 470, "t": 0.8, "wobble": 6},
+       {"type": "caption", "text": "Era el deporte rey en Inglaterra... y ya se jugaba 11 contra 11", "y": 1080, "t": 1.2},
+       {"type": "mascot", "pose": "point", "x": 300, "h": 500, "t": 0.6, "flip": true}
+     ]},
+    {"bg": "blue", "min_dur": 7.0,
+     "voice": "En mil ochocientos setenta y dos, en el primer partido entre selecciones, Escocia e Inglaterra ya jugaron once contra once.",
+     "elements": [
+       {"type": "badge", "text": "1872", "size": 150, "y": 330, "t": 0},
+       {"type": "title", "text": "PRIMER PARTIDO DE SELECCIONES", "size": 90, "color": "yellow", "y": 640, "t": 0.4},
+       {"type": "image", "path": "marcador.png", "y": 920, "t": 0.9},
+       {"type": "caption", "text": "11 contra 11. La costumbre ya estaba ahí", "y": 1215, "t": 1.6},
+       {"type": "mascot", "pose": "wave", "x": 820, "h": 460, "t": 0.8}
+     ]},
+    {"bg": "red", "min_dur": 6.2,
+     "voice": "Y en mil ochocientos noventa y siete, por fin se escribió en las reglas. ¡Y ese mismo año llegaron los noventa minutos!",
+     "elements": [
+       {"type": "badge", "text": "1897", "y": 400, "t": 0},
+       {"type": "title", "text": "¡YA ES LEY!", "size": 150, "color": "white", "y": 790, "t": 0.4},
+       {"type": "caption", "text": "Las reglas escriben por fin: 11 jugadores por equipo", "y": 1030, "t": 0.9},
+       {"type": "pill", "text": "¡Y ESE AÑO LLEGAN LOS 90 MINUTOS!", "size": 50, "bg": "yellow", "y": 1250, "t": 3.6},
+       {"type": "mascot", "pose": "shock", "x": 540, "y": 1880, "h": 470, "t": 0.6}
+     ]},
+    {"bg": "green", "min_dur": 3.6,
+     "voice": "¿Lo sabías? ¡Soy Tikitaka! Síguenos para más curiosidades.",
+     "elements": [
+       {"type": "title", "text": "¿LO SABÍAS?", "size": 160, "color": "yellow", "y": 300, "t": 0},
+       {"type": "pill", "text": "SÍGUENOS PARA MÁS CURIOSIDADES", "size": 54, "bg": "red", "y": 560, "t": 0.4},
+       {"type": "title", "text": "COMENTA QUÉ QUIERES SABER", "size": 70, "color": "white", "y": 760, "t": 0.8},
+       {"type": "mascot", "pose": "run", "x": 540, "y": 1800, "h": 650, "t": 0, "enter": "run"}
+     ]}
+  ]
+}
