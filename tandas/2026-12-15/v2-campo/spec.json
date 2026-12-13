@@ -1,0 +1,255 @@
+{
+ "music": "a",
+ "music_vol": 0.11,
+ "scenes": [
+  {
+   "autocover": "¿El campo mide siempre lo mismo?",
+   "min_dur": 2.6,
+   "voice": "¿Todos los campos de fútbol miden lo mismo?"
+  },
+  {
+   "bg": "blue",
+   "min_dur": 4,
+   "voice": "¡Pues no! El reglamento deja un margen enorme.",
+   "elements": [
+    {
+     "type": "title",
+     "text": "¡PUES NO!",
+     "size": 160,
+     "color": "yellow",
+     "y": 300,
+     "t": 0,
+     "wobble": 2
+    },
+    {
+     "type": "caption",
+     "text": "El reglamento deja un margen ENORME",
+     "y": 700,
+     "t": 0.6
+    },
+    {
+     "type": "mascot",
+     "pose": "shock",
+     "x": 540,
+     "h": 700,
+     "t": 0.3,
+     "y": 1840
+    }
+   ]
+  },
+  {
+   "bg": "orange",
+   "min_dur": 7,
+   "voice": "De largo, entre noventa y ciento veinte metros. Y de ancho, entre cuarenta y cinco y noventa.",
+   "elements": [
+    {
+     "type": "title",
+     "text": "LARGO: 90 A 120 M",
+     "size": 100,
+     "color": "white",
+     "y": 230,
+     "t": 0
+    },
+    {
+     "type": "image",
+     "path": "campo.png",
+     "y": 640,
+     "h": 470,
+     "t": 0.4
+    },
+    {
+     "type": "title",
+     "text": "ANCHO: 45 A 90 M",
+     "size": 100,
+     "color": "yellow",
+     "y": 1010,
+     "t": 2.6
+    },
+    {
+     "type": "mascot",
+     "pose": "point",
+     "x": 300,
+     "h": 480,
+     "t": 0.6,
+     "flip": true
+    }
+   ]
+  },
+  {
+   "bg": "purple",
+   "min_dur": 6,
+   "voice": "Así que un campo puede ser ¡casi tres veces más grande que otro! Y los dos son legales.",
+   "elements": [
+    {
+     "type": "title",
+     "text": "¡CASI 3 VECES MÁS GRANDE!",
+     "size": 100,
+     "color": "yellow",
+     "y": 250,
+     "t": 0
+    },
+    {
+     "type": "image",
+     "path": "campos.png",
+     "y": 720,
+     "h": 560,
+     "t": 0.4
+    },
+    {
+     "type": "caption",
+     "text": "Y los dos son reglamentarios",
+     "y": 1130,
+     "t": 2.8
+    },
+    {
+     "type": "mascot",
+     "pose": "shock",
+     "x": 830,
+     "h": 450,
+     "t": 1.0
+    }
+   ]
+  },
+  {
+   "bg": "green",
+   "min_dur": 6,
+   "voice": "Eso sí, hay una regla: la banda siempre tiene que ser más larga que la línea de gol.",
+   "elements": [
+    {
+     "type": "title",
+     "text": "ESO SÍ...",
+     "size": 140,
+     "color": "white",
+     "y": 250,
+     "t": 0
+    },
+    {
+     "type": "caption",
+     "text": "La banda SIEMPRE tiene que ser más larga que la línea de gol",
+     "y": 640,
+     "t": 0.6
+    },
+    {
+     "type": "pill",
+     "text": "¡NADA DE CAMPOS CUADRADOS!",
+     "y": 920,
+     "t": 3.4,
+     "bg": "red",
+     "size": 50
+    },
+    {
+     "type": "mascot",
+     "pose": "point",
+     "x": 330,
+     "h": 520,
+     "t": 0.5,
+     "flip": true
+    }
+   ]
+  },
+  {
+   "bg": "blue",
+   "min_dur": 7.5,
+   "voice": "En partidos internacionales es más estricto: de cien a ciento diez metros de largo, y de sesenta y cuatro a setenta y cinco de ancho.",
+   "elements": [
+    {
+     "type": "title",
+     "text": "PARTIDOS INTERNACIONALES",
+     "size": 100,
+     "color": "yellow",
+     "y": 270,
+     "t": 0
+    },
+    {
+     "type": "caption",
+     "text": "Largo: 100 a 110 m",
+     "y": 640,
+     "t": 1.2
+    },
+    {
+     "type": "caption",
+     "text": "Ancho: 64 a 75 m",
+     "y": 820,
+     "t": 3.6
+    },
+    {
+     "type": "mascot",
+     "pose": "think",
+     "x": 540,
+     "h": 600,
+     "t": 0.5,
+     "y": 1840
+    }
+   ]
+  },
+  {
+   "bg": "red",
+   "min_dur": 5,
+   "voice": "Por eso cada estadio puede medir distinto. ¡Fíjate la próxima vez!",
+   "elements": [
+    {
+     "type": "title",
+     "text": "POR ESO...",
+     "size": 150,
+     "color": "white",
+     "y": 280,
+     "t": 0
+    },
+    {
+     "type": "caption",
+     "text": "Cada estadio puede medir distinto. ¡Fíjate la próxima vez!",
+     "y": 700,
+     "t": 0.6
+    },
+    {
+     "type": "mascot",
+     "pose": "wave",
+     "x": 540,
+     "h": 640,
+     "t": 0.4,
+     "y": 1860
+    }
+   ]
+  },
+  {
+   "bg": "green",
+   "min_dur": 3.6,
+   "voice": "¿Lo sabías? ¡Soy Tikitaka! Síguenos para más curiosidades.",
+   "elements": [
+    {
+     "type": "title",
+     "text": "¿LO SABÍAS?",
+     "size": 160,
+     "color": "yellow",
+     "y": 300,
+     "t": 0
+    },
+    {
+     "type": "pill",
+     "text": "SÍGUENOS PARA MÁS CURIOSIDADES",
+     "size": 54,
+     "bg": "red",
+     "y": 560,
+     "t": 0.4
+    },
+    {
+     "type": "title",
+     "text": "COMENTA QUÉ QUIERES SABER",
+     "size": 70,
+     "color": "white",
+     "y": 760,
+     "t": 0.8
+    },
+    {
+     "type": "mascot",
+     "pose": "run",
+     "x": 540,
+     "y": 1800,
+     "h": 650,
+     "t": 0,
+     "enter": "run"
+    }
+   ]
+  }
+ ]
+}

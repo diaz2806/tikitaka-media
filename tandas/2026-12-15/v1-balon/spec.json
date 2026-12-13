@@ -1,0 +1,261 @@
+{
+ "music": "a",
+ "music_vol": 0.11,
+ "scenes": [
+  {
+   "autocover": "¿Por qué el balón era blanco y negro?",
+   "min_dur": 2.6,
+   "voice": "¿Por qué el balón de fútbol era blanco y negro?"
+  },
+  {
+   "bg": "blue",
+   "min_dur": 5,
+   "voice": "Antes, los balones solían ser de cuero marrón. Y en las teles de la época... ¡casi no se veían!",
+   "elements": [
+    {
+     "type": "title",
+     "text": "ANTES...",
+     "size": 120,
+     "color": "yellow",
+     "y": 230,
+     "t": 0
+    },
+    {
+     "type": "caption",
+     "text": "Los balones solían ser de cuero MARRÓN",
+     "y": 700,
+     "t": 0.4
+    },
+    {
+     "type": "pill",
+     "text": "¡EN LA TELE CASI NO SE VEÍAN!",
+     "y": 930,
+     "t": 2.4,
+     "bg": "red",
+     "size": 50
+    },
+    {
+     "type": "mascot",
+     "pose": "think",
+     "x": 540,
+     "h": 560,
+     "t": 0.6
+    }
+   ]
+  },
+  {
+   "bg": "orange",
+   "min_dur": 6,
+   "voice": "En el Mundial de mil novecientos setenta, en México, millones de personas lo veían por la tele. ¡Y casi todas en blanco y negro!",
+   "elements": [
+    {
+     "type": "badge",
+     "text": "1970",
+     "y": 380,
+     "t": 0
+    },
+    {
+     "type": "title",
+     "text": "MUNDIAL DE MÉXICO",
+     "size": 110,
+     "color": "white",
+     "y": 660,
+     "t": 0.3
+    },
+    {
+     "type": "caption",
+     "text": "Millones lo veían por la tele... ¡casi todos en blanco y negro!",
+     "y": 1000,
+     "t": 1.2
+    },
+    {
+     "type": "mascot",
+     "pose": "shock",
+     "x": 540,
+     "h": 500,
+     "t": 0.8,
+     "y": 1860
+    }
+   ]
+  },
+  {
+   "bg": "purple",
+   "min_dur": 5.5,
+   "voice": "La solución: un balón blanco con manchas negras, que se viera perfecto en cualquier tele. ¡Como yo!",
+   "elements": [
+    {
+     "type": "title",
+     "text": "LA SOLUCIÓN",
+     "size": 140,
+     "color": "yellow",
+     "y": 260,
+     "t": 0
+    },
+    {
+     "type": "caption",
+     "text": "Blanco con manchas negras: se ve perfecto en cualquier tele",
+     "y": 600,
+     "t": 0.5
+    },
+    {
+     "type": "pill",
+     "text": "¡COMO YO!",
+     "y": 860,
+     "t": 3.6,
+     "bg": "red",
+     "size": 70
+    },
+    {
+     "type": "mascot",
+     "pose": "wave",
+     "x": 540,
+     "h": 760,
+     "t": 0.3,
+     "y": 1840
+    }
+   ]
+  },
+  {
+   "bg": "green",
+   "min_dur": 4.2,
+   "voice": "Lo llamaron Telstar: ¡la estrella de la televisión!",
+   "elements": [
+    {
+     "type": "title",
+     "text": "SE LLAMÓ TELSTAR",
+     "size": 120,
+     "color": "white",
+     "y": 260,
+     "t": 0
+    },
+    {
+     "type": "pill",
+     "text": "TELEVISION + STAR",
+     "y": 560,
+     "t": 0.6,
+     "bg": "yellow",
+     "size": 64
+    },
+    {
+     "type": "caption",
+     "text": "La estrella de la televisión",
+     "y": 800,
+     "t": 1.2
+    },
+    {
+     "type": "mascot",
+     "pose": "point",
+     "x": 330,
+     "h": 560,
+     "t": 0.5,
+     "flip": true
+    }
+   ]
+  },
+  {
+   "bg": "blue",
+   "min_dur": 5.5,
+   "voice": "Tenía treinta y dos piezas: doce pentágonos negros y veinte hexágonos blancos.",
+   "elements": [
+    {
+     "type": "badge",
+     "text": "32",
+     "y": 330,
+     "t": 0,
+     "size": 170,
+     "wobble": 6
+    },
+    {
+     "type": "title",
+     "text": "PIEZAS DE CUERO",
+     "size": 110,
+     "color": "yellow",
+     "y": 600,
+     "t": 0.3
+    },
+    {
+     "type": "caption",
+     "text": "12 pentágonos negros + 20 hexágonos blancos",
+     "y": 870,
+     "t": 1.4
+    },
+    {
+     "type": "mascot",
+     "pose": "think",
+     "x": 800,
+     "h": 520,
+     "t": 0.6
+    }
+   ]
+  },
+  {
+   "bg": "red",
+   "min_dur": 5.5,
+   "voice": "Y ese dibujo se quedó para siempre: hoy es el balón que todos dibujamos.",
+   "elements": [
+    {
+     "type": "title",
+     "text": "¡Y SE QUEDÓ PARA SIEMPRE!",
+     "size": 110,
+     "color": "white",
+     "y": 300,
+     "t": 0
+    },
+    {
+     "type": "caption",
+     "text": "Hoy es el balón que todos dibujamos",
+     "y": 760,
+     "t": 0.8
+    },
+    {
+     "type": "mascot",
+     "pose": "wave",
+     "x": 540,
+     "h": 620,
+     "t": 0.4,
+     "y": 1860
+    }
+   ]
+  },
+  {
+   "bg": "green",
+   "min_dur": 3.6,
+   "voice": "¿Lo sabías? ¡Soy Tikitaka! Síguenos para más curiosidades.",
+   "elements": [
+    {
+     "type": "title",
+     "text": "¿LO SABÍAS?",
+     "size": 160,
+     "color": "yellow",
+     "y": 300,
+     "t": 0
+    },
+    {
+     "type": "pill",
+     "text": "SÍGUENOS PARA MÁS CURIOSIDADES",
+     "size": 54,
+     "bg": "red",
+     "y": 560,
+     "t": 0.4
+    },
+    {
+     "type": "title",
+     "text": "COMENTA QUÉ QUIERES SABER",
+     "size": 70,
+     "color": "white",
+     "y": 760,
+     "t": 0.8
+    },
+    {
+     "type": "mascot",
+     "pose": "run",
+     "x": 540,
+     "y": 1800,
+     "h": 650,
+     "t": 0,
+     "enter": "run"
+    }
+   ]
+  }
+ ]
+}

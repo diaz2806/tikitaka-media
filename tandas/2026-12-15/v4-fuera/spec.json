@@ -1,0 +1,283 @@
+{
+ "music": "a",
+ "music_vol": 0.11,
+ "scenes": [
+  {
+   "autocover": "¿Quién inventó el fuera de juego?",
+   "min_dur": 2.6,
+   "voice": "¿Quién inventó el fuera de juego?"
+  },
+  {
+   "bg": "blue",
+   "min_dur": 6,
+   "voice": "¡Es más viejo de lo que crees! Ya estaba en las primeras reglas, en mil ochocientos sesenta y tres.",
+   "elements": [
+    {
+     "type": "title",
+     "text": "¡ES MÁS VIEJO DE LO QUE CREES!",
+     "size": 100,
+     "color": "yellow",
+     "y": 290,
+     "t": 0
+    },
+    {
+     "type": "badge",
+     "text": "1863",
+     "y": 720,
+     "t": 0.8
+    },
+    {
+     "type": "caption",
+     "text": "Ya estaba en las primeras reglas del fútbol",
+     "y": 1030,
+     "t": 2.2
+    },
+    {
+     "type": "mascot",
+     "pose": "point",
+     "x": 330,
+     "h": 480,
+     "t": 0.5,
+     "flip": true
+    }
+   ]
+  },
+  {
+   "bg": "orange",
+   "min_dur": 6,
+   "voice": "Y era durísimo: como en el rugby, si estabas por delante del balón, ¡estabas en fuera de juego!",
+   "elements": [
+    {
+     "type": "title",
+     "text": "COMO EN EL RUGBY",
+     "size": 120,
+     "color": "white",
+     "y": 240,
+     "t": 0
+    },
+    {
+     "type": "caption",
+     "text": "Si estabas por DELANTE del balón...",
+     "y": 620,
+     "t": 1.4
+    },
+    {
+     "type": "pill",
+     "text": "¡FUERA DE JUEGO!",
+     "y": 840,
+     "t": 3.6,
+     "bg": "red",
+     "size": 70
+    },
+    {
+     "type": "mascot",
+     "pose": "shock",
+     "x": 540,
+     "h": 600,
+     "t": 0.6,
+     "y": 1850
+    }
+   ]
+  },
+  {
+   "bg": "purple",
+   "min_dur": 6.5,
+   "voice": "En mil ochocientos sesenta y seis lo suavizaron: necesitabas tres rivales entre tú y la portería.",
+   "elements": [
+    {
+     "type": "badge",
+     "text": "1866",
+     "y": 330,
+     "t": 0
+    },
+    {
+     "type": "title",
+     "text": "LA REGLA DE LOS 3",
+     "size": 120,
+     "color": "yellow",
+     "y": 600,
+     "t": 0.4
+    },
+    {
+     "type": "icons",
+     "count": 3,
+     "cols": 3,
+     "spacing": 160,
+     "y": 820,
+     "t": 2.2,
+     "colors": [
+      "red"
+     ],
+     "stagger": 0.3
+    },
+    {
+     "type": "caption",
+     "text": "3 rivales entre tú y la portería",
+     "y": 1080,
+     "t": 2.6
+    },
+    {
+     "type": "mascot",
+     "pose": "think",
+     "x": 540,
+     "h": 470,
+     "t": 0.6,
+     "y": 1880
+    }
+   ]
+  },
+  {
+   "bg": "green",
+   "min_dur": 7,
+   "voice": "Pero un defensa del Newcastle, Bill McCracken, dejaba a los delanteros en fuera de juego una y otra vez. ¡Casi no había goles!",
+   "elements": [
+    {
+     "type": "title",
+     "text": "EL LISTO DEL NEWCASTLE",
+     "size": 105,
+     "color": "white",
+     "y": 260,
+     "t": 0
+    },
+    {
+     "type": "caption",
+     "text": "Bill McCracken dejaba a los delanteros en fuera de juego una y otra vez",
+     "y": 650,
+     "t": 1.0
+    },
+    {
+     "type": "pill",
+     "text": "¡CASI NO HABÍA GOLES!",
+     "y": 930,
+     "t": 4.6,
+     "bg": "red",
+     "size": 50
+    },
+    {
+     "type": "mascot",
+     "pose": "shock",
+     "x": 540,
+     "h": 560,
+     "t": 0.5,
+     "y": 1860
+    }
+   ]
+  },
+  {
+   "bg": "blue",
+   "min_dur": 6.5,
+   "voice": "Así que en mil novecientos veinticinco lo cambiaron: desde entonces bastan dos rivales. ¡Y así seguimos hoy!",
+   "elements": [
+    {
+     "type": "badge",
+     "text": "1925",
+     "y": 330,
+     "t": 0
+    },
+    {
+     "type": "title",
+     "text": "LA REGLA DE LOS 2",
+     "size": 120,
+     "color": "yellow",
+     "y": 600,
+     "t": 0.4
+    },
+    {
+     "type": "icons",
+     "count": 2,
+     "cols": 2,
+     "spacing": 160,
+     "y": 820,
+     "t": 2.4,
+     "colors": [
+      "red"
+     ],
+     "stagger": 0.3
+    },
+    {
+     "type": "caption",
+     "text": "Bastan 2 rivales. ¡Y así seguimos hoy!",
+     "y": 1080,
+     "t": 3.0
+    },
+    {
+     "type": "mascot",
+     "pose": "wave",
+     "x": 540,
+     "h": 470,
+     "t": 0.6,
+     "y": 1880
+    }
+   ]
+  },
+  {
+   "bg": "red",
+   "min_dur": 6.5,
+   "voice": "¿Y quién lo inventó? Nadie en concreto: nació en los colegios y universidades inglesas del siglo diecinueve.",
+   "elements": [
+    {
+     "type": "title",
+     "text": "ENTONCES, ¿QUIÉN?",
+     "size": 125,
+     "color": "white",
+     "y": 270,
+     "t": 0
+    },
+    {
+     "type": "caption",
+     "text": "Nadie en concreto: nació en los colegios y universidades inglesas del siglo XIX",
+     "y": 700,
+     "t": 1.6
+    },
+    {
+     "type": "mascot",
+     "pose": "think",
+     "x": 540,
+     "h": 620,
+     "t": 0.5,
+     "y": 1860
+    }
+   ]
+  },
+  {
+   "bg": "green",
+   "min_dur": 3.6,
+   "voice": "¿Lo sabías? ¡Soy Tikitaka! Síguenos para más curiosidades.",
+   "elements": [
+    {
+     "type": "title",
+     "text": "¿LO SABÍAS?",
+     "size": 160,
+     "color": "yellow",
+     "y": 300,
+     "t": 0
+    },
+    {
+     "type": "pill",
+     "text": "SÍGUENOS PARA MÁS CURIOSIDADES",
+     "size": 54,
+     "bg": "red",
+     "y": 560,
+     "t": 0.4
+    },
+    {
+     "type": "title",
+     "text": "COMENTA QUÉ QUIERES SABER",
+     "size": 70,
+     "color": "white",
+     "y": 760,
+     "t": 0.8
+    },
+    {
+     "type": "mascot",
+     "pose": "run",
+     "x": 540,
+     "y": 1800,
+     "h": 650,
+     "t": 0,
+     "enter": "run"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,286 @@
+{
+ "music": "a",
+ "music_vol": 0.11,
+ "scenes": [
+  {
+   "autocover": "¿Por qué la portería mide 7,32 m?",
+   "badge": "7,32",
+   "min_dur": 2.6,
+   "voice": "¿Por qué la portería mide siete metros y treinta y dos centímetros?"
+  },
+  {
+   "bg": "blue",
+   "min_dur": 4.5,
+   "voice": "Parece un número rarísimo. ¿Quién elige siete con treinta y dos?",
+   "elements": [
+    {
+     "type": "title",
+     "text": "PARECE UN NÚMERO RARO",
+     "size": 110,
+     "color": "yellow",
+     "y": 280,
+     "t": 0
+    },
+    {
+     "type": "badge",
+     "text": "7,32",
+     "y": 700,
+     "t": 0.5,
+     "size": 160,
+     "wobble": 6
+    },
+    {
+     "type": "caption",
+     "text": "¿Quién elige eso?",
+     "y": 1020,
+     "t": 1.8
+    },
+    {
+     "type": "mascot",
+     "pose": "think",
+     "x": 540,
+     "h": 520,
+     "t": 0.5,
+     "y": 1860
+    }
+   ]
+  },
+  {
+   "bg": "orange",
+   "min_dur": 7,
+   "voice": "La respuesta está en mil ochocientos sesenta y tres: las primeras reglas se escribieron en Inglaterra... ¡y allí se medía en yardas!",
+   "elements": [
+    {
+     "type": "badge",
+     "text": "1863",
+     "y": 360,
+     "t": 0
+    },
+    {
+     "type": "title",
+     "text": "LAS PRIMERAS REGLAS",
+     "size": 105,
+     "color": "white",
+     "y": 650,
+     "t": 0.4
+    },
+    {
+     "type": "caption",
+     "text": "Se escribieron en Inglaterra... ¡y allí se medía en YARDAS!",
+     "y": 1000,
+     "t": 2.6
+    },
+    {
+     "type": "mascot",
+     "pose": "point",
+     "x": 330,
+     "h": 500,
+     "t": 0.6,
+     "flip": true
+    }
+   ]
+  },
+  {
+   "bg": "purple",
+   "min_dur": 6,
+   "voice": "Pusieron los palos a ocho yardas. Y ocho yardas son... ¡siete con treinta y dos metros!",
+   "elements": [
+    {
+     "type": "title",
+     "text": "8 YARDAS",
+     "size": 160,
+     "color": "yellow",
+     "y": 260,
+     "t": 0
+    },
+    {
+     "type": "image",
+     "path": "porteria.png",
+     "y": 640,
+     "h": 380,
+     "t": 0.4
+    },
+    {
+     "type": "caption",
+     "text": "8 yardas = 7,32 metros",
+     "y": 960,
+     "t": 2.6
+    },
+    {
+     "type": "pill",
+     "text": "¡UN NÚMERO REDONDO!",
+     "y": 1130,
+     "t": 3.4,
+     "bg": "yellow",
+     "size": 50
+    },
+    {
+     "type": "mascot",
+     "pose": "shock",
+     "x": 830,
+     "h": 430,
+     "t": 0.8
+    }
+   ]
+  },
+  {
+   "bg": "green",
+   "min_dur": 6.5,
+   "voice": "¿Y el larguero? Al principio no existía: en mil ochocientos sesenta y seis se puso una cinta entre los palos.",
+   "elements": [
+    {
+     "type": "title",
+     "text": "¿Y EL LARGUERO?",
+     "size": 125,
+     "color": "white",
+     "y": 240,
+     "t": 0
+    },
+    {
+     "type": "image",
+     "path": "cinta.png",
+     "y": 600,
+     "h": 380,
+     "t": 0.6
+    },
+    {
+     "type": "badge",
+     "text": "1866",
+     "y": 900,
+     "t": 2.0,
+     "x": 880,
+     "size": 120
+    },
+    {
+     "type": "caption",
+     "text": "Al principio... ¡era una cinta!",
+     "y": 1120,
+     "t": 2.6
+    },
+    {
+     "type": "mascot",
+     "pose": "think",
+     "x": 300,
+     "h": 470,
+     "t": 0.5,
+     "flip": true
+    }
+   ]
+  },
+  {
+   "bg": "blue",
+   "min_dur": 6,
+   "voice": "La cinta iba a ocho pies del suelo: dos metros cuarenta y cuatro. ¡La misma altura que hoy!",
+   "elements": [
+    {
+     "type": "title",
+     "text": "A 8 PIES DEL SUELO",
+     "size": 115,
+     "color": "yellow",
+     "y": 260,
+     "t": 0
+    },
+    {
+     "type": "caption",
+     "text": "8 pies = 2,44 metros",
+     "y": 620,
+     "t": 1.2
+    },
+    {
+     "type": "pill",
+     "text": "¡LA MISMA ALTURA QUE HOY!",
+     "y": 840,
+     "t": 3.2,
+     "bg": "red",
+     "size": 50
+    },
+    {
+     "type": "mascot",
+     "pose": "wave",
+     "x": 540,
+     "h": 620,
+     "t": 0.5,
+     "y": 1850
+    }
+   ]
+  },
+  {
+   "bg": "red",
+   "min_dur": 5.5,
+   "voice": "Desde entonces, la anchura de la portería no ha cambiado ni un centímetro. ¡Más de ciento sesenta años!",
+   "elements": [
+    {
+     "type": "title",
+     "text": "¡SIN CAMBIOS!",
+     "size": 150,
+     "color": "white",
+     "y": 270,
+     "t": 0
+    },
+    {
+     "type": "title",
+     "text": "+160 AÑOS",
+     "size": 130,
+     "color": "yellow",
+     "y": 600,
+     "t": 0.5,
+     "wobble": 2
+    },
+    {
+     "type": "caption",
+     "text": "La anchura de la portería no ha cambiado ni un centímetro",
+     "y": 980,
+     "t": 1.4
+    },
+    {
+     "type": "mascot",
+     "pose": "shock",
+     "x": 540,
+     "h": 480,
+     "t": 0.6,
+     "y": 1880
+    }
+   ]
+  },
+  {
+   "bg": "green",
+   "min_dur": 3.6,
+   "voice": "¿Lo sabías? ¡Soy Tikitaka! Síguenos para más curiosidades.",
+   "elements": [
+    {
+     "type": "title",
+     "text": "¿LO SABÍAS?",
+     "size": 160,
+     "color": "yellow",
+     "y": 300,
+     "t": 0
+    },
+    {
+     "type": "pill",
+     "text": "SÍGUENOS PARA MÁS CURIOSIDADES",
+     "size": 54,
+     "bg": "red",
+     "y": 560,
+     "t": 0.4
+    },
+    {
+     "type": "title",
+     "text": "COMENTA QUÉ QUIERES SABER",
+     "size": 70,
+     "color": "white",
+     "y": 760,
+     "t": 0.8
+    },
+    {
+     "type": "mascot",
+     "pose": "run",
+     "x": 540,
+     "y": 1800,
+     "h": 650,
+     "t": 0,
+     "enter": "run"
+    }
+   ]
+  }
+ ]
+}
