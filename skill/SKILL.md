@@ -11,15 +11,29 @@ en el repo público GitHub `diaz2806/tikitaka-media` (carpeta `videos/`).
 
 Formato: Reel/TikTok vertical 1080x1920, 30 fps, 30–45 s. Fondo de rayos que gira, títulos gruesos
 con contorno negro y sombra roja, subtítulos en cajas oscuras, la mascota balón que hace "pop",
-voz IA aguda y animada, música de marimba muy baja y sonidos de pop en cada elemento.
+voz de muñeco animada (Edge TTS), música de marimba de fondo y sonidos de pop en cada elemento.
 Referencia completa: `examples/por-que-11/` (spec.json + imágenes).
 
 ## Requisitos
-- La voz (Piper, `es_ES-davefx-medium`, licencia CC0) se descarga de huggingface.co en la primera
-  ejecución, a `~/.cache/piper-voices`. Si la descarga falla con 403, dile al usuario que en
-  claude.ai > Ajustes > Capacidades > "Sitios web permitidos" > Gestionar añada `huggingface.co`,
-  `*.huggingface.co` y `*.hf.co`.
-- `piper-tts` se instala solo. También hacen falta ffmpeg, numpy, opencv-python y Pillow.
+- Voz: **Microsoft Edge TTS** (gratis), `es-ES-AlvaroNeural` con +22 % de velocidad y +70 Hz de tono (la voz "C"
+  elegida por Alberto: aguda, rápida, de muñeco). `edge-tts` se instala solo. Si falla con 403, dile al usuario que
+  en claude.ai > Ajustes > Capacidades > "Sitios web permitidos" > Gestionar añada `speech.platform.bing.com`.
+  NO uses Piper ni subas el tono con ffmpeg: suena robótico (Alberto lo descartó).
+- También hacen falta ffmpeg, numpy, opencv-python y Pillow.
+
+## Cómo escribir la voz (lo que la hace sonar animada)
+El motor da a cada frase su propia entonación según la puntuación, así que **la puntuación es la interpretación**:
+- `¡...!` sube el tono y acelera: para datos sorprendentes.  `¿...?` sube: para preguntas.
+- `...` al final baja y frena: para el suspense ("Al principio...").
+- `¡¿Veinte?!` (corto, con ¡¿ ?!) sube mucho: sorpresa exagerada.
+- Si la frase empieza por "Sí, sí", "Pues", "Eso sí" u "Ojo", suena a remate o broma.
+Estilo: frases cortas (máx. 12–14 palabras), muletillas de personaje ("¡Eh, eh, eh!", "¿Tú sabías esto?", "¡Venga ya!",
+"Sí, sí… lo que oyes"), repetir el número sorprendente como exclamación, y hablar al espectador de tú. Un vídeo
+= 8–14 trozos de voz. Cierre: "¿Lo sabías? ¡Soy Tikitaka! Síguenos para más curiosidades."
+Para controlarlo a mano, `voice` puede ser una lista:
+`[{"t": "¡Eh, eh, eh!", "rate": 12, "pitch": 35, "fx": "pop"}, {"t": "¡¿Veinte?!", "pitch": 60, "fx": "boing"}]`
+(`rate` en % y `pitch` en Hz, sumados a la base; `fx`: `pop` antes, `whistle` o `boing` después). Usa `boing` y
+`whistle` 1–2 veces por vídeo como mucho, en el dato estrella.
 
 ## Flujo para cada vídeo
 1. **Datos**: busca el tema en la web (fuentes oficiales primero: IFAB/FIFA o hemerotecas) y
@@ -28,7 +42,7 @@ Referencia completa: `examples/por-que-11/` (spec.json + imágenes).
 2. **Guion**: 6–8 escenas. Gancho con la pregunta (portada), contexto, giro o dato sorprendente,
    cierre con la voz "¡Soy Tikitaka! Síguenos para más curiosidades". Cada escena lleva una frase de voz de
    2 a 6 s. En la voz, escribe los números con letras ("mil ochocientos noventa y siete",
-   "once") para que Piper no los lea mal; en pantalla van en cifras.
+   "once") para que la voz no los lea mal; en pantalla van en cifras.
 3. **Portada automática (por defecto)**: la primera escena es
    `{"autocover": "¿Pregunta?", "badge": "11", "pose": "point", "min_dur": 2.6, "voice": "..."}`
    (pregunta enorme, Tikitaka señalando, chapa opcional, "¿LO SABÍAS?" y @tikitakadatos). No
@@ -65,7 +79,8 @@ Referencia completa: `examples/por-que-11/` (spec.json + imágenes).
     "elements": [ {"type": "title", ...}, {"type": "mascot", ...} ]}
  ]}
 ```
-- `music`: "a" (marimba alegre, la elegida), "b" (ukelele) o "none". `music_vol`: 0.11 por defecto.
+- `music`: "a" (marimba alegre, la elegida), "b" (ukelele) o "none". `music_vol`: 0.2 por defecto (se baja sola
+  cuando habla Tikitaka y sube en los huecos). Nunca sin música: Alberto quiere fondo siempre.
 - La duración de cada escena es `max(min_dur, duración de la voz + 0.8 s)`.
 - `bg`: green | blue | orange | purple | red. Alterna los colores entre escenas.
 - Todos los elementos aceptan `t` (segundo de la escena en que aparecen con pop), `x` e `y`

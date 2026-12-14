@@ -1,7 +1,7 @@
 {
   "title": "¿Por qué son 11 jugadores?",
   "music": "a",
-  "music_vol": 0.11,
+  "music_vol": 0.2,
   "scenes": [
     {"cover": "cover.jpg", "min_dur": 2.6,
      "voice": "¿Por qué en el fútbol juegan once jugadores?"},

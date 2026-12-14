@@ -20,9 +20,6 @@ from music import style_a, style_b, master, SR
 W, H, FPS = 1080, 1920, 30
 FT = os.path.join(ROOT, 'assets/fonts/LuckiestGuy-Regular.ttf')
 MASCOT_DIR = os.path.join(ROOT, 'assets/mascot')
-VOICE_DIR = os.path.expanduser('~/.cache/piper-voices')
-VOICE = 'es_ES-davefx-medium'
-VOICE_URL = 'https://huggingface.co/rhasspy/piper-voices/resolve/main/es/es_ES/davefx/medium/'
 
 COLORS = {'white': (255,255,255), 'yellow': (255,215,40), 'red': (220,30,40), 'blue': (40,90,220),
           'green': (40,160,60), 'black': (20,20,20), 'orange': (250,140,20)}
@@ -225,25 +222,78 @@ def frame(scene, t, dur, base_dir):
     return fr
 
 # ---------------- audio ----------------
-def ensure_voice():
-    os.makedirs(VOICE_DIR, exist_ok=True)
-    for ext in ['.onnx', '.onnx.json']:
-        p = os.path.join(VOICE_DIR, VOICE+ext)
-        if not os.path.exists(p) or os.path.getsize(p) < 1000:
-            subprocess.run(['curl', '-sSfL', '-o', p, VOICE_URL+VOICE+ext], check=True)
-    try: import piper  # noqa
-    except ImportError:
-        subprocess.run([sys.executable, '-m', 'pip', 'install', '-q', '--break-system-packages', 'piper-tts'], check=True)
-    return os.path.join(VOICE_DIR, VOICE+'.onnx')
+# ---------------- voz (Microsoft Edge neural, gratis) ----------------
+VOICE_NAME = 'es-ES-AlvaroNeural'   # voz "C" elegida: aguda, rápida, de muñeco
+BASE_RATE, BASE_PITCH = 22, 70      # % de velocidad y Hz de tono sobre la voz normal
 
-def tts(text, out, model):
-    """Voz 2 elegida: davefx rápida y expresiva, subida de tono (dibujo animado)."""
-    raw = out + '.raw.wav'
+def ensure_voice():
+    try: import edge_tts  # noqa
+    except ImportError:
+        subprocess.run([sys.executable, '-m', 'pip', 'install', '-q', '--break-system-packages', 'edge-tts'], check=True)
+    return VOICE_NAME
+
+def _edge(text, rate, pitch, out):
+    """Una llamada a Edge TTS. En entornos con proxy usa su CA (variable EDGE_CA o ~/.ccr/ca-bundle.crt)."""
+    code = (
+        "import sys,asyncio,os,certifi\n"
+        "ca=os.environ.get('EDGE_CA') or os.path.expanduser('~/.ccr/ca-bundle.crt')\n"
+        "if os.path.exists(ca): certifi.where=lambda: ca\n"
+        "import edge_tts\n"
+        "asyncio.run(edge_tts.Communicate(sys.argv[1], sys.argv[2], rate=sys.argv[3], pitch=sys.argv[4]).save(sys.argv[5]))\n")
     for _ in range(3):
-        subprocess.run([sys.executable, '-m', 'piper', '-m', model, '--length-scale', '0.80', '--noise-scale', '0.8',
-                        '--noise-w-scale', '0.8', '-f', raw], input=text.encode(), capture_output=True)
-        if os.path.exists(raw) and os.path.getsize(raw) > 1000: break
-    subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', raw, '-af', 'asetrate=22050*1.26,aresample=22050,atempo=0.85', out], check=True)
+        r = subprocess.run([sys.executable, '-c', code, text, VOICE_NAME, f'{BASE_RATE+rate:+d}%', f'{BASE_PITCH+pitch:+d}Hz', out],
+                           capture_output=True)
+        if r.returncode == 0 and os.path.exists(out) and os.path.getsize(out) > 500: return
+    raise RuntimeError('Edge TTS falló: ' + r.stderr.decode(errors='ignore')[-300:])
+
+def auto_segments(text):
+    """Parte el texto en trozos y da a cada uno su entonación: así no lee 'en recto'."""
+    import re
+    parts = [p.strip() for p in re.findall(r'[^.!?…]+(?:[.!?…]+|$)', text.replace('...', '…')) if p.strip()]
+    segs = []
+    for p in parts:
+        if re.search(r'^¡¿|\?!$', p) and len(p) < 18:      seg = (0, 55, None)   # "¡¿Veinte?!" sorpresa
+        elif p.startswith('¡') or p.endswith('!'):          seg = (10, 30, None)  # exclamación: sube y acelera
+        elif p.startswith('¿') or p.endswith('?'):          seg = (6, 25, None)   # pregunta: sube
+        elif p.endswith('…'):                               seg = (-10, -15, None)  # suspense: baja y frena
+        elif re.match(r'^(sí|pues|eso sí|ojo|vale|bueno)\b', p, re.I): seg = (-5, -20, None)  # remate
+        else:                                               seg = (0, 0, None)
+        segs.append({'t': p.replace('…', '...'), 'rate': seg[0], 'pitch': seg[1]})
+    return segs
+
+def _sfx(kind):
+    t = lambda d: np.arange(int(d*SR))/SR
+    if kind == 'boing':
+        x = t(0.45); f = 180+120*np.sin(2*np.pi*9*x)*np.exp(-x*3)+x*200
+        return np.sin(2*np.pi*np.cumsum(f)/SR)*np.exp(-x*4)*0.35
+    if kind == 'whistle':
+        x = t(0.35); f = 600+1400*x/0.35
+        return np.sin(2*np.pi*np.cumsum(f)/SR)*np.sin(np.pi*x/0.35)*0.18
+    x = t(0.08); f = 900*np.exp(-x*18)+300
+    return np.sin(2*np.pi*np.cumsum(f)/SR)*np.exp(-x*40)*0.3
+
+def tts(voice, out, _model=None):
+    """voice: texto (entonación automática) o lista de {t, rate, pitch, fx: pop|whistle|boing}."""
+    segs = auto_segments(voice) if isinstance(voice, str) else voice
+    pieces = []
+    for i, sg in enumerate(segs):
+        f = f'{out}.{i}.mp3'
+        _edge(sg['t'], sg.get('rate', 0), sg.get('pitch', 0), f)
+        a = load_wav(f)
+        nz = np.where(np.abs(a) > 0.01)[0]
+        if len(nz): a = a[max(0, nz[0]-300):nz[-1]+600]
+        fx = sg.get('fx')
+        if fx == 'pop': a = np.concatenate([_sfx('pop'), np.zeros(1500), a])
+        elif fx in ('whistle', 'boing'): a = np.concatenate([a, np.zeros(800), _sfx(fx)])
+        pieces += [a, np.zeros(int(0.09*SR))]
+    x = np.concatenate(pieces) if pieces else np.zeros(1)
+    raw = out + '.raw.wav'
+    with wave.open(raw, 'wb') as w:
+        w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((np.clip(x, -1, 1)*32767).astype(np.int16).tobytes())
+    # sonido "de tele": brillo + compresión + volumen constante
+    subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', raw, '-af',
+                    'highpass=f=90,equalizer=f=3500:t=q:w=1:g=4,acompressor=threshold=-18dB:ratio=3:attack=5:release=80,loudnorm=I=-15',
+                    '-ar', str(SR), '-ac', '1', out], check=True)
 
 def load_wav(f):
     d = subprocess.run(['ffmpeg', '-v', 'error', '-i', f, '-ar', str(SR), '-ac', '1', '-f', 's16le', '-'], capture_output=True).stdout
@@ -312,7 +362,10 @@ def main():
     mus = np.zeros(N)
     if mstyle in ('a', 'b'):
         m = master((style_a if mstyle == 'a' else style_b)(T), T); mus[:len(m)] = m[:N]
-    mix = voice + sfx*0.3 + mus*spec.get('music_vol', 0.11)
+    # música audible pero por debajo de la voz: baja cuando habla Tikitaka y sube en los huecos
+    env = np.convolve(np.abs(voice), np.ones(int(0.25*SR))/(0.25*SR), 'same')
+    duck = 1 - 0.55*np.clip(env/0.04, 0, 1)
+    mix = voice + sfx*0.3 + mus*spec.get('music_vol', 0.2)*duck
     mix = mix/np.max(np.abs(mix))*0.89
     wav = os.path.join(work, 'mix.wav')
     with wave.open(wav, 'wb') as w:
