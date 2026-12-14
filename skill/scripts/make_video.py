@@ -165,6 +165,34 @@ def _capbox(im, pad):
     ImageDraw.Draw(box).rounded_rectangle((0,0,box.width-1,box.height-1), radius=34, fill=(10,10,25,190))
     box.alpha_composite(im, (pad, pad//2)); return box
 
+def _bezier(pts, n=120):
+    pts = np.array(pts, float); out = []
+    for u in np.linspace(0, 1, n):
+        q = pts.copy()
+        while len(q) > 1: q = (1-u)*q[:-1] + u*q[1:]
+        out.append(q[0])
+    return np.array(out)
+
+def draw_path(fr, e, t):
+    """Trayectoria animada (curva de Bézier) que se dibuja poco a poco con un balón en la punta.
+    Campos: points [[x,y],...] (2-4 puntos), t, dur, color, width, ball (true)."""
+    t0 = e.get('t', 0); d = e.get('dur', 1.4)
+    if t < t0: return
+    k = ease_out((t - t0)/d) if e.get('ease', True) else min(1, (t-t0)/d)
+    P = _bezier(e['points']); n = max(2, int(len(P)*k))
+    d_ = ImageDraw.Draw(fr)
+    c = col(e.get('color', 'yellow')); w = e.get('width', 14)
+    pts = [tuple(p) for p in P[:n]]
+    d_.line(pts, fill=(20,20,20), width=w+10, joint='curve')
+    if e.get('dashed'):
+        for i in range(0, len(pts)-1, 2): d_.line(pts[i:i+2], fill=c, width=w)
+    else:
+        d_.line(pts, fill=c, width=w, joint='curve')
+    if e.get('ball', True):
+        x, y = pts[-1]; r = e.get('ball_r', 30)
+        d_.ellipse((x-r, y-r, x+r, y+r), fill=(255,255,255), outline=(20,20,20), width=6)
+        d_.regular_polygon((x, y, r*0.42), 5, rotation=(t*400) % 360, fill=(20,20,20))
+
 def draw_element(fr, e, t, base_dir):
     ty = e['type']; t0 = e.get('t', 0)
     wob = math.sin(t*3)*e.get('wobble', 0)
@@ -192,6 +220,8 @@ def draw_element(fr, e, t, base_dir):
             pop(fr, player_icon(cols[(i//nc) % len(cols)]), x, y, t, t0 + i*e.get('stagger', 0.045), dur=0.25)
     elif ty == 'mascot':
         draw_mascot(fr, e, t)
+    elif ty == 'path':
+        draw_path(fr, e, t)
 
 def autocover(scene, t):
     """Portada automática sin Gemini: pregunta enorme + Tikitaka señalando + etiqueta."""
@@ -207,9 +237,26 @@ def autocover(scene, t):
     if t < 0.12: fr = Image.blend(fr, Image.new('RGBA', (W, H), (255,255,255,255)), 1-t/0.12)
     return fr
 
+def draw_words(fr, scene, t):
+    """Subtítulos palabra a palabra, grandes y centrados (como las cuentas virales)."""
+    ws = scene.get('_words') or []
+    cur = [w for w in ws if w[0] <= t < max(w[1], w[0]+0.18) + 0.08]
+    if not cur: return
+    w0, w1, txt = cur[-1]
+    im = text_block(txt.upper().strip('.,;:'), scene.get('sub_size', 118), (255,255,255), shadow=(20,20,20), stroke=12, maxw=1000)
+    k = ease_back((t - w0)/0.12)
+    paste_scaled(fr, im, W/2, scene.get('sub_y', 1290), 0.85 + 0.15*k)
+
+def camera(fr, t, dur):
+    z = 1.0 + 0.045*(t/max(dur, 0.1))
+    if z <= 1.001: return fr
+    a = np.array(fr); h, w = a.shape[:2]
+    M = np.float32([[z, 0, (1-z)*w/2], [0, z, (1-z)*h/2]])
+    return Image.fromarray(cv2.warpAffine(a, M, (w, h)))
+
 def frame(scene, t, dur, base_dir):
     if 'autocover' in scene:
-        return autocover(scene, t)
+        return autocover(scene, t)  # la portada lleva su propio texto: sin subtítulos
     if 'cover' in scene:
         def mk(): return Image.open(os.path.join(base_dir, scene['cover'])).convert('RGB')
         c = cached(('cover', scene['cover']), mk)
@@ -219,6 +266,8 @@ def frame(scene, t, dur, base_dir):
         return fr
     fr = bg(scene.get('bg', 'green'), t)
     for e in scene.get('elements', []): draw_element(fr, e, t, base_dir)
+    fr = camera(fr, t, dur)
+    if scene.get('_subs', True): draw_words(fr, scene, t)
     return fr
 
 # ---------------- audio ----------------
@@ -233,17 +282,27 @@ def ensure_voice():
     return VOICE_NAME
 
 def _edge(text, rate, pitch, out):
-    """Una llamada a Edge TTS. En entornos con proxy usa su CA (variable EDGE_CA o ~/.ccr/ca-bundle.crt)."""
+    """Una llamada a Edge TTS: guarda el mp3 y out+'.words.json' con el tiempo de cada palabra.
+    En entornos con proxy usa su CA (variable EDGE_CA o ~/.ccr/ca-bundle.crt)."""
     code = (
-        "import sys,asyncio,os,certifi\n"
+        "import sys,asyncio,os,json,certifi\n"
         "ca=os.environ.get('EDGE_CA') or os.path.expanduser('~/.ccr/ca-bundle.crt')\n"
         "if os.path.exists(ca): certifi.where=lambda: ca\n"
         "import edge_tts\n"
-        "asyncio.run(edge_tts.Communicate(sys.argv[1], sys.argv[2], rate=sys.argv[3], pitch=sys.argv[4]).save(sys.argv[5]))\n")
+        "async def m():\n"
+        "  c=edge_tts.Communicate(sys.argv[1], sys.argv[2], rate=sys.argv[3], pitch=sys.argv[4], boundary='WordBoundary')\n"
+        "  w=[]\n"
+        "  with open(sys.argv[5],'wb') as f:\n"
+        "    async for ch in c.stream():\n"
+        "      if ch['type']=='audio': f.write(ch['data'])\n"
+        "      elif ch['type']=='WordBoundary': w.append([ch['offset']/1e7,(ch['offset']+ch['duration'])/1e7,ch['text']])\n"
+        "  json.dump(w,open(sys.argv[5]+'.words.json','w'))\n"
+        "asyncio.run(m())\n")
     for _ in range(3):
         r = subprocess.run([sys.executable, '-c', code, text, VOICE_NAME, f'{BASE_RATE+rate:+d}%', f'{BASE_PITCH+pitch:+d}Hz', out],
                            capture_output=True)
-        if r.returncode == 0 and os.path.exists(out) and os.path.getsize(out) > 500: return
+        if r.returncode == 0 and os.path.exists(out) and os.path.getsize(out) > 500:
+            return json.load(open(out + '.words.json'))
     raise RuntimeError('Edge TTS falló: ' + r.stderr.decode(errors='ignore')[-300:])
 
 def auto_segments(text):
@@ -275,17 +334,23 @@ def _sfx(kind):
 def tts(voice, out, _model=None):
     """voice: texto (entonación automática) o lista de {t, rate, pitch, fx: pop|whistle|boing}."""
     segs = auto_segments(voice) if isinstance(voice, str) else voice
-    pieces = []
+    pieces, words, cur = [], [], 0
     for i, sg in enumerate(segs):
         f = f'{out}.{i}.mp3'
-        _edge(sg['t'], sg.get('rate', 0), sg.get('pitch', 0), f)
+        wt = _edge(sg['t'], sg.get('rate', 0), sg.get('pitch', 0), f)
         a = load_wav(f)
         nz = np.where(np.abs(a) > 0.01)[0]
-        if len(nz): a = a[max(0, nz[0]-300):nz[-1]+600]
+        s0 = max(0, nz[0]-300) if len(nz) else 0
+        if len(nz): a = a[s0:nz[-1]+600]
+        pre = 0
         fx = sg.get('fx')
-        if fx == 'pop': a = np.concatenate([_sfx('pop'), np.zeros(1500), a])
+        if fx == 'pop':
+            p_ = np.concatenate([_sfx('pop'), np.zeros(1500)]); pre = len(p_); a = np.concatenate([p_, a])
         elif fx in ('whistle', 'boing'): a = np.concatenate([a, np.zeros(800), _sfx(fx)])
-        pieces += [a, np.zeros(int(0.09*SR))]
+        base = (cur + pre - s0) / SR
+        words += [[base + w0, base + w1, txt] for w0, w1, txt in wt]
+        gap = np.zeros(int(0.09*SR))
+        pieces += [a, gap]; cur += len(a) + len(gap)
     x = np.concatenate(pieces) if pieces else np.zeros(1)
     raw = out + '.raw.wav'
     with wave.open(raw, 'wb') as w:
@@ -294,6 +359,7 @@ def tts(voice, out, _model=None):
     subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', raw, '-af',
                     'highpass=f=90,equalizer=f=3500:t=q:w=1:g=4,acompressor=threshold=-18dB:ratio=3:attack=5:release=80,loudnorm=I=-15',
                     '-ar', str(SR), '-ac', '1', out], check=True)
+    return words
 
 def load_wav(f):
     d = subprocess.run(['ffmpeg', '-v', 'error', '-i', f, '-ar', str(SR), '-ac', '1', '-f', 's16le', '-'], capture_output=True).stdout
@@ -321,6 +387,7 @@ def main():
     spec = json.load(open(spec_path)); base_dir = os.path.dirname(os.path.abspath(spec_path))
     work = os.path.join(base_dir, 'build'); os.makedirs(work, exist_ok=True)
     scenes = spec['scenes']
+    for sc in scenes: sc['_subs'] = spec.get('subtitles', True) and sc.get('subtitles', True)
     if stills:
         sd = os.path.join(base_dir, 'stills'); os.makedirs(sd, exist_ok=True)
         for i, sc in enumerate(scenes):
@@ -332,7 +399,7 @@ def main():
     for i, sc in enumerate(scenes):
         vf = os.path.join(work, f'v{i+1}.wav')
         if sc.get('voice'):
-            tts(sc['voice'], vf, model); v = load_wav(vf)
+            sc['_words'] = [[w0+0.25, w1+0.25, t] for w0, w1, t in tts(sc['voice'], vf, model)]; v = load_wav(vf)
         else: v = np.zeros(1)
         voices.append(v)
         durs.append(round(max(sc.get('min_dur', 3.5), len(v)/SR + 0.25 + 0.55), 2))

@@ -35,6 +35,23 @@ Para controlarlo a mano, `voice` puede ser una lista:
 (`rate` en % y `pitch` en Hz, sumados a la base; `fx`: `pop` antes, `whistle` o `boing` después). Usa `boing` y
 `whistle` 1–2 veces por vídeo como mucho, en el dato estrella.
 
+## Estilo viral (aprendido de cuentas grandes como @resultaaquee)
+- **Subtítulos palabra a palabra**: automáticos (grandes y centrados, sincronizados con la voz). Posición con
+  `sub_y` en la escena (por defecto 1290); deja ese hueco libre. Se quitan con `"subtitles": false`.
+- **Poco texto en pantalla**: en los vídeos nuevos NO uses elementos `caption`; la voz y los subtítulos cuentan la
+  historia. En pantalla solo un título corto, chapas, píldoras con la palabra clave y dibujos grandes.
+- **Cuenta una historia, no una lista**: "Resulta que en 1970...", situación rara al principio, giro, remate.
+  Tikitaka actúa (sorprendido, pensando, corriendo), no solo señala.
+- Zoom lento de cámara en todas las escenas (automático).
+
+## Series
+- **Curiosidades** (la base): un dato histórico o de reglamento contado como historia.
+- **"Tikitaka te enseña"** (2 por semana): técnica (faltas con rosca, penaltis, pase exterior, control orientado,
+  chutar más fuerte, vaselina...). La técnica se contrasta como los datos (fuentes de entrenadores) y NUNCA se
+  promete lo imposible ("marcarás todas"): usa "tus faltas cambiarán", "el secreto que nadie te explica".
+  Cierre: "Guárdalo y pruébalo en tu próximo partido". Diagramas dibujados con Pillow (balón con punto de golpeo,
+  vista desde arriba) + elemento `path` para trayectorias. Ejemplo completo: `examples/faltas-con-rosca/`.
+
 ## Flujo para cada vídeo
 1. **Datos**: busca el tema en la web (fuentes oficiales primero: IFAB/FIFA o hemerotecas) y
    contrasta cada cifra o fecha con al menos 2 fuentes. Lo que sea teoría se dice como teoría
@@ -94,7 +111,8 @@ Para controlarlo a mano, `voice` puede ser una lista:
 | pill | text, size, bg (red/yellow), fg | etiqueta tipo "¿LO SABÍAS?" o un dato extra |
 | image | path, h, cutout (true quita el fondo blanco) | ilustraciones de Gemini o PNG propios |
 | icons | count, cols, colors, stagger, spacing | muñequitos de jugadores que van apareciendo |
-| mascot | pose, x, y (base de los pies, ≈1800–1880), h (450–760), flip, enter ("run") | poses: wave, point, think, shock, run |
+| mascot | pose, x, y (base de los pies, ≈1800–1880), h (380–760), flip, enter ("run") | poses: wave, point, think, shock, run |
+| path | points [[x,y]×2–4] (curva Bézier), t, dur, color, width, ball (true), dashed | trayectoria que se dibuja con un balón en la punta |
 
 Reglas de maquetación: el título arriba, la mascota abajo (el tercio inferior es suyo) y el
 caption entre los dos. Que no se solapen: deja 30 px o más entre las cajas. Un mensaje por escena.
