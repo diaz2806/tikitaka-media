@@ -52,6 +52,10 @@ Para controlarlo a mano, `voice` puede ser una lista:
   Cierre: "Guárdalo y pruébalo en tu próximo partido". Diagramas dibujados con Pillow (balón con punto de golpeo,
   vista desde arriba) + elemento `path` para trayectorias. Ejemplo completo: `examples/faltas-con-rosca/`.
 
+## Ideas de Alberto
+Antes de elegir temas, lee `IDEAS.md` en la raíz del repo `tikitaka-media` (o pídeselo al usuario si no
+lo tienes): ahí apunta Alberto lo que quiere hacer y va primero. Marca con [x] lo que hagas.
+
 ## Flujo para cada vídeo
 1. **Datos**: busca el tema en la web (fuentes oficiales primero: IFAB/FIFA o hemerotecas) y
    contrasta cada cifra o fecha con al menos 2 fuentes. Lo que sea teoría se dice como teoría
@@ -154,7 +158,7 @@ Cada vídeo lleva su descripción y sus hashtags en `posts.json` (o en la respue
 - 2–3 del tema concreto, que es lo que la gente busca: el reglamento, el objeto, el torneo, el país o el equipo del dato
   (`#reglasdelfutbol` `#mundial` `#balondeoro` `#laliga`…). Si sale un club o una selección, su hashtag (solo el
   nombre, sin usar su escudo en el vídeo).
-- 1–2 de actualidad: antes de cada tanda, busca en la web qué está sonando esa semana en el fútbol español
+- 1–2 de actualidad o virales (pueden ser de público amplio si el vídeo los menciona aunque sea de pasada): antes de cada tanda, busca en la web qué está sonando esa semana en el fútbol español
   (partido grande, fichaje, torneo) y, si el vídeo tiene relación real, añade ese hashtag. Si no la tiene, no lo metas:
   un hashtag sin relación hace que el vídeo llegue a gente a la que no le interesa y lo hunde.
 - 1 de formato: `#sabiasque` o `#datoscuriosos`. En TikTok añade `#fyp` o `#parati`; en Instagram, `#reels`.
