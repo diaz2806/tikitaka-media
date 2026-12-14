@@ -1,12 +1,19 @@
 {
  "music": "a",
- "music_vol": 0.11,
+ "music_vol": 0.2,
  "scenes": [
   {
    "autocover": "¿Por qué la portería mide 7,32 m?",
    "badge": "7,32",
    "min_dur": 2.6,
-   "voice": "¿Por qué la portería mide siete metros y treinta y dos centímetros?"
+   "voice": [
+    {
+     "t": "¿Por qué la portería mide siete metros y treinta y dos centímetros?",
+     "rate": 6,
+     "pitch": 25,
+     "fx": "pop"
+    }
+   ]
   },
   {
    "bg": "blue",
@@ -83,7 +90,24 @@
   {
    "bg": "purple",
    "min_dur": 6,
-   "voice": "Pusieron los palos a ocho yardas. Y ocho yardas son... ¡siete con treinta y dos metros!",
+   "voice": [
+    {
+     "t": "Pusieron los palos a ocho yardas.",
+     "rate": 0,
+     "pitch": 0
+    },
+    {
+     "t": "Y ocho yardas son...",
+     "rate": -10,
+     "pitch": -15
+    },
+    {
+     "t": "¡siete con treinta y dos metros!",
+     "rate": 10,
+     "pitch": 30,
+     "fx": "boing"
+    }
+   ],
    "elements": [
     {
      "type": "title",
@@ -245,7 +269,19 @@
   {
    "bg": "green",
    "min_dur": 3.6,
-   "voice": "¿Lo sabías? ¡Soy Tikitaka! Síguenos para más curiosidades.",
+   "voice": [
+    {
+     "t": "¿Lo sabías?",
+     "rate": 6,
+     "pitch": 30
+    },
+    {
+     "t": "¡Soy Tikitaka! Síguenos para más curiosidades.",
+     "rate": 8,
+     "pitch": 25,
+     "fx": "pop"
+    }
+   ],
    "elements": [
     {
      "type": "title",

@@ -27,11 +27,11 @@ El motor da a cada frase su propia entonación según la puntuación, así que *
 - `...` al final baja y frena: para el suspense ("Al principio...").
 - `¡¿Veinte?!` (corto, con ¡¿ ?!) sube mucho: sorpresa exagerada.
 - Si la frase empieza por "Sí, sí", "Pues", "Eso sí" u "Ojo", suena a remate o broma.
-Estilo: frases cortas (máx. 12–14 palabras), muletillas de personaje ("¡Eh, eh, eh!", "¿Tú sabías esto?", "¡Venga ya!",
-"Sí, sí… lo que oyes"), repetir el número sorprendente como exclamación, y hablar al espectador de tú. Un vídeo
+Estilo: frases cortas (máx. 12–14 palabras), muletillas de personaje ("¿Tú sabías esto?", "¡Venga ya!", "Sí, sí… lo que oyes",
+"Ojo, que…"). NUNCA empieces con "¡Eh, eh, eh!" (a Alberto no le gusta): el vídeo arranca directo con la pregunta, repetir el número sorprendente como exclamación, y hablar al espectador de tú. Un vídeo
 = 8–14 trozos de voz. Cierre: "¿Lo sabías? ¡Soy Tikitaka! Síguenos para más curiosidades."
 Para controlarlo a mano, `voice` puede ser una lista:
-`[{"t": "¡Eh, eh, eh!", "rate": 12, "pitch": 35, "fx": "pop"}, {"t": "¡¿Veinte?!", "pitch": 60, "fx": "boing"}]`
+`[{"t": "¿Por qué son once?", "rate": 6, "pitch": 25, "fx": "pop"}, {"t": "¡¿Veinte?!", "pitch": 60, "fx": "boing"}]`
 (`rate` en % y `pitch` en Hz, sumados a la base; `fx`: `pop` antes, `whistle` o `boing` después). Usa `boing` y
 `whistle` 1–2 veces por vídeo como mucho, en el dato estrella.
 

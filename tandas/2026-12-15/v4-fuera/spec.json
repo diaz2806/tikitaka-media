@@ -1,11 +1,18 @@
 {
  "music": "a",
- "music_vol": 0.11,
+ "music_vol": 0.2,
  "scenes": [
   {
    "autocover": "¿Quién inventó el fuera de juego?",
    "min_dur": 2.6,
-   "voice": "¿Quién inventó el fuera de juego?"
+   "voice": [
+    {
+     "t": "¿Quién inventó el fuera de juego?",
+     "rate": 6,
+     "pitch": 25,
+     "fx": "pop"
+    }
+   ]
   },
   {
    "bg": "blue",
@@ -45,7 +52,14 @@
   {
    "bg": "orange",
    "min_dur": 6,
-   "voice": "Y era durísimo: como en el rugby, si estabas por delante del balón, ¡estabas en fuera de juego!",
+   "voice": [
+    {
+     "t": "Y era durísimo: como en el rugby, si estabas por delante del balón, ¡estabas en fuera de juego!",
+     "rate": 10,
+     "pitch": 30,
+     "fx": "boing"
+    }
+   ],
    "elements": [
     {
      "type": "title",
@@ -166,7 +180,19 @@
   {
    "bg": "blue",
    "min_dur": 6.5,
-   "voice": "Así que en mil novecientos veinticinco lo cambiaron: desde entonces bastan dos rivales. ¡Y así seguimos hoy!",
+   "voice": [
+    {
+     "t": "Así que en mil novecientos veinticinco lo cambiaron: desde entonces bastan dos rivales.",
+     "rate": 0,
+     "pitch": 0
+    },
+    {
+     "t": "¡Y así seguimos hoy!",
+     "rate": 10,
+     "pitch": 30,
+     "fx": "whistle"
+    }
+   ],
    "elements": [
     {
      "type": "badge",
@@ -242,7 +268,19 @@
   {
    "bg": "green",
    "min_dur": 3.6,
-   "voice": "¿Lo sabías? ¡Soy Tikitaka! Síguenos para más curiosidades.",
+   "voice": [
+    {
+     "t": "¿Lo sabías?",
+     "rate": 6,
+     "pitch": 30
+    },
+    {
+     "t": "¡Soy Tikitaka! Síguenos para más curiosidades.",
+     "rate": 8,
+     "pitch": 25,
+     "fx": "pop"
+    }
+   ],
    "elements": [
     {
      "type": "title",

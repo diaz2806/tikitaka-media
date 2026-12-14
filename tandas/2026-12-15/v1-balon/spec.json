@@ -1,11 +1,18 @@
 {
  "music": "a",
- "music_vol": 0.11,
+ "music_vol": 0.2,
  "scenes": [
   {
    "autocover": "¿Por qué el balón era blanco y negro?",
    "min_dur": 2.6,
-   "voice": "¿Por qué el balón de fútbol era blanco y negro?"
+   "voice": [
+    {
+     "t": "¿Por qué el balón de fútbol era blanco y negro?",
+     "rate": 6,
+     "pitch": 25,
+     "fx": "pop"
+    }
+   ]
   },
   {
    "bg": "blue",
@@ -46,7 +53,19 @@
   {
    "bg": "orange",
    "min_dur": 6,
-   "voice": "En el Mundial de mil novecientos setenta, en México, millones de personas lo veían por la tele. ¡Y casi todas en blanco y negro!",
+   "voice": [
+    {
+     "t": "En el Mundial de mil novecientos setenta, en México, millones de personas lo veían por la tele.",
+     "rate": 0,
+     "pitch": 0
+    },
+    {
+     "t": "¡Y casi todas en blanco y negro!",
+     "rate": 10,
+     "pitch": 30,
+     "fx": "whistle"
+    }
+   ],
    "elements": [
     {
      "type": "badge",
@@ -81,7 +100,19 @@
   {
    "bg": "purple",
    "min_dur": 5.5,
-   "voice": "La solución: un balón blanco con manchas negras, que se viera perfecto en cualquier tele. ¡Como yo!",
+   "voice": [
+    {
+     "t": "La solución: un balón blanco con manchas negras, que se viera perfecto en cualquier tele.",
+     "rate": 0,
+     "pitch": 0
+    },
+    {
+     "t": "¡Como yo!",
+     "rate": 10,
+     "pitch": 30,
+     "fx": "boing"
+    }
+   ],
    "elements": [
     {
      "type": "title",
@@ -220,7 +251,19 @@
   {
    "bg": "green",
    "min_dur": 3.6,
-   "voice": "¿Lo sabías? ¡Soy Tikitaka! Síguenos para más curiosidades.",
+   "voice": [
+    {
+     "t": "¿Lo sabías?",
+     "rate": 6,
+     "pitch": 30
+    },
+    {
+     "t": "¡Soy Tikitaka! Síguenos para más curiosidades.",
+     "rate": 8,
+     "pitch": 25,
+     "fx": "pop"
+    }
+   ],
    "elements": [
     {
      "type": "title",

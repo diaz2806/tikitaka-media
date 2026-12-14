@@ -1,11 +1,18 @@
 {
  "music": "a",
- "music_vol": 0.11,
+ "music_vol": 0.2,
  "scenes": [
   {
    "autocover": "¿El campo mide siempre lo mismo?",
    "min_dur": 2.6,
-   "voice": "¿Todos los campos de fútbol miden lo mismo?"
+   "voice": [
+    {
+     "t": "¿Todos los campos de fútbol miden lo mismo?",
+     "rate": 6,
+     "pitch": 25,
+     "fx": "pop"
+    }
+   ]
   },
   {
    "bg": "blue",
@@ -78,7 +85,19 @@
   {
    "bg": "purple",
    "min_dur": 6,
-   "voice": "Así que un campo puede ser ¡casi tres veces más grande que otro! Y los dos son legales.",
+   "voice": [
+    {
+     "t": "Así que un campo puede ser ¡casi tres veces más grande que otro!",
+     "rate": 10,
+     "pitch": 30,
+     "fx": "boing"
+    },
+    {
+     "t": "Y los dos son legales.",
+     "rate": 0,
+     "pitch": 0
+    }
+   ],
    "elements": [
     {
      "type": "title",
@@ -214,7 +233,19 @@
   {
    "bg": "green",
    "min_dur": 3.6,
-   "voice": "¿Lo sabías? ¡Soy Tikitaka! Síguenos para más curiosidades.",
+   "voice": [
+    {
+     "t": "¿Lo sabías?",
+     "rate": 6,
+     "pitch": 30
+    },
+    {
+     "t": "¡Soy Tikitaka! Síguenos para más curiosidades.",
+     "rate": 8,
+     "pitch": 25,
+     "fx": "pop"
+    }
+   ],
    "elements": [
     {
      "type": "title",
