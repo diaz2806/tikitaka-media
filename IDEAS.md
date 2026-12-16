@@ -9,10 +9,26 @@ de temas de skill/SKILL.md, y marca con [x] lo que ya esté hecho (con la fecha)
   tienen relación real. Sin imágenes, música ni logos de Nintendo: solo se menciona por el nombre.
   (Idea de Alberto, 15-12-2026)
 
+## Rumbo (16-12-2026)
+Alberto quiere centrar más la cuenta en **cosas que puedes aprender o hacer**, sin dejar del todo las curiosidades.
+Para las tandas: subir "Tikitaka te enseña" a 3 por semana y meter 1 vídeo "duelo físico" (abajo) por semana.
+Revisar en Metricool tras 2 semanas qué rinde más y ajustar el reparto.
+
 ## Series
-- [ ] **Tikitaka te enseña**: técnica con diagramas, 2 por semana. Hecho: faltas con rosca (sin publicar aún).
+- [ ] **Tikitaka te enseña** (ahora 3 por semana): técnica con diagramas. Hecho: faltas con rosca (sin publicar aún).
   Pendientes: penaltis, golpeo "a lo Cristiano" sin efecto, pase con el exterior, control orientado, chutar más
-  fuerte, vaselina.
+  fuerte, vaselina. Nuevas (sin verificar): saltar más alto para cabecear (impulso con una pierna o con dos),
+  proteger el balón con el cuerpo, primer toque con el pecho, cambio de ritmo para irte de tu marca,
+  regate de la croqueta, cómo colocarte en una barrera, chutar con la pierna mala.
+- [ ] **Duelo físico** (idea nueva, inspirada en un reel de baloncesto de @detrasdelsalto, "Edwards vs Morant:
+  tanque contra resorte", que Alberto vio petarlo): dos jugadores con físicos opuestos y el porqué de cómo
+  juegan cada uno. Monigotes de palo sencillos sobre fondo liso, una balanza con altura y peso de cada uno,
+  flechas de fuerza, una chapa con la diferencia ("+23 KG") y un final con la historia de alguno.
+  Tikitaka presenta y comenta; los monigotes se dibujan con Pillow y el elemento `path`.
+  Ideas (todo por contrastar): zancada larga contra pasos cortos (velocidad punta frente a regate en corto),
+  el delantero "tanque" contra el bajito que gira rápido, cómo un jugador bajo gana balones aéreos
+  (salto y momento de despegue), por qué los porteros altos llegan antes a la escuadra.
+  Ojo: datos físicos (altura, peso, velocidad) de fuentes oficiales y nada de fotos ni caras reales; solo monigotes y nombres.
 
 ## Formato
 - Estilo de @resultaaquee: historia con personajes que actúan, subtítulos palabra a palabra, poco texto en pantalla.
