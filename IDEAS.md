@@ -38,3 +38,9 @@ Revisar en Metricool tras 2 semanas qué rinde más y ajustar el reparto.
 - Alberto prefiere arriesgar con hashtags de público amplio cuando haya alguna relación con el vídeo
   ("traer público es público"). Regla: se pueden añadir 1–2 de temas virales si el vídeo los menciona aunque sea de
   pasada; nunca si no tienen nada que ver.
+
+## Material nuevo de Gemini (pedido el 16-12-2026)
+Alberto va subiendo poses a `skill/assets/mascot/`, objetos a `skill/assets/props/` y fondos a `skill/assets/fondos/`
+(lista y prompts en el doc "Pedidos a Gemini para Tikitaka"). En la tanda del sábado: limpiar la marca de agua de
+Gemini si quedó en una esquina, recortar con `cutout`, usar las poses nuevas y añadir al motor la opción de fondo con
+imagen (`bg_image`) para las escenas normales.
