@@ -3,18 +3,27 @@
  "music_vol": 0.2,
  "scenes": [
   {
-   "autocover": "¿Con cuántos se suspende un partido?",
-   "pose": "think",
-   "min_dur": 2.8,
+   "hook": "¡Con 6 se acaba el partido!",
+   "pose": "shock",
+   "bg": "red",
+   "min_dur": 2.4,
    "voice": [
     {
-     "t": "¿Con cuántos jugadores se suspende un partido?",
-     "rate": 6,
-     "pitch": 25,
-     "fx": "pop"
+     "t": "¡Si un equipo se queda con seis...",
+     "rate": 10,
+     "pitch": 30
+    },
+    {
+     "t": "se acaba el partido!",
+     "rate": 12,
+     "pitch": 50,
+     "fx": "boing"
     }
    ],
-   "badge": "7"
+   "sub_y": 1000,
+   "mascot_h": 760,
+   "size": 150,
+   "text_y": 420
   },
   {
    "bg": "blue",

@@ -3,17 +3,27 @@
  "music_vol": 0.2,
  "scenes": [
   {
-   "autocover": "¿Y si revienta el balón?",
+   "hook": "¡Pum! ¿Y ahora qué?",
    "pose": "shock",
-   "min_dur": 2.8,
+   "bg": "orange",
+   "min_dur": 2.4,
    "voice": [
     {
-     "t": "¿Qué pasa si el balón revienta en pleno partido?",
+     "t": "¡El balón ha explotado!",
+     "rate": 12,
+     "pitch": 45,
+     "fx": "boing"
+    },
+    {
+     "t": "¿Y ahora qué?",
      "rate": 6,
-     "pitch": 25,
-     "fx": "pop"
+     "pitch": 30
     }
-   ]
+   ],
+   "sub_y": 1150,
+   "image": "balon_roto.png",
+   "image_h": 380,
+   "image_y": 860
   },
   {
    "bg": "orange",

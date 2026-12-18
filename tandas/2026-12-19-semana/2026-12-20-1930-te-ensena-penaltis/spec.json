@@ -3,17 +3,27 @@
  "music_vol": 0.2,
  "scenes": [
   {
-   "autocover": "¿Cómo tirar un penalti?",
+   "hook": "¡Los penaltis se fallan antes de chutar!",
    "pose": "point",
-   "min_dur": 2.8,
+   "bg": "blue",
+   "min_dur": 2.4,
    "voice": [
     {
-     "t": "¿Quieres tirar los penaltis como un profesional?",
-     "rate": 6,
-     "pitch": 25,
-     "fx": "pop"
+     "t": "¡Los penaltis se fallan...",
+     "rate": 10,
+     "pitch": 30
+    },
+    {
+     "t": "antes de chutar!",
+     "rate": 12,
+     "pitch": 45,
+     "fx": "boing"
     }
-   ]
+   ],
+   "sub_y": 1150,
+   "image": "porteria_frente.png",
+   "image_h": 380,
+   "image_y": 860
   },
   {
    "bg": "blue",

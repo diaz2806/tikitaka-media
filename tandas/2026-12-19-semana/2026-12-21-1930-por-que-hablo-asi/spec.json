@@ -3,17 +3,22 @@
  "music_vol": 0.2,
  "scenes": [
   {
-   "autocover": "¿Por qué hablo así?",
+   "hook": "¿Hablo como un Mii?",
    "pose": "think",
-   "min_dur": 2.8,
+   "bg": "purple",
+   "min_dur": 2.4,
    "voice": [
     {
-     "t": "Muchos me preguntáis... ¿por qué hablo así?",
-     "rate": 6,
-     "pitch": 25,
-     "fx": "pop"
+     "t": "¡Dicen que hablo como un Mii!",
+     "rate": 12,
+     "pitch": 45,
+     "fx": "boing"
     }
-   ]
+   ],
+   "sub_y": 1000,
+   "mascot_h": 760,
+   "size": 150,
+   "text_y": 420
   },
   {
    "bg": "purple",

@@ -3,15 +3,25 @@
  "music_vol": 0.2,
  "scenes": [
   {
-   "autocover": "¿De dónde salen las tarjetas?",
-   "pose": "think",
-   "min_dur": 2.8,
+   "hook": "¡Esto lo inventó un semáforo!",
+   "pose": "shock",
+   "image": "tarjetas.png",
+   "image_h": 400,
+   "image_y": 880,
+   "bg": "red",
+   "min_dur": 2.4,
+   "sub_y": 1150,
    "voice": [
     {
-     "t": "¿De dónde salen las tarjetas amarillas y rojas?",
-     "rate": 6,
-     "pitch": 25,
-     "fx": "pop"
+     "t": "¡Las tarjetas rojas las inventó...",
+     "rate": 10,
+     "pitch": 35
+    },
+    {
+     "t": "un semáforo!",
+     "rate": 12,
+     "pitch": 50,
+     "fx": "boing"
     }
    ]
   },

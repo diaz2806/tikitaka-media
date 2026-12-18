@@ -3,17 +3,27 @@
  "music_vol": 0.2,
  "scenes": [
   {
-   "autocover": "¿Un portero puede marcar de saque de puerta?",
-   "pose": "think",
-   "min_dur": 2.8,
+   "hook": "¡Un portero puede marcar así!",
+   "pose": "shock",
+   "bg": "red",
+   "min_dur": 2.4,
    "voice": [
     {
-     "t": "¿Puede un portero marcar gol de saque de puerta?",
-     "rate": 6,
-     "pitch": 25,
-     "fx": "pop"
+     "t": "¡Un portero puede marcar gol...",
+     "rate": 10,
+     "pitch": 30
+    },
+    {
+     "t": "desde su propia portería!",
+     "rate": 12,
+     "pitch": 45,
+     "fx": "boing"
     }
-   ]
+   ],
+   "sub_y": 1000,
+   "mascot_h": 760,
+   "size": 150,
+   "text_y": 420
   },
   {
    "bg": "blue",

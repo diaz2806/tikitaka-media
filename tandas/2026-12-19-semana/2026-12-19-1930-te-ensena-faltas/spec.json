@@ -1,0 +1,397 @@
+{
+ "title": "Tikitaka te enseña: faltas con rosca",
+ "music": "a",
+ "music_vol": 0.2,
+ "scenes": [
+  {
+   "hook": "¡Golpea aquí!",
+   "pose": "point",
+   "bg": "blue",
+   "min_dur": 2.4,
+   "voice": [
+    {
+     "t": "¡Si golpeas aquí...",
+     "rate": 10,
+     "pitch": 30
+    },
+    {
+     "t": "el balón se curva solo!",
+     "rate": 12,
+     "pitch": 45,
+     "fx": "boing"
+    }
+   ],
+   "sub_y": 1150,
+   "image": "balon_centro.png",
+   "image_h": 380,
+   "image_y": 860
+  },
+  {
+   "bg": "blue",
+   "min_dur": 4.5,
+   "sub_y": 1300,
+   "voice": "Fíjate bien... El secreto no es la fuerza. ¡Es dónde golpeas el balón!",
+   "elements": [
+    {
+     "type": "title",
+     "text": "EL SECRETO",
+     "size": 130,
+     "color": "yellow",
+     "y": 190,
+     "t": 0
+    },
+    {
+     "type": "image",
+     "path": "balon_centro.png",
+     "x": 540,
+     "y": 720,
+     "h": 560,
+     "t": 0.3
+    },
+    {
+     "type": "mascot",
+     "pose": "think",
+     "x": 880,
+     "y": 1880,
+     "h": 420,
+     "t": 0.5
+    }
+   ]
+  },
+  {
+   "bg": "blue",
+   "min_dur": 5.5,
+   "sub_y": 1300,
+   "voice": [
+    {
+     "t": "Si chutas con la derecha...",
+     "rate": -6,
+     "pitch": -10
+    },
+    {
+     "t": "¡golpea el lado derecho del balón!",
+     "rate": 8,
+     "pitch": 30
+    },
+    {
+     "t": "Y un poquito por debajo del centro.",
+     "rate": 0,
+     "pitch": 5,
+     "fx": "pop"
+    }
+   ],
+   "elements": [
+    {
+     "type": "title",
+     "text": "AQUÍ",
+     "size": 140,
+     "color": "yellow",
+     "y": 190,
+     "t": 0
+    },
+    {
+     "type": "image",
+     "path": "balon_centro.png",
+     "x": 540,
+     "y": 720,
+     "h": 560,
+     "t": 0
+    },
+    {
+     "type": "image",
+     "path": "diana.png",
+     "x": 710,
+     "y": 780,
+     "h": 130,
+     "t": 1.4,
+     "wobble": 6
+    },
+    {
+     "type": "pill",
+     "text": "LADO DERECHO + ABAJO",
+     "size": 50,
+     "bg": "red",
+     "y": 1120,
+     "t": 2.6
+    },
+    {
+     "type": "mascot",
+     "pose": "point",
+     "x": 190,
+     "y": 1880,
+     "h": 420,
+     "t": 0.3,
+     "flip": true
+    }
+   ]
+  },
+  {
+   "bg": "purple",
+   "min_dur": 4.5,
+   "voice": "Con el interior del pie, y el tobillo firme. Nada de puntera, ¿eh?",
+   "elements": [
+    {
+     "type": "title",
+     "text": "INTERIOR DEL PIE",
+     "size": 120,
+     "color": "white",
+     "y": 260,
+     "t": 0
+    },
+    {
+     "type": "pill",
+     "text": "TOBILLO FIRME",
+     "size": 60,
+     "bg": "yellow",
+     "y": 560,
+     "t": 0.9
+    },
+    {
+     "type": "pill",
+     "text": "NADA DE PUNTERA",
+     "size": 60,
+     "bg": "red",
+     "y": 760,
+     "t": 2.6
+    },
+    {
+     "type": "mascot",
+     "pose": "wave",
+     "x": 540,
+     "y": 1880,
+     "h": 520,
+     "t": 0.4
+    }
+   ]
+  },
+  {
+   "bg": "green",
+   "min_dur": 5.0,
+   "sub_y": 1330,
+   "voice": "Llega al balón un poco de lado... y apoya el otro pie justo al lado del balón.",
+   "elements": [
+    {
+     "type": "title",
+     "text": "LA CARRERA",
+     "size": 120,
+     "color": "yellow",
+     "y": 170,
+     "t": 0
+    },
+    {
+     "type": "image",
+     "path": "carrera.png",
+     "x": 540,
+     "y": 720,
+     "h": 720,
+     "t": 0.3
+    },
+    {
+     "type": "mascot",
+     "pose": "point",
+     "x": 880,
+     "y": 1880,
+     "h": 400,
+     "t": 0.6
+    }
+   ]
+  },
+  {
+   "bg": "orange",
+   "min_dur": 4.5,
+   "voice": [
+    {
+     "t": "Y al golpear...",
+     "rate": -8,
+     "pitch": -10
+    },
+    {
+     "t": "¡no frenes la pierna!",
+     "rate": 10,
+     "pitch": 35,
+     "fx": "whistle"
+    },
+    {
+     "t": "Acompaña el golpeo cruzando el cuerpo.",
+     "rate": 2,
+     "pitch": 10
+    }
+   ],
+   "elements": [
+    {
+     "type": "title",
+     "text": "¡ACOMPAÑA!",
+     "size": 150,
+     "color": "white",
+     "y": 260,
+     "t": 0
+    },
+    {
+     "type": "path",
+     "points": [
+      [
+       230,
+       900
+      ],
+      [
+       460,
+       500
+      ],
+      [
+       820,
+       520
+      ],
+      [
+       880,
+       900
+      ]
+     ],
+     "t": 1.0,
+     "dur": 1.2,
+     "color": "yellow",
+     "width": 22,
+     "ball": false
+    },
+    {
+     "type": "pill",
+     "text": "CRUZA EL CUERPO",
+     "size": 56,
+     "bg": "red",
+     "y": 1060,
+     "t": 2.4
+    },
+    {
+     "type": "mascot",
+     "pose": "shock",
+     "x": 540,
+     "y": 1880,
+     "h": 460,
+     "t": 0.4
+    }
+   ]
+  },
+  {
+   "bg": "blue",
+   "min_dur": 6.5,
+   "sub_y": 1400,
+   "voice": [
+    {
+     "t": "Así el balón sale girando...",
+     "rate": -4,
+     "pitch": 0
+    },
+    {
+     "t": "¡y el aire lo empuja de lado!",
+     "rate": 10,
+     "pitch": 35
+    },
+    {
+     "t": "Se llama efecto Magnus.",
+     "rate": 0,
+     "pitch": 10
+    },
+    {
+     "t": "¡Por eso rodea la barrera y se mete en la escuadra!",
+     "rate": 10,
+     "pitch": 35,
+     "fx": "boing"
+    }
+   ],
+   "elements": [
+    {
+     "type": "title",
+     "text": "EFECTO MAGNUS",
+     "size": 100,
+     "color": "yellow",
+     "y": 130,
+     "t": 0
+    },
+    {
+     "type": "image",
+     "path": "campo_falta.png",
+     "x": 540,
+     "y": 760,
+     "h": 1000,
+     "t": 0
+    },
+    {
+     "type": "path",
+     "points": [
+      [
+       760,
+       1160
+      ],
+      [
+       990,
+       700
+      ],
+      [
+       620,
+       300
+      ],
+      [
+       420,
+       278
+      ]
+     ],
+     "t": 0.6,
+     "dur": 2.6,
+     "color": "yellow",
+     "width": 12
+    },
+    {
+     "type": "mascot",
+     "pose": "shock",
+     "x": 900,
+     "y": 1890,
+     "h": 380,
+     "t": 3.0
+    }
+   ]
+  },
+  {
+   "bg": "green",
+   "min_dur": 4.0,
+   "voice": [
+    {
+     "t": "Guárdalo y pruébalo en tu próximo partido.",
+     "rate": 4,
+     "pitch": 15
+    },
+    {
+     "t": "¡Soy Tikitaka! Síguenos para más trucos.",
+     "rate": 8,
+     "pitch": 25,
+     "fx": "pop"
+    }
+   ],
+   "elements": [
+    {
+     "type": "title",
+     "text": "¡GUÁRDALO!",
+     "size": 150,
+     "color": "yellow",
+     "y": 300,
+     "t": 0
+    },
+    {
+     "type": "pill",
+     "text": "Y PRUÉBALO EN TU PRÓXIMO PARTIDO",
+     "size": 46,
+     "bg": "red",
+     "y": 560,
+     "t": 0.5
+    },
+    {
+     "type": "mascot",
+     "pose": "run",
+     "x": 540,
+     "y": 1800,
+     "h": 600,
+     "t": 0,
+     "enter": "run"
+    }
+   ]
+  }
+ ]
+}
