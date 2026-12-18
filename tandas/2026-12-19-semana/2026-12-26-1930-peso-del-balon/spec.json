@@ -1,0 +1,170 @@
+{
+ "music": "a",
+ "music_vol": 0.2,
+ "scenes": [
+  {
+   "autocover": "¿Cuánto pesa un balón?",
+   "pose": "think",
+   "min_dur": 2.8,
+   "voice": [
+    {
+     "t": "¿Cuánto pesa un balón de fútbol?",
+     "rate": 6,
+     "pitch": 25,
+     "fx": "pop"
+    }
+   ]
+  },
+  {
+   "bg": "blue",
+   "voice": [
+    {
+     "t": "Parece ligero, ¿verdad?",
+     "rate": 4,
+     "pitch": 25
+    },
+    {
+     "t": "Pues las reglas dicen que tiene que pesar entre cuatrocientos diez y cuatrocientos cincuenta gramos.",
+     "rate": 0,
+     "pitch": 0
+    }
+   ],
+   "elements": [
+    {
+     "type": "image",
+     "path": "bascula.png",
+     "x": 540,
+     "y": 700,
+     "h": 420,
+     "t": 0.4
+    },
+    {
+     "type": "pill",
+     "text": "REGLA 2",
+     "y": 1060,
+     "t": 1.6,
+     "bg": "yellow",
+     "size": 54
+    }
+   ],
+   "min_dur": 6.0
+  },
+  {
+   "bg": "purple",
+   "voice": [
+    {
+     "t": "Y medir entre sesenta y ocho y setenta centímetros de circunferencia.",
+     "rate": 2,
+     "pitch": 10
+    },
+    {
+     "t": "¡Ni uno más!",
+     "rate": 10,
+     "pitch": 35,
+     "fx": "pop"
+    }
+   ],
+   "elements": [
+    {
+     "type": "title",
+     "text": "68-70 CM",
+     "size": 150,
+     "color": "yellow",
+     "y": 300,
+     "t": 0
+    },
+    {
+     "type": "mascot",
+     "pose": "wave",
+     "x": 540,
+     "y": 1880,
+     "h": 600,
+     "t": 0.3
+    }
+   ],
+   "min_dur": 5.0,
+   "sub_y": 1190
+  },
+  {
+   "bg": "orange",
+   "voice": [
+    {
+     "t": "Lo pesan antes de empezar el partido...",
+     "rate": -4,
+     "pitch": -10
+    },
+    {
+     "t": "¡como si fuera un boxeador!",
+     "rate": 10,
+     "pitch": 35,
+     "fx": "boing"
+    }
+   ],
+   "elements": [
+    {
+     "type": "title",
+     "text": "¡COMO UN BOXEADOR!",
+     "size": 110,
+     "color": "white",
+     "y": 300,
+     "t": 0
+    },
+    {
+     "type": "mascot",
+     "pose": "shock",
+     "x": 540,
+     "y": 1880,
+     "h": 580,
+     "t": 0.3
+    }
+   ],
+   "min_dur": 4.8,
+   "sub_y": 1210
+  },
+  {
+   "bg": "green",
+   "voice": [
+    {
+     "t": "¿Lo sabías?",
+     "rate": 6,
+     "pitch": 30
+    },
+    {
+     "t": "¡Soy Tikitaka! Síguenos para más curiosidades.",
+     "rate": 8,
+     "pitch": 25,
+     "fx": "pop"
+    }
+   ],
+   "elements": [
+    {
+     "type": "title",
+     "text": "¿LO SABÍAS?",
+     "size": 160,
+     "color": "yellow",
+     "y": 300,
+     "t": 0
+    },
+    {
+     "type": "pill",
+     "text": "SÍGUENOS PARA MÁS",
+     "y": 560,
+     "t": 0.4,
+     "bg": "red",
+     "size": 56
+    },
+    {
+     "type": "mascot",
+     "pose": "run",
+     "x": 540,
+     "y": 1800,
+     "h": 600,
+     "t": 0,
+     "enter": "run"
+    }
+   ],
+   "min_dur": 3.8,
+   "sub_y": 1110
+  }
+ ]
+}

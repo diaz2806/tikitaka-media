@@ -1,0 +1,185 @@
+{
+ "music": "a",
+ "music_vol": 0.2,
+ "scenes": [
+  {
+   "autocover": "¿Con cuántos se suspende un partido?",
+   "pose": "think",
+   "min_dur": 2.8,
+   "voice": [
+    {
+     "t": "¿Con cuántos jugadores se suspende un partido?",
+     "rate": 6,
+     "pitch": 25,
+     "fx": "pop"
+    }
+   ],
+   "badge": "7"
+  },
+  {
+   "bg": "blue",
+   "voice": [
+    {
+     "t": "Si un equipo se queda con muy pocos jugadores...",
+     "rate": -4,
+     "pitch": -10
+    },
+    {
+     "t": "¡el partido no puede seguir!",
+     "rate": 10,
+     "pitch": 35
+    }
+   ],
+   "elements": [
+    {
+     "type": "title",
+     "text": "¿CUÁNTOS?",
+     "size": 160,
+     "color": "yellow",
+     "y": 280,
+     "t": 0
+    },
+    {
+     "type": "icons",
+     "count": 11,
+     "cols": 6,
+     "y": 640,
+     "t": 0.6,
+     "colors": [
+      "red",
+      "red"
+     ]
+    }
+   ],
+   "min_dur": 5.0
+  },
+  {
+   "bg": "red",
+   "voice": [
+    {
+     "t": "La regla dice: menos de siete...",
+     "rate": 0,
+     "pitch": 10
+    },
+    {
+     "t": "¡se acabó!",
+     "rate": 12,
+     "pitch": 45,
+     "fx": "boing"
+    },
+    {
+     "t": "No se puede empezar ni seguir con menos de siete por equipo.",
+     "rate": 0,
+     "pitch": 0
+    }
+   ],
+   "elements": [
+    {
+     "type": "badge",
+     "text": "7",
+     "y": 600,
+     "t": 0.3,
+     "size": 170
+    },
+    {
+     "type": "pill",
+     "text": "REGLA 3",
+     "y": 1050,
+     "t": 1.8,
+     "bg": "yellow",
+     "size": 54
+    },
+    {
+     "type": "mascot",
+     "pose": "shock",
+     "x": 860,
+     "y": 1880,
+     "h": 420,
+     "t": 0.4
+    }
+   ],
+   "min_dur": 5.5
+  },
+  {
+   "bg": "green",
+   "voice": [
+    {
+     "t": "O sea, que un equipo puede jugar con cuatro menos...",
+     "rate": 2,
+     "pitch": 10
+    },
+    {
+     "t": "¡pero ni uno más!",
+     "rate": 10,
+     "pitch": 35,
+     "fx": "whistle"
+    }
+   ],
+   "elements": [
+    {
+     "type": "title",
+     "text": "¡NI UNO MÁS!",
+     "size": 150,
+     "color": "white",
+     "y": 300,
+     "t": 0
+    },
+    {
+     "type": "mascot",
+     "pose": "point",
+     "x": 540,
+     "y": 1880,
+     "h": 560,
+     "t": 0.3
+    }
+   ],
+   "min_dur": 4.8,
+   "sub_y": 1230
+  },
+  {
+   "bg": "green",
+   "voice": [
+    {
+     "t": "¿Lo sabías?",
+     "rate": 6,
+     "pitch": 30
+    },
+    {
+     "t": "¡Soy Tikitaka! Síguenos para más curiosidades.",
+     "rate": 8,
+     "pitch": 25,
+     "fx": "pop"
+    }
+   ],
+   "elements": [
+    {
+     "type": "title",
+     "text": "¿LO SABÍAS?",
+     "size": 160,
+     "color": "yellow",
+     "y": 300,
+     "t": 0
+    },
+    {
+     "type": "pill",
+     "text": "SÍGUENOS PARA MÁS",
+     "y": 560,
+     "t": 0.4,
+     "bg": "red",
+     "size": 56
+    },
+    {
+     "type": "mascot",
+     "pose": "run",
+     "x": 540,
+     "y": 1800,
+     "h": 600,
+     "t": 0,
+     "enter": "run"
+    }
+   ],
+   "min_dur": 3.8,
+   "sub_y": 1110
+  }
+ ]
+}

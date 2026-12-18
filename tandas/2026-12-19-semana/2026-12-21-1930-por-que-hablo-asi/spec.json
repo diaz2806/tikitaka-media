@@ -1,0 +1,183 @@
+{
+ "music": "a",
+ "music_vol": 0.2,
+ "scenes": [
+  {
+   "autocover": "¿Por qué hablo así?",
+   "pose": "think",
+   "min_dur": 2.8,
+   "voice": [
+    {
+     "t": "Muchos me preguntáis... ¿por qué hablo así?",
+     "rate": 6,
+     "pitch": 25,
+     "fx": "pop"
+    }
+   ]
+  },
+  {
+   "bg": "purple",
+   "voice": [
+    {
+     "t": "Algunos decís que hablo como un Mii...",
+     "rate": 0,
+     "pitch": 10
+    },
+    {
+     "t": "¡y tenéis razón!",
+     "rate": 10,
+     "pitch": 40,
+     "fx": "boing"
+    }
+   ],
+   "elements": [
+    {
+     "type": "title",
+     "text": "¿COMO UN MII?",
+     "size": 130,
+     "color": "yellow",
+     "y": 300,
+     "t": 0
+    },
+    {
+     "type": "mascot",
+     "pose": "shock",
+     "x": 540,
+     "y": 1880,
+     "h": 600,
+     "t": 0.3
+    }
+   ],
+   "min_dur": 4.6,
+   "sub_y": 1190
+  },
+  {
+   "bg": "blue",
+   "voice": [
+    {
+     "t": "Es que soy un balón.",
+     "rate": 0,
+     "pitch": 10
+    },
+    {
+     "t": "Me pasan el día dando patadas...",
+     "rate": -4,
+     "pitch": -10
+    },
+    {
+     "t": "¡y claro, se me ha puesto la voz así!",
+     "rate": 10,
+     "pitch": 35
+    }
+   ],
+   "elements": [
+    {
+     "type": "title",
+     "text": "SOY UN BALÓN",
+     "size": 130,
+     "color": "white",
+     "y": 300,
+     "t": 0
+    },
+    {
+     "type": "pill",
+     "text": "¡MUCHAS PATADAS!",
+     "y": 640,
+     "t": 1.8,
+     "bg": "red",
+     "size": 54
+    },
+    {
+     "type": "mascot",
+     "pose": "think",
+     "x": 540,
+     "y": 1880,
+     "h": 560,
+     "t": 0.3
+    }
+   ],
+   "min_dur": 5.5,
+   "sub_y": 1230
+  },
+  {
+   "bg": "orange",
+   "voice": [
+    {
+     "t": "Yo creo que soy primo lejano de los Mii.",
+     "rate": 2,
+     "pitch": 20
+    },
+    {
+     "t": "¡Pero yo sé mucho más de fútbol!",
+     "rate": 10,
+     "pitch": 35,
+     "fx": "pop"
+    }
+   ],
+   "elements": [
+    {
+     "type": "title",
+     "text": "PRIMO DE LOS MII",
+     "size": 110,
+     "color": "yellow",
+     "y": 300,
+     "t": 0
+    },
+    {
+     "type": "mascot",
+     "pose": "wave",
+     "x": 540,
+     "y": 1880,
+     "h": 600,
+     "t": 0.3
+    }
+   ],
+   "min_dur": 5.0,
+   "sub_y": 1190
+  },
+  {
+   "bg": "green",
+   "voice": [
+    {
+     "t": "Si te gusta mi voz, déjame un comentario...",
+     "rate": 2,
+     "pitch": 15
+    },
+    {
+     "t": "¡y si no, también, que me hace gracia!",
+     "rate": 8,
+     "pitch": 35
+    }
+   ],
+   "elements": [
+    {
+     "type": "title",
+     "text": "COMENTA",
+     "size": 150,
+     "color": "yellow",
+     "y": 300,
+     "t": 0
+    },
+    {
+     "type": "pill",
+     "text": "¿TE GUSTA MI VOZ?",
+     "y": 560,
+     "t": 0.6,
+     "bg": "red",
+     "size": 54
+    },
+    {
+     "type": "mascot",
+     "pose": "run",
+     "x": 540,
+     "y": 1800,
+     "h": 600,
+     "t": 0,
+     "enter": "run"
+    }
+   ],
+   "min_dur": 5.0,
+   "sub_y": 1110
+  }
+ ]
+}

@@ -1,0 +1,197 @@
+{
+ "music": "a",
+ "music_vol": 0.2,
+ "scenes": [
+  {
+   "autocover": "¿Vale un gol de saque de banda?",
+   "pose": "think",
+   "min_dur": 2.8,
+   "voice": [
+    {
+     "t": "¿Vale un gol directo de saque de banda?",
+     "rate": 6,
+     "pitch": 25,
+     "fx": "pop"
+    }
+   ]
+  },
+  {
+   "bg": "blue",
+   "voice": [
+    {
+     "t": "Imagínate que sacas de banda...",
+     "rate": -6,
+     "pitch": -10
+    },
+    {
+     "t": "¡y la metes directa en la portería!",
+     "rate": 10,
+     "pitch": 35
+    },
+    {
+     "t": "¿Gol?",
+     "rate": 0,
+     "pitch": 50
+    }
+   ],
+   "elements": [
+    {
+     "type": "title",
+     "text": "¿GOL?",
+     "size": 170,
+     "color": "yellow",
+     "y": 300,
+     "t": 0
+    },
+    {
+     "type": "mascot",
+     "pose": "think",
+     "x": 540,
+     "y": 1880,
+     "h": 620,
+     "t": 0.3
+    }
+   ],
+   "min_dur": 4.6,
+   "sub_y": 1170
+  },
+  {
+   "bg": "red",
+   "voice": [
+    {
+     "t": "¡Pues no!",
+     "rate": 10,
+     "pitch": 40,
+     "fx": "boing"
+    },
+    {
+     "t": "Las reglas lo dicen claro: de saque de banda no se puede marcar directamente.",
+     "rate": 0,
+     "pitch": 0
+    }
+   ],
+   "elements": [
+    {
+     "type": "title",
+     "text": "¡NO VALE!",
+     "size": 170,
+     "color": "white",
+     "y": 300,
+     "t": 0
+    },
+    {
+     "type": "pill",
+     "text": "REGLA 15",
+     "y": 600,
+     "t": 1.2,
+     "bg": "yellow",
+     "size": 54
+    },
+    {
+     "type": "mascot",
+     "pose": "shock",
+     "x": 540,
+     "y": 1880,
+     "h": 560,
+     "t": 0.3
+    }
+   ],
+   "min_dur": 5.0,
+   "sub_y": 1230
+  },
+  {
+   "bg": "purple",
+   "voice": [
+    {
+     "t": "Si entra en la portería rival, saque de puerta.",
+     "rate": 2,
+     "pitch": 10
+    },
+    {
+     "t": "Y si te la metes en la tuya...",
+     "rate": -4,
+     "pitch": -10
+    },
+    {
+     "t": "¡córner para el rival!",
+     "rate": 10,
+     "pitch": 35,
+     "fx": "whistle"
+    }
+   ],
+   "elements": [
+    {
+     "type": "pill",
+     "text": "PORTERÍA RIVAL: SAQUE DE PUERTA",
+     "y": 520,
+     "t": 0.6,
+     "bg": "yellow",
+     "size": 42
+    },
+    {
+     "type": "pill",
+     "text": "TU PORTERÍA: CÓRNER",
+     "y": 760,
+     "t": 2.4,
+     "bg": "red",
+     "size": 50
+    },
+    {
+     "type": "mascot",
+     "pose": "point",
+     "x": 540,
+     "y": 1880,
+     "h": 560,
+     "t": 0.3
+    }
+   ],
+   "min_dur": 6.0,
+   "sub_y": 1230
+  },
+  {
+   "bg": "green",
+   "voice": [
+    {
+     "t": "¿Lo sabías?",
+     "rate": 6,
+     "pitch": 30
+    },
+    {
+     "t": "¡Soy Tikitaka! Síguenos para más curiosidades.",
+     "rate": 8,
+     "pitch": 25,
+     "fx": "pop"
+    }
+   ],
+   "elements": [
+    {
+     "type": "title",
+     "text": "¿LO SABÍAS?",
+     "size": 160,
+     "color": "yellow",
+     "y": 300,
+     "t": 0
+    },
+    {
+     "type": "pill",
+     "text": "SÍGUENOS PARA MÁS",
+     "y": 560,
+     "t": 0.4,
+     "bg": "red",
+     "size": 56
+    },
+    {
+     "type": "mascot",
+     "pose": "run",
+     "x": 540,
+     "y": 1800,
+     "h": 600,
+     "t": 0,
+     "enter": "run"
+    }
+   ],
+   "min_dur": 3.8,
+   "sub_y": 1110
+  }
+ ]
+}

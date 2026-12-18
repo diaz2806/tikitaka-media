@@ -1,0 +1,233 @@
+{
+ "music": "a",
+ "music_vol": 0.2,
+ "scenes": [
+  {
+   "autocover": "¿Alto o bajito?",
+   "pose": "think",
+   "min_dur": 2.8,
+   "voice": [
+    {
+     "t": "¿Quién gana: el jugador alto o el bajito?",
+     "rate": 6,
+     "pitch": 25,
+     "fx": "pop"
+    }
+   ]
+  },
+  {
+   "bg": "blue",
+   "voice": [
+    {
+     "t": "A un lado, el gigante: piernas largas, zancada enorme.",
+     "rate": 0,
+     "pitch": 0
+    },
+    {
+     "t": "Al otro, el bajito: rápido y escurridizo.",
+     "rate": 6,
+     "pitch": 20
+    }
+   ],
+   "elements": [
+    {
+     "type": "title",
+     "text": "ALTO VS BAJITO",
+     "size": 120,
+     "color": "yellow",
+     "y": 200,
+     "t": 0
+    },
+    {
+     "type": "image",
+     "path": "alto.png",
+     "x": 330,
+     "y": 820,
+     "h": 640,
+     "t": 0.3
+    },
+    {
+     "type": "image",
+     "path": "bajo.png",
+     "x": 760,
+     "y": 920,
+     "h": 440,
+     "t": 0.9
+    }
+   ],
+   "min_dur": 5.0
+  },
+  {
+   "bg": "purple",
+   "voice": [
+    {
+     "t": "El alto, con su zancada larga, recorre más campo con cada paso.",
+     "rate": 2,
+     "pitch": 10
+    },
+    {
+     "t": "¡En carrera larga es un tren!",
+     "rate": 10,
+     "pitch": 35,
+     "fx": "whistle"
+    }
+   ],
+   "elements": [
+    {
+     "type": "title",
+     "text": "ZANCADA LARGA",
+     "size": 120,
+     "color": "white",
+     "y": 220,
+     "t": 0
+    },
+    {
+     "type": "image",
+     "path": "alto.png",
+     "x": 540,
+     "y": 860,
+     "h": 680,
+     "t": 0.2
+    },
+    {
+     "type": "pill",
+     "text": "CARRERA LARGA",
+     "y": 1240,
+     "t": 1.6,
+     "bg": "yellow",
+     "size": 54
+    }
+   ],
+   "min_dur": 5.0
+  },
+  {
+   "bg": "orange",
+   "voice": [
+    {
+     "t": "Pero el bajito tiene el centro de gravedad más cerca del suelo.",
+     "rate": 0,
+     "pitch": 10
+    },
+    {
+     "t": "¡Por eso gira y frena más rápido!",
+     "rate": 10,
+     "pitch": 35,
+     "fx": "boing"
+    }
+   ],
+   "elements": [
+    {
+     "type": "title",
+     "text": "CENTRO DE GRAVEDAD",
+     "size": 100,
+     "color": "white",
+     "y": 220,
+     "t": 0
+    },
+    {
+     "type": "image",
+     "path": "bajo.png",
+     "x": 540,
+     "y": 880,
+     "h": 480,
+     "t": 0.2
+    },
+    {
+     "type": "pill",
+     "text": "GIROS RÁPIDOS",
+     "y": 1240,
+     "t": 1.6,
+     "bg": "red",
+     "size": 54
+    }
+   ],
+   "min_dur": 5.5
+  },
+  {
+   "bg": "green",
+   "voice": [
+    {
+     "t": "En carrera larga suele ganar el alto...",
+     "rate": 0,
+     "pitch": 10
+    },
+    {
+     "t": "y en el regate en corto, el bajito.",
+     "rate": 4,
+     "pitch": 20
+    },
+    {
+     "t": "¿Tú cuál eres?",
+     "rate": 6,
+     "pitch": 35,
+     "fx": "pop"
+    }
+   ],
+   "elements": [
+    {
+     "type": "title",
+     "text": "¿TÚ CUÁL ERES?",
+     "size": 130,
+     "color": "yellow",
+     "y": 300,
+     "t": 0
+    },
+    {
+     "type": "mascot",
+     "pose": "think",
+     "x": 540,
+     "y": 1880,
+     "h": 560,
+     "t": 0.3
+    }
+   ],
+   "min_dur": 5.0,
+   "sub_y": 1230
+  },
+  {
+   "bg": "green",
+   "voice": [
+    {
+     "t": "¿Lo sabías?",
+     "rate": 6,
+     "pitch": 30
+    },
+    {
+     "t": "¡Soy Tikitaka! Síguenos para más curiosidades.",
+     "rate": 8,
+     "pitch": 25,
+     "fx": "pop"
+    }
+   ],
+   "elements": [
+    {
+     "type": "title",
+     "text": "¿LO SABÍAS?",
+     "size": 160,
+     "color": "yellow",
+     "y": 300,
+     "t": 0
+    },
+    {
+     "type": "pill",
+     "text": "SÍGUENOS PARA MÁS",
+     "y": 560,
+     "t": 0.4,
+     "bg": "red",
+     "size": 56
+    },
+    {
+     "type": "mascot",
+     "pose": "run",
+     "x": 540,
+     "y": 1800,
+     "h": 600,
+     "t": 0,
+     "enter": "run"
+    }
+   ],
+   "min_dur": 3.8,
+   "sub_y": 1110
+  }
+ ]
+}

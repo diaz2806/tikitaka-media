@@ -1,0 +1,189 @@
+{
+ "music": "a",
+ "music_vol": 0.2,
+ "scenes": [
+  {
+   "autocover": "¿Desde cuándo hay dorsales?",
+   "pose": "think",
+   "min_dur": 2.8,
+   "voice": [
+    {
+     "t": "¿Desde cuándo llevan número las camisetas?",
+     "rate": 6,
+     "pitch": 25,
+     "fx": "pop"
+    }
+   ]
+  },
+  {
+   "bg": "blue",
+   "voice": [
+    {
+     "t": "Al principio, las camisetas...",
+     "rate": -6,
+     "pitch": -10
+    },
+    {
+     "t": "¡no llevaban número!",
+     "rate": 10,
+     "pitch": 35
+    },
+    {
+     "t": "Para saber quién era quién, había que conocer a los jugadores de vista.",
+     "rate": 0,
+     "pitch": 0
+    }
+   ],
+   "elements": [
+    {
+     "type": "title",
+     "text": "SIN NÚMERO",
+     "size": 140,
+     "color": "yellow",
+     "y": 240,
+     "t": 0
+    },
+    {
+     "type": "mascot",
+     "pose": "shock",
+     "x": 540,
+     "y": 1880,
+     "h": 580,
+     "t": 0.3
+    }
+   ],
+   "min_dur": 5.5,
+   "sub_y": 1210
+  },
+  {
+   "bg": "purple",
+   "voice": [
+    {
+     "t": "Hasta que en mil novecientos veintiocho, en Inglaterra, el Arsenal y el Chelsea...",
+     "rate": 0,
+     "pitch": 10
+    },
+    {
+     "t": "¡salieron con números en la espalda!",
+     "rate": 10,
+     "pitch": 35,
+     "fx": "whistle"
+    }
+   ],
+   "elements": [
+    {
+     "type": "badge",
+     "text": "1928",
+     "y": 520,
+     "t": 0.3,
+     "size": 170
+    },
+    {
+     "type": "image",
+     "path": "camiseta9.png",
+     "x": 540,
+     "y": 1000,
+     "h": 380,
+     "t": 1.6
+    },
+    {
+     "type": "mascot",
+     "pose": "point",
+     "x": 200,
+     "y": 1880,
+     "h": 420,
+     "t": 0.4,
+     "flip": true
+    }
+   ],
+   "min_dur": 6.0
+  },
+  {
+   "bg": "orange",
+   "voice": [
+    {
+     "t": "Pero a la liga inglesa no le gustó, y lo prohibió.",
+     "rate": -2,
+     "pitch": -10
+    },
+    {
+     "t": "No fueron obligatorios hasta mil novecientos treinta y nueve.",
+     "rate": 4,
+     "pitch": 20,
+     "fx": "boing"
+    }
+   ],
+   "elements": [
+    {
+     "type": "badge",
+     "text": "1939",
+     "y": 520,
+     "t": 0.3,
+     "size": 170
+    },
+    {
+     "type": "image",
+     "path": "camiseta1.png",
+     "x": 540,
+     "y": 1000,
+     "h": 380,
+     "t": 1.4
+    },
+    {
+     "type": "mascot",
+     "pose": "think",
+     "x": 860,
+     "y": 1880,
+     "h": 420,
+     "t": 0.4
+    }
+   ],
+   "min_dur": 5.5
+  },
+  {
+   "bg": "green",
+   "voice": [
+    {
+     "t": "¿Lo sabías?",
+     "rate": 6,
+     "pitch": 30
+    },
+    {
+     "t": "¡Soy Tikitaka! Síguenos para más curiosidades.",
+     "rate": 8,
+     "pitch": 25,
+     "fx": "pop"
+    }
+   ],
+   "elements": [
+    {
+     "type": "title",
+     "text": "¿LO SABÍAS?",
+     "size": 160,
+     "color": "yellow",
+     "y": 300,
+     "t": 0
+    },
+    {
+     "type": "pill",
+     "text": "SÍGUENOS PARA MÁS",
+     "y": 560,
+     "t": 0.4,
+     "bg": "red",
+     "size": 56
+    },
+    {
+     "type": "mascot",
+     "pose": "run",
+     "x": 540,
+     "y": 1800,
+     "h": 600,
+     "t": 0,
+     "enter": "run"
+    }
+   ],
+   "min_dur": 3.8,
+   "sub_y": 1110
+  }
+ ]
+}

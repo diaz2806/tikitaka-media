@@ -1,0 +1,252 @@
+{
+ "music": "a",
+ "music_vol": 0.2,
+ "scenes": [
+  {
+   "autocover": "¿Cómo tirar un penalti?",
+   "pose": "point",
+   "min_dur": 2.8,
+   "voice": [
+    {
+     "t": "¿Quieres tirar los penaltis como un profesional?",
+     "rate": 6,
+     "pitch": 25,
+     "fx": "pop"
+    }
+   ]
+  },
+  {
+   "bg": "blue",
+   "voice": [
+    {
+     "t": "Lo primero: decide el lado antes de chutar...",
+     "rate": -4,
+     "pitch": 0
+    },
+    {
+     "t": "¡y no cambies de idea!",
+     "rate": 10,
+     "pitch": 35
+    },
+    {
+     "t": "Las dudas de última hora son las que fallan.",
+     "rate": 0,
+     "pitch": 0
+    }
+   ],
+   "elements": [
+    {
+     "type": "title",
+     "text": "DECIDE ANTES",
+     "size": 120,
+     "color": "yellow",
+     "y": 220,
+     "t": 0
+    },
+    {
+     "type": "image",
+     "path": "porteria_frente.png",
+     "x": 540,
+     "y": 700,
+     "h": 380,
+     "t": 0.4
+    },
+    {
+     "type": "pill",
+     "text": "Y NO CAMBIES",
+     "y": 1080,
+     "t": 1.6,
+     "bg": "red",
+     "size": 54
+    }
+   ],
+   "min_dur": 5.5
+  },
+  {
+   "bg": "purple",
+   "voice": [
+    {
+     "t": "Busca los lados, cerca de los palos.",
+     "rate": 2,
+     "pitch": 10
+    },
+    {
+     "t": "Por el centro, el portero solo tiene que quedarse quieto.",
+     "rate": 0,
+     "pitch": 0
+    }
+   ],
+   "elements": [
+    {
+     "type": "title",
+     "text": "A LOS LADOS",
+     "size": 130,
+     "color": "white",
+     "y": 220,
+     "t": 0
+    },
+    {
+     "type": "image",
+     "path": "porteria_frente.png",
+     "x": 540,
+     "y": 700,
+     "h": 380,
+     "t": 0
+    },
+    {
+     "type": "path",
+     "points": [
+      [
+       540,
+       1180
+      ],
+      [
+       440,
+       900
+      ],
+      [
+       230,
+       620
+      ]
+     ],
+     "t": 0.6,
+     "dur": 1.2,
+     "color": "yellow",
+     "width": 12
+    }
+   ],
+   "min_dur": 5.0
+  },
+  {
+   "bg": "orange",
+   "voice": [
+    {
+     "t": "Para colocarla, golpea con el interior del pie.",
+     "rate": 0,
+     "pitch": 10
+    },
+    {
+     "t": "Es más preciso que el empeine.",
+     "rate": -2,
+     "pitch": 0
+    }
+   ],
+   "elements": [
+    {
+     "type": "title",
+     "text": "INTERIOR DEL PIE",
+     "size": 110,
+     "color": "white",
+     "y": 240,
+     "t": 0
+    },
+    {
+     "type": "pill",
+     "text": "MÁS PRECISIÓN",
+     "y": 560,
+     "t": 0.9,
+     "bg": "yellow",
+     "size": 54
+    },
+    {
+     "type": "mascot",
+     "pose": "wave",
+     "x": 540,
+     "y": 1880,
+     "h": 520,
+     "t": 0.4
+    }
+   ],
+   "min_dur": 4.8,
+   "sub_y": 1270
+  },
+  {
+   "bg": "green",
+   "voice": [
+    {
+     "t": "Y el pie de apoyo, apuntando hacia donde quieres tirar.",
+     "rate": 2,
+     "pitch": 10
+    },
+    {
+     "t": "¡Tu cuerpo le dice al balón adónde ir!",
+     "rate": 8,
+     "pitch": 30,
+     "fx": "pop"
+    }
+   ],
+   "elements": [
+    {
+     "type": "title",
+     "text": "PIE DE APOYO",
+     "size": 120,
+     "color": "yellow",
+     "y": 220,
+     "t": 0
+    },
+    {
+     "type": "image",
+     "path": "carrera.png",
+     "x": 540,
+     "y": 720,
+     "h": 640,
+     "t": 0.3
+    },
+    {
+     "type": "mascot",
+     "pose": "point",
+     "x": 880,
+     "y": 1880,
+     "h": 380,
+     "t": 0.6
+    }
+   ],
+   "min_dur": 5.0
+  },
+  {
+   "bg": "green",
+   "voice": [
+    {
+     "t": "Guárdalo y pruébalo en tu próximo partido.",
+     "rate": 4,
+     "pitch": 15
+    },
+    {
+     "t": "¡Soy Tikitaka! Síguenos para más trucos.",
+     "rate": 8,
+     "pitch": 25,
+     "fx": "pop"
+    }
+   ],
+   "elements": [
+    {
+     "type": "title",
+     "text": "¡GUÁRDALO!",
+     "size": 150,
+     "color": "yellow",
+     "y": 300,
+     "t": 0
+    },
+    {
+     "type": "pill",
+     "text": "Y PRUÉBALO EN TU PRÓXIMO PARTIDO",
+     "y": 560,
+     "t": 0.5,
+     "bg": "red",
+     "size": 46
+    },
+    {
+     "type": "mascot",
+     "pose": "run",
+     "x": 540,
+     "y": 1800,
+     "h": 600,
+     "t": 0,
+     "enter": "run"
+    }
+   ],
+   "min_dur": 4.0,
+   "sub_y": 1110
+  }
+ ]
+}

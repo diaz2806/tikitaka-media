@@ -1,0 +1,254 @@
+{
+ "music": "a",
+ "music_vol": 0.2,
+ "scenes": [
+  {
+   "autocover": "¿Cómo chutar más fuerte?",
+   "pose": "point",
+   "min_dur": 2.8,
+   "voice": [
+    {
+     "t": "¿Quieres chutar mucho más fuerte?",
+     "rate": 6,
+     "pitch": 25,
+     "fx": "pop"
+    }
+   ]
+  },
+  {
+   "bg": "blue",
+   "voice": [
+    {
+     "t": "El secreto no es correr más.",
+     "rate": -4,
+     "pitch": 0
+    },
+    {
+     "t": "¡Es golpear con el empeine!",
+     "rate": 10,
+     "pitch": 35
+    },
+    {
+     "t": "La parte de los cordones de la bota.",
+     "rate": 0,
+     "pitch": 0
+    }
+   ],
+   "elements": [
+    {
+     "type": "title",
+     "text": "EL EMPEINE",
+     "size": 130,
+     "color": "yellow",
+     "y": 220,
+     "t": 0
+    },
+    {
+     "type": "pill",
+     "text": "LOS CORDONES",
+     "y": 1080,
+     "t": 1.4,
+     "bg": "yellow",
+     "size": 54
+    },
+    {
+     "type": "mascot",
+     "pose": "think",
+     "x": 860,
+     "y": 1880,
+     "h": 420,
+     "t": 0.4
+    }
+   ],
+   "min_dur": 5.0
+  },
+  {
+   "bg": "purple",
+   "voice": [
+    {
+     "t": "Tobillo firme y la punta del pie hacia abajo.",
+     "rate": 2,
+     "pitch": 10
+    },
+    {
+     "t": "Si el tobillo está flojo, la fuerza se pierde.",
+     "rate": 0,
+     "pitch": 0
+    }
+   ],
+   "elements": [
+    {
+     "type": "title",
+     "text": "TOBILLO FIRME",
+     "size": 120,
+     "color": "white",
+     "y": 240,
+     "t": 0
+    },
+    {
+     "type": "pill",
+     "text": "PUNTA HACIA ABAJO",
+     "y": 560,
+     "t": 0.9,
+     "bg": "red",
+     "size": 54
+    },
+    {
+     "type": "mascot",
+     "pose": "wave",
+     "x": 540,
+     "y": 1880,
+     "h": 520,
+     "t": 0.4
+    }
+   ],
+   "min_dur": 4.8,
+   "sub_y": 1270
+  },
+  {
+   "bg": "green",
+   "voice": [
+    {
+     "t": "Golpea el balón por el centro.",
+     "rate": 0,
+     "pitch": 10
+    },
+    {
+     "t": "Y el pie de apoyo al lado del balón, no detrás.",
+     "rate": -2,
+     "pitch": 0
+    }
+   ],
+   "elements": [
+    {
+     "type": "title",
+     "text": "POR EL CENTRO",
+     "size": 120,
+     "color": "yellow",
+     "y": 200,
+     "t": 0
+    },
+    {
+     "type": "image",
+     "path": "balon_centro.png",
+     "x": 540,
+     "y": 700,
+     "h": 480,
+     "t": 0.2
+    },
+    {
+     "type": "image",
+     "path": "diana.png",
+     "x": 540,
+     "y": 700,
+     "h": 120,
+     "t": 1.0,
+     "wobble": 6
+    }
+   ],
+   "min_dur": 5.0
+  },
+  {
+   "bg": "orange",
+   "voice": [
+    {
+     "t": "Y no frenes la pierna:",
+     "rate": -4,
+     "pitch": -10
+    },
+    {
+     "t": "¡acompaña el golpeo hacia la portería!",
+     "rate": 10,
+     "pitch": 35,
+     "fx": "whistle"
+    }
+   ],
+   "elements": [
+    {
+     "type": "title",
+     "text": "¡ACOMPAÑA!",
+     "size": 150,
+     "color": "white",
+     "y": 260,
+     "t": 0
+    },
+    {
+     "type": "path",
+     "points": [
+      [
+       250,
+       1000
+      ],
+      [
+       500,
+       620
+      ],
+      [
+       880,
+       560
+      ]
+     ],
+     "t": 0.9,
+     "dur": 1.0,
+     "color": "yellow",
+     "width": 22,
+     "ball": false
+    },
+    {
+     "type": "mascot",
+     "pose": "shock",
+     "x": 540,
+     "y": 1880,
+     "h": 460,
+     "t": 0.4
+    }
+   ],
+   "min_dur": 4.8
+  },
+  {
+   "bg": "green",
+   "voice": [
+    {
+     "t": "Guárdalo y pruébalo en tu próximo partido.",
+     "rate": 4,
+     "pitch": 15
+    },
+    {
+     "t": "¡Soy Tikitaka! Síguenos para más trucos.",
+     "rate": 8,
+     "pitch": 25,
+     "fx": "pop"
+    }
+   ],
+   "elements": [
+    {
+     "type": "title",
+     "text": "¡GUÁRDALO!",
+     "size": 150,
+     "color": "yellow",
+     "y": 300,
+     "t": 0
+    },
+    {
+     "type": "pill",
+     "text": "Y PRUÉBALO EN TU PRÓXIMO PARTIDO",
+     "y": 560,
+     "t": 0.5,
+     "bg": "red",
+     "size": 46
+    },
+    {
+     "type": "mascot",
+     "pose": "run",
+     "x": 540,
+     "y": 1800,
+     "h": 600,
+     "t": 0,
+     "enter": "run"
+    }
+   ],
+   "min_dur": 4.0,
+   "sub_y": 1110
+  }
+ ]
+}

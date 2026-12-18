@@ -1,0 +1,184 @@
+{
+ "music": "a",
+ "music_vol": 0.2,
+ "scenes": [
+  {
+   "autocover": "¿Cuánto corre un futbolista?",
+   "pose": "run",
+   "min_dur": 2.8,
+   "voice": [
+    {
+     "t": "¿Cuántos kilómetros corre un futbolista en un partido?",
+     "rate": 6,
+     "pitch": 25,
+     "fx": "pop"
+    }
+   ]
+  },
+  {
+   "bg": "blue",
+   "voice": [
+    {
+     "t": "¿Uno? ¿Dos?",
+     "rate": 6,
+     "pitch": 30
+    },
+    {
+     "t": "¡Muchos más!",
+     "rate": 10,
+     "pitch": 40,
+     "fx": "boing"
+    },
+    {
+     "t": "Un jugador de campo suele correr más de diez kilómetros por partido.",
+     "rate": 0,
+     "pitch": 0
+    }
+   ],
+   "elements": [
+    {
+     "type": "image",
+     "path": "km.png",
+     "x": 540,
+     "y": 720,
+     "h": 360,
+     "t": 0.6,
+     "wobble": 3
+    },
+    {
+     "type": "mascot",
+     "pose": "shock",
+     "x": 860,
+     "y": 1880,
+     "h": 420,
+     "t": 0.4
+    }
+   ],
+   "min_dur": 5.5
+  },
+  {
+   "bg": "purple",
+   "voice": [
+    {
+     "t": "Los centrocampistas son los que más corren,",
+     "rate": 2,
+     "pitch": 10
+    },
+    {
+     "t": "porque van de área a área todo el partido.",
+     "rate": 4,
+     "pitch": 20
+    }
+   ],
+   "elements": [
+    {
+     "type": "title",
+     "text": "LOS MEDIOS",
+     "size": 140,
+     "color": "yellow",
+     "y": 260,
+     "t": 0
+    },
+    {
+     "type": "pill",
+     "text": "DE ÁREA A ÁREA",
+     "y": 560,
+     "t": 0.8,
+     "bg": "red",
+     "size": 54
+    },
+    {
+     "type": "mascot",
+     "pose": "run",
+     "x": 540,
+     "y": 1880,
+     "h": 600,
+     "t": 0.3
+    }
+   ],
+   "min_dur": 5.0,
+   "sub_y": 1190
+  },
+  {
+   "bg": "green",
+   "voice": [
+    {
+     "t": "Y el portero, el que menos...",
+     "rate": -6,
+     "pitch": -15
+    },
+    {
+     "t": "¡pero ojo, que no para de moverse!",
+     "rate": 8,
+     "pitch": 30,
+     "fx": "pop"
+    }
+   ],
+   "elements": [
+    {
+     "type": "title",
+     "text": "¿Y EL PORTERO?",
+     "size": 130,
+     "color": "white",
+     "y": 280,
+     "t": 0
+    },
+    {
+     "type": "mascot",
+     "pose": "think",
+     "x": 540,
+     "y": 1880,
+     "h": 580,
+     "t": 0.3
+    }
+   ],
+   "min_dur": 4.6,
+   "sub_y": 1210
+  },
+  {
+   "bg": "green",
+   "voice": [
+    {
+     "t": "¿Lo sabías?",
+     "rate": 6,
+     "pitch": 30
+    },
+    {
+     "t": "¡Soy Tikitaka! Síguenos para más curiosidades.",
+     "rate": 8,
+     "pitch": 25,
+     "fx": "pop"
+    }
+   ],
+   "elements": [
+    {
+     "type": "title",
+     "text": "¿LO SABÍAS?",
+     "size": 160,
+     "color": "yellow",
+     "y": 300,
+     "t": 0
+    },
+    {
+     "type": "pill",
+     "text": "SÍGUENOS PARA MÁS",
+     "y": 560,
+     "t": 0.4,
+     "bg": "red",
+     "size": 56
+    },
+    {
+     "type": "mascot",
+     "pose": "run",
+     "x": 540,
+     "y": 1800,
+     "h": 600,
+     "t": 0,
+     "enter": "run"
+    }
+   ],
+   "min_dur": 3.8,
+   "sub_y": 1110
+  }
+ ]
+}

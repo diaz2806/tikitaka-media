@@ -1,0 +1,192 @@
+{
+ "music": "a",
+ "music_vol": 0.2,
+ "scenes": [
+  {
+   "autocover": "¿Un portero puede marcar de saque de puerta?",
+   "pose": "think",
+   "min_dur": 2.8,
+   "voice": [
+    {
+     "t": "¿Puede un portero marcar gol de saque de puerta?",
+     "rate": 6,
+     "pitch": 25,
+     "fx": "pop"
+    }
+   ]
+  },
+  {
+   "bg": "blue",
+   "voice": [
+    {
+     "t": "Pues sí...",
+     "rate": -4,
+     "pitch": 0
+    },
+    {
+     "t": "¡y vale!",
+     "rate": 10,
+     "pitch": 40,
+     "fx": "boing"
+    },
+    {
+     "t": "Las reglas permiten marcar directamente de saque de puerta.",
+     "rate": 0,
+     "pitch": 0
+    }
+   ],
+   "elements": [
+    {
+     "type": "title",
+     "text": "¡SÍ VALE!",
+     "size": 170,
+     "color": "yellow",
+     "y": 300,
+     "t": 0
+    },
+    {
+     "type": "pill",
+     "text": "REGLA 16",
+     "y": 600,
+     "t": 1.2,
+     "bg": "yellow",
+     "size": 54
+    },
+    {
+     "type": "mascot",
+     "pose": "shock",
+     "x": 540,
+     "y": 1880,
+     "h": 560,
+     "t": 0.3
+    }
+   ],
+   "min_dur": 5.0,
+   "sub_y": 1230
+  },
+  {
+   "bg": "purple",
+   "voice": [
+    {
+     "t": "Eso sí, solo en la portería del rival.",
+     "rate": 2,
+     "pitch": 10
+    },
+    {
+     "t": "En la tuya... ¡córner en contra!",
+     "rate": 8,
+     "pitch": 30,
+     "fx": "whistle"
+    }
+   ],
+   "elements": [
+    {
+     "type": "pill",
+     "text": "PORTERÍA RIVAL: GOL",
+     "y": 520,
+     "t": 0.4,
+     "bg": "yellow",
+     "size": 54
+    },
+    {
+     "type": "pill",
+     "text": "TU PORTERÍA: CÓRNER",
+     "y": 760,
+     "t": 1.8,
+     "bg": "red",
+     "size": 54
+    },
+    {
+     "type": "mascot",
+     "pose": "point",
+     "x": 540,
+     "y": 1880,
+     "h": 560,
+     "t": 0.3
+    }
+   ],
+   "min_dur": 5.0,
+   "sub_y": 1230
+  },
+  {
+   "bg": "green",
+   "voice": [
+    {
+     "t": "Ha pasado de verdad, con porteros que tienen un cañón en la pierna.",
+     "rate": 2,
+     "pitch": 10
+    },
+    {
+     "t": "¡Imagina la cara del otro portero!",
+     "rate": 10,
+     "pitch": 35
+    }
+   ],
+   "elements": [
+    {
+     "type": "title",
+     "text": "¡GOLAZO!",
+     "size": 160,
+     "color": "yellow",
+     "y": 260,
+     "t": 0
+    },
+    {
+     "type": "mascot",
+     "pose": "shock",
+     "x": 540,
+     "y": 1880,
+     "h": 600,
+     "t": 0.3
+    }
+   ],
+   "min_dur": 5.0,
+   "sub_y": 1190
+  },
+  {
+   "bg": "green",
+   "voice": [
+    {
+     "t": "¿Lo sabías?",
+     "rate": 6,
+     "pitch": 30
+    },
+    {
+     "t": "¡Soy Tikitaka! Síguenos para más curiosidades.",
+     "rate": 8,
+     "pitch": 25,
+     "fx": "pop"
+    }
+   ],
+   "elements": [
+    {
+     "type": "title",
+     "text": "¿LO SABÍAS?",
+     "size": 160,
+     "color": "yellow",
+     "y": 300,
+     "t": 0
+    },
+    {
+     "type": "pill",
+     "text": "SÍGUENOS PARA MÁS",
+     "y": 560,
+     "t": 0.4,
+     "bg": "red",
+     "size": 56
+    },
+    {
+     "type": "mascot",
+     "pose": "run",
+     "x": 540,
+     "y": 1800,
+     "h": 600,
+     "t": 0,
+     "enter": "run"
+    }
+   ],
+   "min_dur": 3.8,
+   "sub_y": 1110
+  }
+ ]
+}

@@ -1,0 +1,197 @@
+{
+ "music": "a",
+ "music_vol": 0.2,
+ "scenes": [
+  {
+   "autocover": "¿Quién inventó el penalti?",
+   "pose": "think",
+   "min_dur": 2.8,
+   "voice": [
+    {
+     "t": "¿Sabías que el penalti lo inventó un portero?",
+     "rate": 6,
+     "pitch": 25,
+     "fx": "pop"
+    }
+   ]
+  },
+  {
+   "bg": "blue",
+   "voice": [
+    {
+     "t": "Antes, si te hacían falta delante de la portería...",
+     "rate": -6,
+     "pitch": -10
+    },
+    {
+     "t": "¡no pasaba casi nada!",
+     "rate": 10,
+     "pitch": 35
+    },
+    {
+     "t": "Los defensas paraban los goles a patadas, y punto.",
+     "rate": 0,
+     "pitch": 0
+    }
+   ],
+   "elements": [
+    {
+     "type": "title",
+     "text": "ANTES...",
+     "size": 130,
+     "color": "yellow",
+     "y": 240,
+     "t": 0
+    },
+    {
+     "type": "pill",
+     "text": "FALTAS SIN CASTIGO",
+     "y": 1050,
+     "t": 1.4,
+     "bg": "red",
+     "size": 54
+    },
+    {
+     "type": "mascot",
+     "pose": "shock",
+     "x": 860,
+     "y": 1880,
+     "h": 420,
+     "t": 0.4
+    }
+   ],
+   "min_dur": 5.5
+  },
+  {
+   "bg": "purple",
+   "voice": [
+    {
+     "t": "Hasta que un portero irlandés, William McCrum, dijo: basta.",
+     "rate": 2,
+     "pitch": 10
+    },
+    {
+     "t": "Y propuso un tiro directo desde cerca... ¡contra él mismo!",
+     "rate": 8,
+     "pitch": 35,
+     "fx": "boing"
+    }
+   ],
+   "elements": [
+    {
+     "type": "title",
+     "text": "WILLIAM McCRUM",
+     "size": 110,
+     "color": "white",
+     "y": 240,
+     "t": 0
+    },
+    {
+     "type": "pill",
+     "text": "PORTERO IRLANDÉS",
+     "y": 560,
+     "t": 0.8,
+     "bg": "yellow",
+     "size": 54
+    },
+    {
+     "type": "mascot",
+     "pose": "point",
+     "x": 200,
+     "y": 1880,
+     "h": 430,
+     "t": 0.4,
+     "flip": true
+    }
+   ],
+   "min_dur": 6.0
+  },
+  {
+   "bg": "green",
+   "voice": [
+    {
+     "t": "Al principio se rieron de él.",
+     "rate": -4,
+     "pitch": -15
+    },
+    {
+     "t": "Pero en mil ochocientos noventa y uno, ¡el penalti entró en las reglas!",
+     "rate": 10,
+     "pitch": 35,
+     "fx": "whistle"
+    }
+   ],
+   "elements": [
+    {
+     "type": "badge",
+     "text": "1891",
+     "y": 600,
+     "t": 0.3,
+     "size": 170
+    },
+    {
+     "type": "image",
+     "path": "porteria_frente.png",
+     "x": 540,
+     "y": 1060,
+     "h": 300,
+     "t": 1.6
+    },
+    {
+     "type": "mascot",
+     "pose": "wave",
+     "x": 860,
+     "y": 1880,
+     "h": 400,
+     "t": 0.4
+    }
+   ],
+   "min_dur": 5.5
+  },
+  {
+   "bg": "green",
+   "voice": [
+    {
+     "t": "¿Lo sabías?",
+     "rate": 6,
+     "pitch": 30
+    },
+    {
+     "t": "¡Soy Tikitaka! Síguenos para más curiosidades.",
+     "rate": 8,
+     "pitch": 25,
+     "fx": "pop"
+    }
+   ],
+   "elements": [
+    {
+     "type": "title",
+     "text": "¿LO SABÍAS?",
+     "size": 160,
+     "color": "yellow",
+     "y": 300,
+     "t": 0
+    },
+    {
+     "type": "pill",
+     "text": "SÍGUENOS PARA MÁS",
+     "y": 560,
+     "t": 0.4,
+     "bg": "red",
+     "size": 56
+    },
+    {
+     "type": "mascot",
+     "pose": "run",
+     "x": 540,
+     "y": 1800,
+     "h": 600,
+     "t": 0,
+     "enter": "run"
+    }
+   ],
+   "min_dur": 3.8,
+   "sub_y": 1110
+  }
+ ]
+}

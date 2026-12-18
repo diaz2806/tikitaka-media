@@ -1,0 +1,184 @@
+{
+ "music": "a",
+ "music_vol": 0.2,
+ "scenes": [
+  {
+   "autocover": "¿Quién inventó el spray del árbitro?",
+   "pose": "think",
+   "min_dur": 2.8,
+   "voice": [
+    {
+     "t": "¿Quién inventó el spray del árbitro?",
+     "rate": 6,
+     "pitch": 25,
+     "fx": "pop"
+    }
+   ]
+  },
+  {
+   "bg": "blue",
+   "voice": [
+    {
+     "t": "Antes, en cada falta, la barrera se iba acercando...",
+     "rate": -4,
+     "pitch": -10
+    },
+    {
+     "t": "¡pasito a pasito!",
+     "rate": 10,
+     "pitch": 35
+    }
+   ],
+   "elements": [
+    {
+     "type": "title",
+     "text": "LA BARRERA",
+     "size": 140,
+     "color": "yellow",
+     "y": 260,
+     "t": 0
+    },
+    {
+     "type": "pill",
+     "text": "SE ACERCABA",
+     "y": 600,
+     "t": 1.4,
+     "bg": "red",
+     "size": 54
+    },
+    {
+     "type": "mascot",
+     "pose": "shock",
+     "x": 540,
+     "y": 1880,
+     "h": 560,
+     "t": 0.3
+    }
+   ],
+   "min_dur": 4.8,
+   "sub_y": 1230
+  },
+  {
+   "bg": "purple",
+   "voice": [
+    {
+     "t": "En el año dos mil, un brasileño, Heine Allemagne, inventó una espuma...",
+     "rate": 2,
+     "pitch": 10
+    },
+    {
+     "t": "¡que desaparece sola en un minuto!",
+     "rate": 10,
+     "pitch": 35,
+     "fx": "boing"
+    }
+   ],
+   "elements": [
+    {
+     "type": "badge",
+     "text": "2000",
+     "y": 540,
+     "t": 0.3,
+     "size": 170
+    },
+    {
+     "type": "pill",
+     "text": "ESPUMA QUE DESAPARECE",
+     "y": 1000,
+     "t": 1.6,
+     "bg": "yellow",
+     "size": 48
+    },
+    {
+     "type": "mascot",
+     "pose": "point",
+     "x": 200,
+     "y": 1880,
+     "h": 420,
+     "t": 0.4,
+     "flip": true
+    }
+   ],
+   "min_dur": 6.0
+  },
+  {
+   "bg": "green",
+   "voice": [
+    {
+     "t": "Marca los nueve metros y quince centímetros que tiene que respetar la barrera.",
+     "rate": 2,
+     "pitch": 10
+    },
+    {
+     "t": "Y en el Mundial de dos mil catorce, ¡lo vio todo el mundo!",
+     "rate": 10,
+     "pitch": 35,
+     "fx": "whistle"
+    }
+   ],
+   "elements": [
+    {
+     "type": "image",
+     "path": "spray.png",
+     "x": 540,
+     "y": 700,
+     "h": 420,
+     "t": 0.3
+    },
+    {
+     "type": "badge",
+     "text": "2014",
+     "y": 1120,
+     "t": 2.6,
+     "size": 120
+    }
+   ],
+   "min_dur": 6.5
+  },
+  {
+   "bg": "green",
+   "voice": [
+    {
+     "t": "¿Lo sabías?",
+     "rate": 6,
+     "pitch": 30
+    },
+    {
+     "t": "¡Soy Tikitaka! Síguenos para más curiosidades.",
+     "rate": 8,
+     "pitch": 25,
+     "fx": "pop"
+    }
+   ],
+   "elements": [
+    {
+     "type": "title",
+     "text": "¿LO SABÍAS?",
+     "size": 160,
+     "color": "yellow",
+     "y": 300,
+     "t": 0
+    },
+    {
+     "type": "pill",
+     "text": "SÍGUENOS PARA MÁS",
+     "y": 560,
+     "t": 0.4,
+     "bg": "red",
+     "size": 56
+    },
+    {
+     "type": "mascot",
+     "pose": "run",
+     "x": 540,
+     "y": 1800,
+     "h": 600,
+     "t": 0,
+     "enter": "run"
+    }
+   ],
+   "min_dur": 3.8,
+   "sub_y": 1110
+  }
+ ]
+}

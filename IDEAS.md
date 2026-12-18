@@ -4,7 +4,7 @@ Lista viva. Cuando Alberto propone algo, se apunta aquí. Al preparar una tanda,
 de temas de skill/SKILL.md, y marca con [x] lo que ya esté hecho (con la fecha).
 
 ## Vídeos especiales
-- [ ] **"¿Por qué hablo así?"**: vídeo sobre la voz de Tikitaka, que recuerda a los Mii de Tomodachi Life.
+- [x] (programado 21-12-2026) **"¿Por qué hablo así?"**: vídeo sobre la voz de Tikitaka, que recuerda a los Mii de Tomodachi Life.
   Tono de broma ("soy primo lejano de los Mii"). En ESTE vídeo sí van hashtags de Tomodachi Life / Mii porque
   tienen relación real. Sin imágenes, música ni logos de Nintendo: solo se menciona por el nombre.
   (Idea de Alberto, 15-12-2026)
@@ -15,12 +15,12 @@ Para las tandas: subir "Tikitaka te enseña" a 3 por semana y meter 1 vídeo "du
 Revisar en Metricool tras 2 semanas qué rinde más y ajustar el reparto.
 
 ## Series
-- [ ] **Tikitaka te enseña** (ahora 3 por semana): técnica con diagramas. Hecho: faltas con rosca (sin publicar aún).
+- [ ] **Tikitaka te enseña** (ahora 3 por semana): técnica con diagramas. Hecho: faltas con rosca (19-12), penaltis (20-12), chutar más fuerte (22-12), control orientado (25-12).
   Pendientes: penaltis, golpeo "a lo Cristiano" sin efecto, pase con el exterior, control orientado, chutar más
   fuerte, vaselina. Nuevas (sin verificar): saltar más alto para cabecear (impulso con una pierna o con dos),
   proteger el balón con el cuerpo, primer toque con el pecho, cambio de ritmo para irte de tu marca,
   regate de la croqueta, cómo colocarte en una barrera, chutar con la pierna mala.
-- [ ] **Duelo físico** (idea nueva, inspirada en un reel de baloncesto de @detrasdelsalto, "Edwards vs Morant:
+- [ ] **Duelo físico** (hecho: alto contra bajito, 23-12) (idea nueva, inspirada en un reel de baloncesto de @detrasdelsalto, "Edwards vs Morant:
   tanque contra resorte", que Alberto vio petarlo): dos jugadores con físicos opuestos y el porqué de cómo
   juegan cada uno. Monigotes de palo sencillos sobre fondo liso, una balanza con altura y peso de cada uno,
   flechas de fuerza, una chapa con la diferencia ("+23 KG") y un final con la historia de alguno.
