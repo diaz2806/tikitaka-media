@@ -35,6 +35,26 @@ Para controlarlo a mano, `voice` puede ser una lista:
 (`rate` en % y `pitch` en Hz, sumados a la base; `fx`: `pop` antes, `whistle` o `boing` después). Usa `boing` y
 `whistle` 1–2 veces por vídeo como mucho, en el dato estrella.
 
+## Crecimiento (reglas desde la semana 2)
+1. **Gancho en el fotograma 0** (lo más importante): la primera escena ya NO es `autocover`, es `hook`:
+   `{"hook": "¡Esto lo inventó un semáforo!", "pose": "shock", "image": "tarjetas.png", "bg": "red", "min_dur": 2.4,
+   "sub_y": 1150, "voice": [{"t": "¡Las tarjetas rojas las inventó...", "rate": 10, "pitch": 35},
+   {"t": "un semáforo!", "rate": 12, "pitch": 50, "fx": "boing"}]}`.
+   El texto del gancho es el dato MÁS sorprendente del vídeo dicho como exclamación (no la pregunta del título), con
+   un objeto o dibujo grande si lo hay. La voz arranca a los 0,05 s. Prohibido empezar con contexto ("En 1966...").
+   Opcionales: `image_x/image_y/image_h`, `mascot_h`, `text_y`, `size`.
+2. **Actualidad**: 2–3 vídeos por semana enganchados a la jornada de ese fin de semana o a la noticia de fútbol
+   del momento (búscalo en la web al preparar la tanda: partidos grandes de LaLiga/Champions, fichajes). El dato
+   sigue siendo curioso y contrastado, pero se publica el día antes o el día del partido.
+3. **Series por partes**: al menos una serie de 2–3 partes por semana ("El penalti más raro, parte 1"), la parte 2
+   al día siguiente a la misma hora. El cierre de la parte 1 dice "Mañana, la parte 2".
+4. **Primer comentario**: rellena `firstCommentText` en Metricool con una pregunta corta para que la gente
+   conteste ("¿Tú qué habrías hecho? 👇"). Alberto lo fija a mano si quiere.
+5. **Trial Reels**: 1–2 vídeos por semana con `instagramData.type: "TRIAL_REEL"` (se enseñan primero a no
+   seguidores). Si Metricool lo rechaza para esta cuenta, vuelve a `REEL` y anótalo en IDEAS.md.
+6. Lo que NO hacen los agentes (es de Alberto): comentar en cuentas grandes como Tikitaka y responder comentarios
+   en la primera hora.
+
 ## Estilo viral (aprendido de cuentas grandes como @resultaaquee)
 - **Subtítulos palabra a palabra**: automáticos (grandes y centrados, sincronizados con la voz). Posición con
   `sub_y` en la escena (por defecto 1290); deja ese hueco libre. Se quitan con `"subtitles": false`.

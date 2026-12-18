@@ -223,6 +223,23 @@ def draw_element(fr, e, t, base_dir):
     elif ty == 'path':
         draw_path(fr, e, t)
 
+def hook(scene, t, base_dir):
+    """Arranque viral: desde el fotograma 0 hay texto enorme, Tikitaka y movimiento (sin portada quieta ni flash)."""
+    fr = bg(scene.get('bg', 'red'), t*3)               # rayos girando rápido
+    txt = text_block(scene['hook'].upper(), scene.get('size', 140), col('white'), col('yellow'), maxw=1000)
+    shake = math.sin(t*38)*6*max(0, 1-t/0.6)            # sacudida al principio
+    paste_scaled(fr, txt, W/2 + shake, scene.get('text_y', 360), 0.92 + 0.08*ease_back(t/0.25) + 0.02*math.sin(t*6))
+    if scene.get('image'):
+        im = load_img(os.path.join(base_dir, scene['image']), scene.get('cutout', False))
+        h = scene.get('image_h', 420)
+        im = cached(('hookimg', scene['image'], h), lambda: im.resize((int(im.width*h/im.height), h), Image.LANCZOS))
+        paste_scaled(fr, im, scene.get('image_x', 540), scene.get('image_y', 860), 0.85 + 0.15*ease_back(t/0.3), rot=math.sin(t*5)*5)
+    m = cached(('m', scene.get('pose', 'shock')), lambda: Image.open(os.path.join(MASCOT_DIR, scene.get('pose', 'shock')+'.png')).convert('RGBA'))
+    hh = scene.get('mascot_h', 640); k = ease_out(t/0.35)
+    mm = m.resize((int(m.width*hh/m.height), hh), Image.BILINEAR)
+    fr.alpha_composite(mm, (int(scene.get('mascot_x', 540) - mm.width/2), int(1900 - hh*k + math.sin(t*7)*12)))
+    return camera(fr, t*2, 6)
+
 def autocover(scene, t):
     """Portada automática sin Gemini: pregunta enorme + Tikitaka señalando + etiqueta."""
     fr = bg(scene.get('bg', 'green'), t)
@@ -255,6 +272,10 @@ def camera(fr, t, dur):
     return Image.fromarray(cv2.warpAffine(a, M, (w, h)))
 
 def frame(scene, t, dur, base_dir):
+    if 'hook' in scene:
+        fr = hook(scene, t, base_dir)
+        if scene.get('_subs', True): draw_words(fr, scene, t)
+        return fr
     if 'autocover' in scene:
         return autocover(scene, t)  # la portada lleva su propio texto: sin subtítulos
     if 'cover' in scene:
@@ -399,10 +420,11 @@ def main():
     for i, sc in enumerate(scenes):
         vf = os.path.join(work, f'v{i+1}.wav')
         if sc.get('voice'):
-            sc['_words'] = [[w0+0.25, w1+0.25, t] for w0, w1, t in tts(sc['voice'], vf, model)]; v = load_wav(vf)
+            off = 0.05 if 'hook' in sc else 0.25; sc['_off'] = off
+            sc['_words'] = [[w0+off, w1+off, t] for w0, w1, t in tts(sc['voice'], vf, model)]; v = load_wav(vf)
         else: v = np.zeros(1)
         voices.append(v)
-        durs.append(round(max(sc.get('min_dur', 3.5), len(v)/SR + 0.25 + 0.55), 2))
+        durs.append(round(max(sc.get('min_dur', 3.5), len(v)/SR + sc.get('_off', 0.25) + 0.45), 2))
     # vídeo por escena
     files = []
     for i, (sc, d) in enumerate(zip(scenes, durs)):
@@ -420,7 +442,7 @@ def main():
     # audio
     T = sum(durs); N = int(T*SR); voice = np.zeros(N); sfx = np.zeros(N); start = 0
     for i, (sc, d, v) in enumerate(zip(scenes, durs, voices)):
-        a = int((start+0.25)*SR); voice[a:a+len(v)] += v[:N-a]
+        a = int((start+sc.get('_off', 0.25))*SR); voice[a:a+len(v)] += v[:N-a]
         for j, pt in enumerate(pop_times(sc)):
             s = whoosh() if pt == 0 else pop_snd(700 + (j*137) % 500)
             b = int((start+pt)*SR); sfx[b:b+len(s)] += s[:N-b]

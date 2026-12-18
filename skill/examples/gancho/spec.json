@@ -1,0 +1,254 @@
+{
+ "music": "a",
+ "music_vol": 0.2,
+ "scenes": [
+  {
+   "hook": "¡Esto lo inventó un semáforo!",
+   "pose": "shock",
+   "image": "tarjetas.png",
+   "image_h": 400,
+   "image_y": 880,
+   "bg": "red",
+   "min_dur": 2.4,
+   "sub_y": 1150,
+   "voice": [
+    {
+     "t": "¡Las tarjetas rojas las inventó...",
+     "rate": 10,
+     "pitch": 35
+    },
+    {
+     "t": "un semáforo!",
+     "rate": 12,
+     "pitch": 50,
+     "fx": "boing"
+    }
+   ]
+  },
+  {
+   "bg": "blue",
+   "voice": [
+    {
+     "t": "Mundial de mil novecientos sesenta y seis...",
+     "rate": -8,
+     "pitch": -10
+    },
+    {
+     "t": "¡un caos!",
+     "rate": 10,
+     "pitch": 35
+    },
+    {
+     "t": "Los jugadores no entendían al árbitro: cada uno hablaba un idioma.",
+     "rate": 0,
+     "pitch": 0
+    }
+   ],
+   "elements": [
+    {
+     "type": "badge",
+     "text": "1966",
+     "y": 560,
+     "t": 0.3,
+     "size": 170
+    },
+    {
+     "type": "pill",
+     "text": "NADIE SE ENTENDÍA",
+     "y": 1060,
+     "t": 1.6,
+     "bg": "red",
+     "size": 54
+    },
+    {
+     "type": "mascot",
+     "pose": "shock",
+     "x": 860,
+     "y": 1880,
+     "h": 420,
+     "t": 0.4
+    }
+   ],
+   "min_dur": 5.5
+  },
+  {
+   "bg": "purple",
+   "voice": [
+    {
+     "t": "Resulta que un árbitro inglés, Ken Aston, volvía en coche a casa...",
+     "rate": 0,
+     "pitch": 0
+    },
+    {
+     "t": "y se paró en un semáforo.",
+     "rate": -4,
+     "pitch": -10
+    }
+   ],
+   "elements": [
+    {
+     "type": "title",
+     "text": "KEN ASTON",
+     "size": 130,
+     "color": "white",
+     "y": 240,
+     "t": 0
+    },
+    {
+     "type": "image",
+     "path": "semaforo.png",
+     "x": 540,
+     "y": 720,
+     "h": 520,
+     "t": 0.8
+    },
+    {
+     "type": "mascot",
+     "pose": "think",
+     "x": 860,
+     "y": 1880,
+     "h": 420,
+     "t": 0.4
+    }
+   ],
+   "min_dur": 5.5
+  },
+  {
+   "bg": "orange",
+   "voice": [
+    {
+     "t": "Y pensó:",
+     "rate": -6,
+     "pitch": -10
+    },
+    {
+     "t": "¡amarillo, cuidado!",
+     "rate": 10,
+     "pitch": 35
+    },
+    {
+     "t": "¡Rojo, a la calle!",
+     "rate": 12,
+     "pitch": 45,
+     "fx": "boing"
+    }
+   ],
+   "elements": [
+    {
+     "type": "image",
+     "path": "tarjetas.png",
+     "x": 540,
+     "y": 700,
+     "h": 440,
+     "t": 0.4,
+     "wobble": 4
+    },
+    {
+     "type": "pill",
+     "text": "AMARILLO = CUIDADO",
+     "y": 1020,
+     "t": 1.2,
+     "bg": "yellow",
+     "size": 54
+    },
+    {
+     "type": "pill",
+     "text": "ROJO = FUERA",
+     "y": 1160,
+     "t": 2.4,
+     "bg": "red",
+     "size": 54
+    }
+   ],
+   "min_dur": 5.0
+  },
+  {
+   "bg": "red",
+   "voice": [
+    {
+     "t": "Las tarjetas se estrenaron en el Mundial de mil novecientos setenta.",
+     "rate": 2,
+     "pitch": 10
+    },
+    {
+     "t": "Y ojo, que en ese Mundial... ¡no se sacó ni una roja!",
+     "rate": 8,
+     "pitch": 35,
+     "fx": "whistle"
+    }
+   ],
+   "elements": [
+    {
+     "type": "badge",
+     "text": "1970",
+     "y": 520,
+     "t": 0.3,
+     "size": 170
+    },
+    {
+     "type": "pill",
+     "text": "¡NI UNA ROJA!",
+     "y": 1020,
+     "t": 2.4,
+     "bg": "red",
+     "size": 54
+    },
+    {
+     "type": "mascot",
+     "pose": "point",
+     "x": 200,
+     "y": 1880,
+     "h": 420,
+     "t": 0.4,
+     "flip": true
+    }
+   ],
+   "min_dur": 6.0
+  },
+  {
+   "bg": "green",
+   "voice": [
+    {
+     "t": "¿Lo sabías?",
+     "rate": 6,
+     "pitch": 30
+    },
+    {
+     "t": "¡Soy Tikitaka! Síguenos para más curiosidades.",
+     "rate": 8,
+     "pitch": 25,
+     "fx": "pop"
+    }
+   ],
+   "elements": [
+    {
+     "type": "title",
+     "text": "¿LO SABÍAS?",
+     "size": 160,
+     "color": "yellow",
+     "y": 300,
+     "t": 0
+    },
+    {
+     "type": "pill",
+     "text": "SÍGUENOS PARA MÁS",
+     "y": 560,
+     "t": 0.4,
+     "bg": "red",
+     "size": 56
+    },
+    {
+     "type": "mascot",
+     "pose": "run",
+     "x": 540,
+     "y": 1800,
+     "h": 600,
+     "t": 0,
+     "enter": "run"
+    }
+   ],
+   "min_dur": 3.8,
+   "sub_y": 1110
+  }
+ ]
+}
