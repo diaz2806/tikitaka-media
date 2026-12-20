@@ -72,6 +72,11 @@ Para controlarlo a mano, `voice` puede ser una lista:
   Cierre: "Guárdalo y pruébalo en tu próximo partido". Diagramas dibujados con Pillow (balón con punto de golpeo,
   vista desde arriba) + elemento `path` para trayectorias. Ejemplo completo: `examples/faltas-con-rosca/`.
 
+## Laboratorio (manda sobre todo lo demás)
+Lee `LAB.md` en la raíz de `tikitaka-media` antes de cada tanda: reglas de tema, duración, ritmo y el reparto de
+formatos a probar. Cada domingo rellena su tabla con los datos de Metricool (getAnalyticsDataByMetrics: TKPO07,
+TKPO13, TKPO15, IGRE23, IGRE24, IGRE30, IGRE12, IGRE21).
+
 ## Ideas de Alberto
 Antes de elegir temas, lee `IDEAS.md` en la raíz del repo `tikitaka-media` (o pídeselo al usuario si no
 lo tienes): ahí apunta Alberto lo que quiere hacer y va primero. Marca con [x] lo que hagas.

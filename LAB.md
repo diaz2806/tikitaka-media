@@ -1,0 +1,38 @@
+# Laboratorio Tikitaka: buscar la fórmula del BUEN vídeo
+
+Tikitaka es la cuenta de pruebas. Cuando un formato pase los objetivos 2 semanas seguidas, esa fórmula se usará para
+lanzar la cuenta de curiosidades generales de Alberto (aprovechando el empujón inicial de una cuenta nueva).
+
+## Punto de partida (semana 1, 14-20 dic 2026)
+- TikTok: ~600 visitas los 4 primeros días (empujón de cuenta nueva) y luego ~240 estables. Instagram: ~100-115 fijas.
+- Retención: 9-11 s vistos de vídeos de 25-45 s. Abandono en los 3 primeros segundos (IG): 35-52 %.
+- Casi 0 comentarios, guardados y compartidos (el del campo: 10 compartidos en TikTok).
+- Diagnóstico: temas poco concretos (reglamento, medidas) y escenas largas y quietas. El nicho NO es el problema
+  (la cuenta de tenis de su amigo saca 25k).
+
+## Objetivos de un "buen vídeo"
+- Abandono en 3 s (IG "Reel Skip Rate") < 35 %
+- Tiempo medio visto ≥ 50 % de la duración
+- Compartidos + guardados ≥ 1 por cada 100 visitas
+- Visitas > 1.000 (rompe el grupo de prueba)
+
+## Reglas fijas desde la tanda del 26-12
+1. **Tema concreto y con gancho humano**: nombres propios (jugadores, clubes, partidos), dinero, récords, historias
+   locas, polémicas, actualidad. Filtro antes de producir: "¿se lo mandaría alguien a un amigo?". Si no, fuera.
+   Nada de reglamento seco ni medidas salvo que haya una historia detrás.
+2. **Bucle abierto**: la pregunta del gancho se responde AL FINAL, no en la segunda escena ("…y lo que pasó después
+   nadie se lo esperaba").
+3. **Duración 18-25 s**. Escenas de 2-2,5 s como mucho: un cambio visual cada 2 s.
+4. **Remate final** (giro, dato extra o broma) para que se vea entero y se vuelva a ver.
+
+## Experimento de formatos (cada tanda: 2-3 vídeos de cada uno, comparar en Metricool)
+- F1 Historia con nombre propio ("La servilleta con la que fichó Messi").
+- F2 ¿Qué pasaría si…? ("¿Y si un partido no tuviera árbitro?").
+- F3 Top 3 rápido ("3 fichajes que salieron fatal"), un dato cada 5 s.
+- F4 Actualidad de la jornada (el dato curioso del partido de este finde).
+- F5 Tikitaka te enseña (técnica; mide guardados).
+
+## Registro semanal (se rellena cada domingo con los datos de Metricool)
+| Semana | Formato ganador | Abandono 3 s | % visto | Compartidos+guardados /100 | Notas |
+|---|---|---|---|---|---|
+| 14-20 dic | — (base) | 35-52 % | ~25-30 % | ~0,5 | temas flojos |
