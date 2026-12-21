@@ -193,6 +193,126 @@ def draw_path(fr, e, t):
         d_.ellipse((x-r, y-r, x+r, y+r), fill=(255,255,255), outline=(20,20,20), width=6)
         d_.regular_polygon((x, y, r*0.42), 5, rotation=(t*400) % 360, fill=(20,20,20))
 
+
+# ---------- Diagramas: campo desde arriba, bota y cabeza ----------
+def _pitch_base(w, h, goal):
+    S = 2; im = Image.new('RGBA', (w*S, h*S)); d = ImageDraw.Draw(im)
+    d.rounded_rectangle((0, 0, w*S-1, h*S-1), radius=40*S, fill=(30,125,50), outline=(255,255,255), width=8*S)
+    for i in range(0, h*S, 120*S):
+        d.rectangle((14*S, i+14*S, w*S-14*S, min(h*S-14*S, i+74*S)), fill=(40,140,60))
+    lw = 6*S; m = 30*S
+    d.rectangle((m, m, w*S-m, h*S-m), outline=(255,255,255), width=lw)
+    if goal:
+        bw, bh = int(w*S*0.62), int(h*S*0.26); x0 = (w*S-bw)//2
+        d.rectangle((x0, m, x0+bw, m+bh), outline=(255,255,255), width=lw)
+        sw, sh = int(w*S*0.3), int(h*S*0.09); x1 = (w*S-sw)//2
+        d.rectangle((x1, m, x1+sw, m+sh), outline=(255,255,255), width=lw)
+        gw = int(w*S*0.2); d.rectangle(((w*S-gw)//2, m-22*S, (w*S+gw)//2, m), fill=(255,255,255))
+        d.ellipse((w*S//2-8*S, m+int(h*S*0.18)-8*S, w*S//2+8*S, m+int(h*S*0.18)+8*S), fill=(255,255,255))
+    else:
+        d.line((m, h*S//2, w*S-m, h*S//2), fill=(255,255,255), width=lw)
+        r = int(w*S*0.14); d.ellipse((w*S//2-r, h*S//2-r, w*S//2+r, h*S//2+r), outline=(255,255,255), width=lw)
+    return im.resize((w, h), Image.LANCZOS)
+
+TEAM = {'a': ((240,200,30),(20,20,20)), 'b': ((220,40,50),(255,255,255)), 'gk': ((60,200,230),(20,20,20))}
+def _lerp_pt(p, e, t, W_, H_, x0, y0):
+    """Posición de un elemento del campo: from p['x'],p['y'] a p['to'] entre p['move_t'] y +move_dur."""
+    x, y = p['x'], p['y']
+    if 'to' in p:
+        k = ease_out(min(1, max(0, (t - p.get('move_t', 1.0)) / p.get('move_dur', 0.8))))
+        x, y = x + (p['to'][0]-x)*k, y + (p['to'][1]-y)*k
+    return x0 + x*W_, y0 + y*H_
+
+def draw_pitch(fr, e, t):
+    """Campo desde arriba. Campos: x,y (centro), w,h, goal (true = media parte con portería arriba),
+    players [{x,y (0-1), team a|b|gk, label, t, to:[x,y], move_t, move_dur}],
+    ball {x,y,to,move_t,move_dur}, arrows [{points:[[x,y]..] (0-1), t, dur, color, dashed}],
+    zone {x,y,r (0-1), t, color}: círculo que parpadea (espacio libre)."""
+    t0 = e.get('t', 0)
+    if t < t0: return
+    w, h = e.get('w', 900), e.get('h', 900)
+    base = cached(('pitch', w, h, e.get('goal', True)), lambda: _pitch_base(w, h, e.get('goal', True)))
+    a = ease_out((t-t0)/0.3); cx, cy = e.get('x', W/2), e.get('y', 900)
+    paste_scaled(fr, base, cx, cy + (1-a)*60, 1.0, alpha=a)
+    x0, y0 = cx - w/2, cy - h/2; d = ImageDraw.Draw(fr)
+    z = e.get('zone')
+    if z and t >= z.get('t', 0):
+        ov = Image.new('RGBA', fr.size if fr.mode == 'RGBA' else (W, H)); od = ImageDraw.Draw(ov)
+        zx, zy = x0 + z['x']*w, y0 + z['y']*h; r = z.get('r', 0.12)*w*(1 + 0.06*math.sin(t*8))
+        od.ellipse((zx-r, zy-r, zx+r, zy+r), fill=col(z.get('color', 'yellow')) + (90,), outline=col(z.get('color', 'yellow')) + (255,), width=8)
+        fr.paste(ov, (0, 0), ov)
+    for ar in e.get('arrows', []):
+        pts = [[x0 + p[0]*w, y0 + p[1]*h] for p in ar['points']]
+        draw_path(fr, dict(points=pts, t=ar.get('t', 0.5), dur=ar.get('dur', 0.9), color=ar.get('color', 'yellow'),
+                           width=ar.get('width', 12), dashed=ar.get('dashed', False), ball=False), t)
+        if t >= ar.get('t', 0.5) + 0.05:
+            P = _bezier(pts); k = ease_out(min(1, (t - ar.get('t', 0.5))/ar.get('dur', 0.9))); i = max(1, int(len(P)*k)-1)
+            (xa, ya), (xb, yb) = P[max(0, i-6)], P[i]; ang = math.atan2(yb-ya, xb-xa); L = 34
+            tri = [(xb + 10*math.cos(ang), yb + 10*math.sin(ang)),
+                   (xb - L*math.cos(ang-0.5), yb - L*math.sin(ang-0.5)), (xb - L*math.cos(ang+0.5), yb - L*math.sin(ang+0.5))]
+            d.polygon(tri, fill=col(ar.get('color', 'yellow')), outline=(20,20,20))
+    for p in e.get('players', []):
+        if t < p.get('t', 0.2): continue
+        k = ease_back(min(1, (t - p.get('t', 0.2))/0.3)); px, py = _lerp_pt(p, e, t, w, h, x0, y0)
+        fill, ink = TEAM.get(p.get('team', 'a')); r = e.get('pr', 44)*k
+        d.ellipse((px-r, py-r+6, px+r, py+r+6), fill=(0,0,0,90) if fr.mode == 'RGBA' else (20,60,30))
+        d.ellipse((px-r, py-r, px+r, py+r), fill=fill, outline=(20,20,20), width=6)
+        if p.get('label') and k > 0.9:
+            f = font(34); tw = d.textlength(p['label'], font=f)
+            d.text((px - tw/2, py - 19), p['label'], font=f, fill=ink)
+    b = e.get('ball')
+    if b and t >= b.get('t', 0.2):
+        bx, by = _lerp_pt(b, e, t, w, h, x0, y0); r = 26
+        d.ellipse((bx-r, by-r, bx+r, by+r), fill=(255,255,255), outline=(20,20,20), width=5)
+        d.regular_polygon((bx, by, r*0.42), 5, rotation=(t*400) % 360, fill=(20,20,20))
+
+def _boot_base(s):
+    S = 3; w, h = int(300*s), int(760*s); im = Image.new('RGBA', (w*S, h*S)); d = ImageDraw.Draw(im)
+    # bota vista desde arriba (pie derecho): puntera arriba
+    d.rounded_rectangle((20*S, 20*S, (w-20)*S, (h-20)*S), radius=int(140*s*S), fill=(30,30,40), outline=(10,10,15), width=10*S)
+    d.ellipse((30*S, 30*S, (w-30)*S, int(300*s)*S), fill=(45,45,60))
+    for i in range(6):
+        yy = int((300 + i*52)*s)*S
+        d.line((int(95*s)*S, yy, int(205*s)*S, yy + int(18*s)*S), fill=(240,240,240), width=int(12*s)*S)
+    d.rounded_rectangle((int(70*s)*S, int(620*s)*S, int(230*s)*S, (h-40)*S), radius=40*S, fill=(220,40,50))
+    return im.resize((w, h), Image.LANCZOS)
+
+BOOT_ZONES = {  # rectángulos relativos (x0,y0,x1,y1) sobre la bota de 300x760
+    'interior': (0.0, 0.30, 0.38, 0.72), 'empeine': (0.22, 0.36, 0.78, 0.72),
+    'punta': (0.1, 0.0, 0.9, 0.22), 'exterior': (0.62, 0.28, 1.0, 0.70)}
+def draw_boot(fr, e, t):
+    """Bota vista desde arriba con una zona que brilla. Campos: x,y,scale,zone (interior|empeine|punta|exterior), t, label."""
+    t0 = e.get('t', 0)
+    if t < t0: return
+    s = e.get('scale', 1.0); base = cached(('boot', s), lambda: _boot_base(s))
+    im = base.copy(); zx0, zy0, zx1, zy1 = BOOT_ZONES[e.get('zone', 'interior')]
+    if t >= t0 + 0.35:
+        ov = Image.new('RGBA', im.size); od = ImageDraw.Draw(ov); al = int(150 + 90*math.sin((t-t0)*7))
+        od.rounded_rectangle((zx0*im.width, zy0*im.height, zx1*im.width, zy1*im.height), radius=50,
+                             fill=(255,215,40,al), outline=(255,255,255,255), width=8)
+        im.alpha_composite(ov)
+    rot = e.get('rot', 0)
+    pop(fr, im, e.get('x', W/2), e.get('y', 760), t, t0, rot=rot)
+
+def _head_base(s):
+    S = 3; w = int(520*s); im = Image.new('RGBA', (w*S, w*S)); d = ImageDraw.Draw(im); c = w*S//2; r = int(220*s)*S
+    d.ellipse((c-r, c-r, c+r, c+r), fill=(240,190,150), outline=(60,30,20), width=10*S)
+    d.chord((c-r, c-r, c+r, c+r), 180, 320, fill=(70,40,25))
+    d.ellipse((c+int(90*s)*S, c-int(10*s)*S, c+int(130*s)*S, c+int(40*s)*S), fill=(30,30,30))
+    d.ellipse((c+int(200*s)*S, c+int(20*s)*S, c+int(250*s)*S, c+int(80*s)*S), fill=(225,170,130), outline=(60,30,20), width=6*S)
+    return im.resize((w, w), Image.LANCZOS)
+def draw_head(fr, e, t):
+    """Cabeza de perfil mirando a la derecha con la frente marcada. Campos: x,y,scale,t."""
+    t0 = e.get('t', 0)
+    if t < t0: return
+    s = e.get('scale', 1.0); base = cached(('head', s), lambda: _head_base(s)); im = base.copy()
+    if t >= t0 + 0.35:
+        ov = Image.new('RGBA', im.size); od = ImageDraw.Draw(ov); c = im.width/2; r = 220*s
+        al = int(150 + 90*math.sin((t-t0)*7))
+        od.arc((c-r-6, c-r-6, c+r+6, c+r+6), 290, 345, fill=(255,215,40,al), width=int(60*s))
+        im.alpha_composite(ov)
+    pop(fr, im, e.get('x', W/2), e.get('y', 760), t, t0)
+
 def draw_element(fr, e, t, base_dir):
     ty = e['type']; t0 = e.get('t', 0)
     wob = math.sin(t*3)*e.get('wobble', 0)
@@ -222,6 +342,12 @@ def draw_element(fr, e, t, base_dir):
         draw_mascot(fr, e, t)
     elif ty == 'path':
         draw_path(fr, e, t)
+    elif ty == 'pitch':
+        draw_pitch(fr, e, t)
+    elif ty == 'boot':
+        draw_boot(fr, e, t)
+    elif ty == 'head':
+        draw_head(fr, e, t)
 
 def hook(scene, t, base_dir):
     """Arranque viral: desde el fotograma 0 hay texto enorme, Tikitaka y movimiento (sin portada quieta ni flash)."""
@@ -262,7 +388,12 @@ def draw_words(fr, scene, t):
     w0, w1, txt = cur[-1]
     im = text_block(txt.upper().strip('.,;:'), scene.get('sub_size', 118), (255,255,255), shadow=(20,20,20), stroke=12, maxw=1000)
     k = ease_back((t - w0)/0.12)
-    paste_scaled(fr, im, W/2, scene.get('sub_y', 1290), 0.85 + 0.15*k)
+    sy = scene.get('sub_y')
+    if sy is None:  # bajo los diagramas grandes, los subtítulos van más abajo
+        big = [e for e in scene.get('elements', []) if e.get('type') in ('pitch', 'boot', 'head')]
+        sy = max([1290] + [e.get('y', 830) + e.get('h', 820)/2 + 150 for e in big if e['type'] == 'pitch']
+                 + [e.get('y', 800) + 380*e.get('scale', 1) + 60 for e in big if e['type'] != 'pitch'])
+    paste_scaled(fr, im, W/2, sy, 0.85 + 0.15*k)
 
 def camera(fr, t, dur):
     z = 1.0 + 0.045*(t/max(dur, 0.1))

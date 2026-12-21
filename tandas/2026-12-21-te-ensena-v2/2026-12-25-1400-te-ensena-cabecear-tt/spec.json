@@ -1,0 +1,241 @@
+{
+ "music": "a",
+ "music_vol": 0.2,
+ "scenes": [
+  {
+   "hook": "¿Cierras los ojos al cabecear?",
+   "pose": "think",
+   "bg": "red",
+   "min_dur": 2.2,
+   "voice": [
+    {
+     "t": "¿Cierras los ojos al cabecear?",
+     "rate": 8,
+     "pitch": 35
+    },
+    {
+     "t": "¡Error!",
+     "rate": 12,
+     "pitch": 45,
+     "fx": "boing"
+    }
+   ],
+   "sub_y": 1150
+  },
+  {
+   "bg": "blue",
+   "voice": [
+    {
+     "t": "Uno: con la frente.",
+     "rate": 2,
+     "pitch": 10
+    },
+    {
+     "t": "¡Es la parte más dura y plana!",
+     "rate": 10,
+     "pitch": 35,
+     "fx": "pop"
+    }
+   ],
+   "elements": [
+    {
+     "type": "title",
+     "text": "CON LA FRENTE",
+     "size": 120,
+     "color": "yellow",
+     "y": 200,
+     "t": 0
+    },
+    {
+     "type": "head",
+     "x": 500,
+     "y": 840,
+     "scale": 1.0,
+     "t": 0.1
+    }
+   ],
+   "min_dur": 2.6
+  },
+  {
+   "bg": "purple",
+   "voice": [
+    {
+     "t": "Dos: ojos abiertos y cuello firme.",
+     "rate": 2,
+     "pitch": 10
+    },
+    {
+     "t": "¡Ve tú a por el balón!",
+     "rate": 10,
+     "pitch": 35,
+     "fx": "pop"
+    }
+   ],
+   "elements": [
+    {
+     "type": "title",
+     "text": "OJOS ABIERTOS",
+     "size": 120,
+     "color": "white",
+     "y": 200,
+     "t": 0
+    },
+    {
+     "type": "head",
+     "x": 440,
+     "y": 860,
+     "scale": 0.9,
+     "t": 0.1
+    },
+    {
+     "type": "path",
+     "points": [
+      [
+       1000,
+       540
+      ],
+      [
+       820,
+       640
+      ],
+      [
+       640,
+       720
+      ]
+     ],
+     "t": 0.8,
+     "dur": 0.8,
+     "color": "yellow",
+     "width": 10
+    }
+   ],
+   "min_dur": 2.6
+  },
+  {
+   "bg": "orange",
+   "voice": [
+    {
+     "t": "Tres: para marcar, ¡hacia abajo!",
+     "rate": 6,
+     "pitch": 25
+    },
+    {
+     "t": "Un balón que bota es lo peor para el portero.",
+     "rate": 2,
+     "pitch": 10,
+     "fx": "whistle"
+    }
+   ],
+   "elements": [
+    {
+     "type": "title",
+     "text": "HACIA ABAJO",
+     "size": 120,
+     "color": "yellow",
+     "y": 200,
+     "t": 0
+    },
+    {
+     "type": "pitch",
+     "x": 540,
+     "y": 830,
+     "w": 820,
+     "h": 820,
+     "t": 0,
+     "players": [
+      {
+       "x": 0.66,
+       "y": 0.36,
+       "team": "a",
+       "t": 0.1
+      },
+      {
+       "x": 0.5,
+       "y": 0.08,
+       "team": "gk",
+       "t": 0.1
+      }
+     ],
+     "ball": {
+      "x": 0.64,
+      "y": 0.32,
+      "t": 0.1,
+      "to": [
+       0.4,
+       0.05
+      ],
+      "move_t": 1.0,
+      "move_dur": 0.8
+     },
+     "arrows": [
+      {
+       "points": [
+        [
+         0.64,
+         0.32
+        ],
+        [
+         0.48,
+         0.22
+        ],
+        [
+         0.4,
+         0.06
+        ]
+       ],
+       "t": 1.0,
+       "dur": 0.8,
+       "dashed": true
+      }
+     ]
+    }
+   ],
+   "min_dur": 3.0
+  },
+  {
+   "bg": "green",
+   "voice": [
+    {
+     "t": "¡Guárdalo!",
+     "rate": 8,
+     "pitch": 25
+    },
+    {
+     "t": "Y sígueme: el próximo truco, el control orientado.",
+     "rate": 6,
+     "pitch": 20,
+     "fx": "pop"
+    }
+   ],
+   "elements": [
+    {
+     "type": "title",
+     "text": "¡GUÁRDALO!",
+     "size": 150,
+     "color": "yellow",
+     "y": 300,
+     "t": 0
+    },
+    {
+     "type": "pill",
+     "text": "PRÓXIMO: EL CONTROL ORIENTADO",
+     "y": 560,
+     "t": 0.6,
+     "bg": "red",
+     "size": 46
+    },
+    {
+     "type": "mascot",
+     "pose": "run",
+     "x": 540,
+     "y": 1800,
+     "h": 600,
+     "t": 0,
+     "enter": "run"
+    }
+   ],
+   "min_dur": 3.4,
+   "sub_y": 1110
+  }
+ ]
+}

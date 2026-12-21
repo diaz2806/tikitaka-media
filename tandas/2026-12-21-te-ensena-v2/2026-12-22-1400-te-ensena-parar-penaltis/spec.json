@@ -1,0 +1,281 @@
+{
+ "music": "a",
+ "music_vol": 0.2,
+ "scenes": [
+  {
+   "hook": "¡Así se para un penalti!",
+   "pose": "point",
+   "bg": "red",
+   "min_dur": 2.2,
+   "voice": [
+    {
+     "t": "¡Ayer, a tirarlos...",
+     "rate": 10,
+     "pitch": 30
+    },
+    {
+     "t": "hoy, a pararlos!",
+     "rate": 12,
+     "pitch": 45,
+     "fx": "boing"
+    }
+   ],
+   "sub_y": 1150
+  },
+  {
+   "bg": "blue",
+   "voice": [
+    {
+     "t": "Uno: espera.",
+     "rate": 2,
+     "pitch": 15
+    },
+    {
+     "t": "¡Si te tiras antes, te la cambian de lado!",
+     "rate": 10,
+     "pitch": 35,
+     "fx": "boing"
+    }
+   ],
+   "elements": [
+    {
+     "type": "title",
+     "text": "ESPERA",
+     "size": 120,
+     "color": "yellow",
+     "y": 200,
+     "t": 0
+    },
+    {
+     "type": "pitch",
+     "x": 540,
+     "y": 830,
+     "w": 820,
+     "h": 820,
+     "t": 0,
+     "players": [
+      {
+       "x": 0.5,
+       "y": 0.08,
+       "team": "gk",
+       "t": 0.1,
+       "to": [
+        0.22,
+        0.09
+       ],
+       "move_t": 0.6,
+       "move_dur": 0.5
+      },
+      {
+       "x": 0.5,
+       "y": 0.42,
+       "team": "b",
+       "t": 0.1
+      }
+     ],
+     "ball": {
+      "x": 0.5,
+      "y": 0.36,
+      "t": 0.1,
+      "to": [
+       0.78,
+       0.04
+      ],
+      "move_t": 1.3,
+      "move_dur": 0.5
+     },
+     "arrows": [
+      {
+       "points": [
+        [
+         0.5,
+         0.36
+        ],
+        [
+         0.78,
+         0.06
+        ]
+       ],
+       "t": 1.3,
+       "dur": 0.5,
+       "dashed": true
+      }
+     ]
+    }
+   ],
+   "min_dur": 2.6
+  },
+  {
+   "bg": "purple",
+   "voice": [
+    {
+     "t": "Dos: mira su pie de apoyo.",
+     "rate": 2,
+     "pitch": 10
+    },
+    {
+     "t": "¡Apunta adonde va a ir el balón!",
+     "rate": 10,
+     "pitch": 35,
+     "fx": "pop"
+    }
+   ],
+   "elements": [
+    {
+     "type": "title",
+     "text": "PIE DE APOYO",
+     "size": 120,
+     "color": "white",
+     "y": 200,
+     "t": 0
+    },
+    {
+     "type": "boot",
+     "x": 540,
+     "y": 820,
+     "scale": 0.85,
+     "zone": "punta",
+     "rot": -25,
+     "t": 0.1
+    },
+    {
+     "type": "path",
+     "points": [
+      [
+       470,
+       560
+      ],
+      [
+       380,
+       460
+      ],
+      [
+       250,
+       400
+      ]
+     ],
+     "t": 1.2,
+     "dur": 0.8,
+     "color": "yellow",
+     "width": 14,
+     "ball": false
+    }
+   ],
+   "min_dur": 2.6
+  },
+  {
+   "bg": "orange",
+   "voice": [
+    {
+     "t": "Tres: hazte grande...",
+     "rate": 2,
+     "pitch": 15
+    },
+    {
+     "t": "¡y tírate hacia delante, no hacia atrás!",
+     "rate": 10,
+     "pitch": 35,
+     "fx": "whistle"
+    }
+   ],
+   "elements": [
+    {
+     "type": "title",
+     "text": "HACIA DELANTE",
+     "size": 120,
+     "color": "yellow",
+     "y": 200,
+     "t": 0
+    },
+    {
+     "type": "pitch",
+     "x": 540,
+     "y": 830,
+     "w": 820,
+     "h": 820,
+     "t": 0,
+     "players": [
+      {
+       "x": 0.5,
+       "y": 0.08,
+       "team": "gk",
+       "t": 0.1,
+       "to": [
+        0.3,
+        0.17
+       ],
+       "move_t": 1.2,
+       "move_dur": 0.6
+      }
+     ],
+     "arrows": [
+      {
+       "points": [
+        [
+         0.5,
+         0.09
+        ],
+        [
+         0.38,
+         0.12
+        ],
+        [
+         0.3,
+         0.17
+        ]
+       ],
+       "t": 1.0,
+       "dur": 0.6
+      }
+     ]
+    }
+   ],
+   "min_dur": 2.6
+  },
+  {
+   "bg": "green",
+   "voice": [
+    {
+     "t": "¡Guárdalo!",
+     "rate": 8,
+     "pitch": 25
+    },
+    {
+     "t": "Y sígueme: el próximo truco, chutar más fuerte.",
+     "rate": 6,
+     "pitch": 20,
+     "fx": "pop"
+    }
+   ],
+   "elements": [
+    {
+     "type": "title",
+     "text": "¡GUÁRDALO!",
+     "size": 150,
+     "color": "yellow",
+     "y": 300,
+     "t": 0
+    },
+    {
+     "type": "pill",
+     "text": "PRÓXIMO: CHUTAR MÁS FUERTE",
+     "y": 560,
+     "t": 0.6,
+     "bg": "red",
+     "size": 46
+    },
+    {
+     "type": "mascot",
+     "pose": "run",
+     "x": 540,
+     "y": 1800,
+     "h": 600,
+     "t": 0,
+     "enter": "run"
+    }
+   ],
+   "min_dur": 3.4,
+   "sub_y": 1110
+  }
+ ]
+}
