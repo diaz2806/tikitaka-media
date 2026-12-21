@@ -214,3 +214,14 @@ Hechos: "¿Por qué son 11 jugadores?" (ejemplo; programado el 14-12-2026).
 `make_video.py` es un CLI sin interacción (spec.json → mp4). Un agente o un pipeline puede
 generar specs, llamarlo en bucle, hacer push al repo de media y programar con Metricool, sin
 ningún paso manual (la portada es automática).
+
+## Reglas v2 (21 dic) — aplicar en todas las tandas
+- **Duración 18-22 s.** Gancho + 3 consejos/datos + cierre. Escenas de unos 2,5 s (`min_dur` 2.4-3).
+- **"Te enseña" siempre con diagrama animado**, nunca solo texto + mascota:
+  - `pitch`: campo desde arriba. `{type:'pitch', x, y, w, h, goal:true|false, players:[{x,y (0-1), team:'a'|'b'|'gk', label, t, to:[x,y], move_t, move_dur}], ball:{x,y,to,move_t,move_dur}, arrows:[{points:[[x,y]..] (0-1), t, dur, dashed}], zone:{x,y,r,t}}`.
+  - `boot`: bota vista desde arriba con zona que brilla. `{type:'boot', x, y, scale, zone:'interior'|'empeine'|'punta'|'exterior', rot}`. El pie izquierdo de una pareja usa `exterior` para su interior.
+  - `head`: cabeza de perfil con la frente marcada. `{type:'head', x, y, scale}`.
+  - Los subtítulos bajan solos bajo estos diagramas; no pongas `pill` debajo de ellos (va arriba, y≈370).
+- **Series encadenadas:** el cierre de cada "Te enseña" anuncia el siguiente ("PRÓXIMO: …") y el texto del post también.
+- **TikTok va aparte:** cada vídeo se renderiza dos veces, con el mismo cuerpo y otro gancho. Instagram lleva el gancho afirmativo y TikTok una **pregunta o polémica** ("¿Por qué tu chut no tiene fuerza?"). Se publican **dos posts**: uno solo `instagram` (con `instagramData`) y otro solo `tiktok` (con `tiktokData` y **sin** `instagramData`, si no Metricool da error). Vídeos `…-tt.mp4`.
+- **Comentarios:** Alberto responde en la primera hora. Si alguien pregunta algo bueno, apúntalo en IDEAS.md como vídeo-respuesta.
