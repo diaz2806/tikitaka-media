@@ -44,3 +44,21 @@ Alberto va subiendo poses a `skill/assets/mascot/`, objetos a `skill/assets/prop
 (lista y prompts en el doc "Pedidos a Gemini para Tikitaka"). En la tanda del sábado: limpiar la marca de agua de
 Gemini si quedó en una esquina, recortar con `cutout`, usar las poses nuevas y añadir al motor la opción de fondo con
 imagen (`bg_image`) para las escenas normales.
+
+## Pedir a Gemini (21-12-2026) — piezas para los diagramas de "Te enseña"
+Mismo estilo que Tikitaka: dibujo animado, contorno negro grueso, colores planos y vivos, **fondo blanco liso**,
+sin texto, sin marcas ni logos, sin escudos. Una imagen por pieza, cuadrada. Guardar en `skill/assets/props/`
+con el nombre indicado. Luego Claude las recorta con `cutout` y las anima (la zona que brilla la pone el motor).
+
+| Archivo | Prompt para Gemini |
+|---|---|
+| `bota_arriba.png` | "Bota de fútbol genérica vista desde arriba, puntera hacia arriba, cordones blancos, negra con detalles rojos, estilo cartoon con contorno negro grueso, fondo blanco liso, sin logos ni texto." |
+| `bota_lado.png` | "Bota de fútbol genérica vista de lado, puntera a la derecha, negra con detalles rojos, estilo cartoon con contorno negro grueso, fondo blanco liso, sin logos ni texto." |
+| `pie_golpeando.png` | "Pierna de futbolista con bota golpeando un balón blanco y negro con el empeine, vista de lado, estilo cartoon con contorno negro grueso, fondo blanco liso, sin logos." |
+| `cabeza_jugador.png` | "Cabeza de un futbolista joven de perfil mirando a la derecha, expresión concentrada, ojos abiertos, estilo cartoon con contorno negro grueso, fondo blanco liso." |
+| `portero.png` | "Portero de fútbol cartoon de frente, brazos abiertos y piernas flexionadas, guantes grandes, camiseta azul celeste lisa sin escudo, contorno negro grueso, fondo blanco liso." |
+| `jugador_rival.png` | "Futbolista cartoon de cuerpo entero corriendo, camiseta roja lisa sin escudo ni número, contorno negro grueso, fondo blanco liso." |
+| `jugador_amarillo.png` | "Mismo futbolista cartoon, camiseta amarilla lisa sin escudo ni número, corriendo con un balón blanco y negro en los pies, contorno negro grueso, fondo blanco liso." |
+| `tikitaka_navidad.png` | "La misma mascota balón [adjuntar la hoja de Tikitaka] con gorro de Papá Noel, saludando, mismo estilo, fondo blanco liso." |
+
+Prioridad: bota_arriba, cabeza_jugador y portero (sustituyen los dibujos actuales del motor). El resto, cuando haya rato.
