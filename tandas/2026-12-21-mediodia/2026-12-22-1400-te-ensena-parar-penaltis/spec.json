@@ -1,0 +1,256 @@
+{
+ "music": "a",
+ "music_vol": 0.2,
+ "scenes": [
+  {
+   "hook": "¡Así se para un penalti!",
+   "pose": "point",
+   "bg": "red",
+   "min_dur": 2.4,
+   "voice": [
+    {
+     "t": "¡Ayer te enseñé a tirarlos...",
+     "rate": 10,
+     "pitch": 30
+    },
+    {
+     "t": "hoy, a pararlos!",
+     "rate": 12,
+     "pitch": 45,
+     "fx": "boing"
+    }
+   ],
+   "sub_y": 1150,
+   "image": "porteria_frente.png",
+   "image_h": 380,
+   "image_y": 860
+  },
+  {
+   "bg": "blue",
+   "voice": [
+    {
+     "t": "Lo primero: no te tires antes de tiempo.",
+     "rate": -2,
+     "pitch": 0
+    },
+    {
+     "t": "¡Si te mueves pronto, te la cambian de lado!",
+     "rate": 10,
+     "pitch": 35
+    }
+   ],
+   "elements": [
+    {
+     "type": "title",
+     "text": "ESPERA",
+     "size": 160,
+     "color": "yellow",
+     "y": 240,
+     "t": 0
+    },
+    {
+     "type": "image",
+     "path": "porteria_frente.png",
+     "x": 540,
+     "y": 720,
+     "h": 380,
+     "t": 0.4
+    },
+    {
+     "type": "pill",
+     "text": "NO TE TIRES ANTES",
+     "y": 1080,
+     "t": 1.4,
+     "bg": "red",
+     "size": 54
+    }
+   ],
+   "min_dur": 5.0
+  },
+  {
+   "bg": "purple",
+   "voice": [
+    {
+     "t": "Mira el pie de apoyo del que tira.",
+     "rate": 2,
+     "pitch": 10
+    },
+    {
+     "t": "Muchas veces apunta hacia donde va a ir el balón.",
+     "rate": 0,
+     "pitch": 0
+    }
+   ],
+   "elements": [
+    {
+     "type": "title",
+     "text": "PIE DE APOYO",
+     "size": 130,
+     "color": "white",
+     "y": 220,
+     "t": 0
+    },
+    {
+     "type": "pill",
+     "text": "TE CHIVA EL LADO",
+     "y": 560,
+     "t": 0.9,
+     "bg": "yellow",
+     "size": 54
+    },
+    {
+     "type": "mascot",
+     "pose": "think",
+     "x": 540,
+     "y": 1880,
+     "h": 560,
+     "t": 0.4
+    }
+   ],
+   "min_dur": 5.0
+  },
+  {
+   "bg": "orange",
+   "voice": [
+    {
+     "t": "Hazte grande: brazos abiertos y muévete sobre la línea.",
+     "rate": 2,
+     "pitch": 10
+    },
+    {
+     "t": "¡Que el tirador vea la portería pequeñita!",
+     "rate": 10,
+     "pitch": 35,
+     "fx": "pop"
+    }
+   ],
+   "elements": [
+    {
+     "type": "title",
+     "text": "HAZTE GRANDE",
+     "size": 130,
+     "color": "yellow",
+     "y": 220,
+     "t": 0
+    },
+    {
+     "type": "pill",
+     "text": "UN PIE EN LA LÍNEA",
+     "y": 560,
+     "t": 1.0,
+     "bg": "red",
+     "size": 50
+    },
+    {
+     "type": "mascot",
+     "pose": "wave",
+     "x": 540,
+     "y": 1880,
+     "h": 560,
+     "t": 0.4
+    }
+   ],
+   "min_dur": 5.2
+  },
+  {
+   "bg": "green",
+   "voice": [
+    {
+     "t": "Y cuando te tires, ve hacia delante, no hacia atrás.",
+     "rate": 2,
+     "pitch": 10
+    },
+    {
+     "t": "¡Llegas antes al balón!",
+     "rate": 10,
+     "pitch": 35,
+     "fx": "whistle"
+    }
+   ],
+   "elements": [
+    {
+     "type": "title",
+     "text": "HACIA DELANTE",
+     "size": 120,
+     "color": "white",
+     "y": 220,
+     "t": 0
+    },
+    {
+     "type": "path",
+     "points": [
+      [
+       540,
+       1150
+      ],
+      [
+       420,
+       980
+      ],
+      [
+       250,
+       860
+      ]
+     ],
+     "t": 0.6,
+     "dur": 1.0,
+     "color": "yellow",
+     "width": 14
+    },
+    {
+     "type": "mascot",
+     "pose": "point",
+     "x": 860,
+     "y": 1880,
+     "h": 400,
+     "t": 0.5
+    }
+   ],
+   "min_dur": 4.8
+  },
+  {
+   "bg": "green",
+   "voice": [
+    {
+     "t": "Guárdalo y pruébalo en tu próximo partido.",
+     "rate": 4,
+     "pitch": 15
+    },
+    {
+     "t": "¡Soy Tikitaka! Síguenos para más trucos.",
+     "rate": 8,
+     "pitch": 25,
+     "fx": "pop"
+    }
+   ],
+   "elements": [
+    {
+     "type": "title",
+     "text": "¡GUÁRDALO!",
+     "size": 150,
+     "color": "yellow",
+     "y": 300,
+     "t": 0
+    },
+    {
+     "type": "pill",
+     "text": "Y PRUÉBALO EN TU PRÓXIMO PARTIDO",
+     "y": 560,
+     "t": 0.5,
+     "bg": "red",
+     "size": 46
+    },
+    {
+     "type": "mascot",
+     "pose": "run",
+     "x": 540,
+     "y": 1800,
+     "h": 600,
+     "t": 0,
+     "enter": "run"
+    }
+   ],
+   "min_dur": 4.0
+  }
+ ]
+}

@@ -1,0 +1,241 @@
+{
+ "music": "a",
+ "music_vol": 0.2,
+ "scenes": [
+  {
+   "hook": "¡Una guerra se paró por el fútbol!",
+   "pose": "shock",
+   "bg": "red",
+   "min_dur": 2.4,
+   "voice": [
+    {
+     "t": "¡Una guerra se paró en Navidad...",
+     "rate": 10,
+     "pitch": 30
+    },
+    {
+     "t": "y salió un balón!",
+     "rate": 12,
+     "pitch": 45,
+     "fx": "boing"
+    }
+   ],
+   "sub_y": 1150,
+   "image": "arbol.png",
+   "image_h": 420,
+   "image_y": 840
+  },
+  {
+   "bg": "blue",
+   "voice": [
+    {
+     "t": "Navidad de mil novecientos catorce, Primera Guerra Mundial.",
+     "rate": -6,
+     "pitch": -10
+    },
+    {
+     "t": "Soldados británicos y alemanes, en trincheras separadas a veces por unos treinta metros.",
+     "rate": 0,
+     "pitch": 0
+    }
+   ],
+   "elements": [
+    {
+     "type": "badge",
+     "text": "1914",
+     "y": 560,
+     "t": 0.3,
+     "size": 170
+    },
+    {
+     "type": "image",
+     "path": "copo.png",
+     "x": 200,
+     "y": 300,
+     "h": 160,
+     "t": 0.2,
+     "wobble": 6
+    },
+    {
+     "type": "image",
+     "path": "copo.png",
+     "x": 880,
+     "y": 1080,
+     "h": 130,
+     "t": 0.8,
+     "wobble": 6
+    }
+   ],
+   "min_dur": 5.8
+  },
+  {
+   "bg": "purple",
+   "voice": [
+    {
+     "t": "En Nochebuena, los alemanes pusieron árboles de Navidad y cantaron villancicos.",
+     "rate": 0,
+     "pitch": 5
+    },
+    {
+     "t": "¡Y los británicos les cantaron de vuelta!",
+     "rate": 8,
+     "pitch": 30,
+     "fx": "pop"
+    }
+   ],
+   "elements": [
+    {
+     "type": "title",
+     "text": "VILLANCICOS",
+     "size": 130,
+     "color": "yellow",
+     "y": 230,
+     "t": 0
+    },
+    {
+     "type": "image",
+     "path": "arbol.png",
+     "x": 540,
+     "y": 820,
+     "h": 560,
+     "t": 0.4
+    }
+   ],
+   "min_dur": 5.8
+  },
+  {
+   "bg": "orange",
+   "voice": [
+    {
+     "t": "Al día siguiente salieron de las trincheras:",
+     "rate": -2,
+     "pitch": 0
+    },
+    {
+     "t": "se dieron la mano, cambiaron comida y regalos...",
+     "rate": 0,
+     "pitch": 0
+    },
+    {
+     "t": "¡y en algunos sitios, jugaron al fútbol!",
+     "rate": 10,
+     "pitch": 40,
+     "fx": "whistle"
+    }
+   ],
+   "elements": [
+    {
+     "type": "title",
+     "text": "¡FÚTBOL!",
+     "size": 160,
+     "color": "white",
+     "y": 260,
+     "t": 0
+    },
+    {
+     "type": "pill",
+     "text": "ENTRE ENEMIGOS",
+     "y": 600,
+     "t": 1.2,
+     "bg": "yellow",
+     "size": 54
+    },
+    {
+     "type": "mascot",
+     "pose": "run",
+     "x": 540,
+     "y": 1880,
+     "h": 600,
+     "t": 0.6
+    }
+   ],
+   "min_dur": 6.2
+  },
+  {
+   "bg": "green",
+   "voice": [
+    {
+     "t": "No fue un partido oficial, sino pachangas improvisadas.",
+     "rate": 0,
+     "pitch": 5
+    },
+    {
+     "t": "Pero un teniente alemán escribió en una carta que ganaron ellos: ¡tres a dos!",
+     "rate": 8,
+     "pitch": 30,
+     "fx": "boing"
+    }
+   ],
+   "elements": [
+    {
+     "type": "title",
+     "text": "PACHANGAS",
+     "size": 140,
+     "color": "yellow",
+     "y": 230,
+     "t": 0
+    },
+    {
+     "type": "badge",
+     "text": "3-2",
+     "y": 700,
+     "t": 1.8,
+     "size": 200
+    },
+    {
+     "type": "mascot",
+     "pose": "point",
+     "x": 860,
+     "y": 1880,
+     "h": 400,
+     "t": 0.4
+    }
+   ],
+   "min_dur": 6.2
+  },
+  {
+   "bg": "green",
+   "voice": [
+    {
+     "t": "¿Lo sabías?",
+     "rate": 6,
+     "pitch": 30
+    },
+    {
+     "t": "¡Soy Tikitaka! Feliz Navidad, y síguenos para más curiosidades.",
+     "rate": 8,
+     "pitch": 25,
+     "fx": "pop"
+    }
+   ],
+   "elements": [
+    {
+     "type": "title",
+     "text": "¡FELIZ NAVIDAD!",
+     "size": 120,
+     "color": "yellow",
+     "y": 300,
+     "t": 0
+    },
+    {
+     "type": "pill",
+     "text": "SÍGUENOS PARA MÁS",
+     "y": 560,
+     "t": 0.4,
+     "bg": "red",
+     "size": 56
+    },
+    {
+     "type": "mascot",
+     "pose": "run",
+     "x": 540,
+     "y": 1800,
+     "h": 600,
+     "t": 0,
+     "enter": "run"
+    }
+   ],
+   "min_dur": 4.2
+  }
+ ]
+}

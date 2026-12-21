@@ -1,0 +1,256 @@
+{
+ "music": "a",
+ "music_vol": 0.2,
+ "scenes": [
+  {
+   "hook": "¡El regate más fácil del mundo!",
+   "pose": "shock",
+   "bg": "orange",
+   "min_dur": 2.4,
+   "voice": [
+    {
+     "t": "¡Este regate lo puedes hacer...",
+     "rate": 10,
+     "pitch": 30
+    },
+    {
+     "t": "desde hoy mismo!",
+     "rate": 12,
+     "pitch": 45,
+     "fx": "boing"
+    }
+   ],
+   "sub_y": 1150
+  },
+  {
+   "bg": "blue",
+   "voice": [
+    {
+     "t": "Se llama la croqueta.",
+     "rate": 0,
+     "pitch": 10
+    },
+    {
+     "t": "¡Y no, no se come!",
+     "rate": 10,
+     "pitch": 40,
+     "fx": "pop"
+    },
+    {
+     "t": "Es pasarte el balón de un pie al otro, muy rápido.",
+     "rate": 0,
+     "pitch": 0
+    }
+   ],
+   "elements": [
+    {
+     "type": "title",
+     "text": "LA CROQUETA",
+     "size": 140,
+     "color": "yellow",
+     "y": 240,
+     "t": 0
+    },
+    {
+     "type": "pill",
+     "text": "DE UN PIE AL OTRO",
+     "y": 600,
+     "t": 1.6,
+     "bg": "red",
+     "size": 54
+    },
+    {
+     "type": "mascot",
+     "pose": "think",
+     "x": 540,
+     "y": 1880,
+     "h": 580,
+     "t": 0.3
+    }
+   ],
+   "min_dur": 5.2
+  },
+  {
+   "bg": "purple",
+   "voice": [
+    {
+     "t": "Cuando el rival se lance a por el balón...",
+     "rate": -2,
+     "pitch": 0
+    },
+    {
+     "t": "¡toque con el interior de un pie...",
+     "rate": 8,
+     "pitch": 25
+    },
+    {
+     "t": "y enseguida con el otro!",
+     "rate": 10,
+     "pitch": 35,
+     "fx": "whistle"
+    }
+   ],
+   "elements": [
+    {
+     "type": "title",
+     "text": "TOC... TOC",
+     "size": 150,
+     "color": "white",
+     "y": 240,
+     "t": 0
+    },
+    {
+     "type": "path",
+     "points": [
+      [
+       300,
+       900
+      ],
+      [
+       540,
+       860
+      ],
+      [
+       800,
+       900
+      ]
+     ],
+     "t": 0.8,
+     "dur": 0.8,
+     "color": "yellow",
+     "width": 14
+    },
+    {
+     "type": "pill",
+     "text": "¡RAPIDÍSIMO!",
+     "y": 1150,
+     "t": 2.0,
+     "bg": "yellow",
+     "size": 54
+    }
+   ],
+   "min_dur": 5.2
+  },
+  {
+   "bg": "orange",
+   "voice": [
+    {
+     "t": "El balón se mueve de lado y el rival se queda clavado.",
+     "rate": 2,
+     "pitch": 10
+    },
+    {
+     "t": "¡Ya lo has pasado!",
+     "rate": 10,
+     "pitch": 40,
+     "fx": "boing"
+    }
+   ],
+   "elements": [
+    {
+     "type": "title",
+     "text": "¡CLAVADO!",
+     "size": 160,
+     "color": "yellow",
+     "y": 260,
+     "t": 0
+    },
+    {
+     "type": "mascot",
+     "pose": "shock",
+     "x": 540,
+     "y": 1880,
+     "h": 580,
+     "t": 0.3
+    }
+   ],
+   "min_dur": 4.6
+  },
+  {
+   "bg": "green",
+   "voice": [
+    {
+     "t": "Truco: practícalo despacio, y ve subiendo la velocidad.",
+     "rate": 2,
+     "pitch": 10
+    },
+    {
+     "t": "¡Cuanto más rápido, mejor!",
+     "rate": 8,
+     "pitch": 30
+    }
+   ],
+   "elements": [
+    {
+     "type": "title",
+     "text": "DESPACIO...",
+     "size": 130,
+     "color": "white",
+     "y": 220,
+     "t": 0
+    },
+    {
+     "type": "pill",
+     "text": "Y LUEGO RÁPIDO",
+     "y": 560,
+     "t": 1.4,
+     "bg": "red",
+     "size": 54
+    },
+    {
+     "type": "mascot",
+     "pose": "run",
+     "x": 540,
+     "y": 1880,
+     "h": 560,
+     "t": 0.3
+    }
+   ],
+   "min_dur": 4.6
+  },
+  {
+   "bg": "green",
+   "voice": [
+    {
+     "t": "Guárdalo y pruébalo en tu próximo partido.",
+     "rate": 4,
+     "pitch": 15
+    },
+    {
+     "t": "¡Soy Tikitaka! Síguenos para más trucos.",
+     "rate": 8,
+     "pitch": 25,
+     "fx": "pop"
+    }
+   ],
+   "elements": [
+    {
+     "type": "title",
+     "text": "¡GUÁRDALO!",
+     "size": 150,
+     "color": "yellow",
+     "y": 300,
+     "t": 0
+    },
+    {
+     "type": "pill",
+     "text": "Y PRUÉBALO EN TU PRÓXIMO PARTIDO",
+     "y": 560,
+     "t": 0.5,
+     "bg": "red",
+     "size": 46
+    },
+    {
+     "type": "mascot",
+     "pose": "run",
+     "x": 540,
+     "y": 1800,
+     "h": 600,
+     "t": 0,
+     "enter": "run"
+    }
+   ],
+   "min_dur": 4.0
+  }
+ ]
+}

@@ -1,0 +1,244 @@
+{
+ "music": "a",
+ "music_vol": 0.2,
+ "scenes": [
+  {
+   "hook": "¡66 goles en un solo día!",
+   "pose": "shock",
+   "bg": "red",
+   "min_dur": 2.4,
+   "voice": [
+    {
+     "t": "¡Sesenta y seis goles...",
+     "rate": 10,
+     "pitch": 30
+    },
+    {
+     "t": "en un solo día!",
+     "rate": 12,
+     "pitch": 45,
+     "fx": "boing"
+    }
+   ],
+   "sub_y": 1150
+  },
+  {
+   "bg": "blue",
+   "voice": [
+    {
+     "t": "En Inglaterra, el día después de Navidad se juega al fútbol: el Boxing Day.",
+     "rate": 0,
+     "pitch": 5
+    },
+    {
+     "t": "Y el de mil novecientos sesenta y tres fue una locura.",
+     "rate": 0,
+     "pitch": 0
+    }
+   ],
+   "elements": [
+    {
+     "type": "title",
+     "text": "BOXING DAY",
+     "size": 140,
+     "color": "yellow",
+     "y": 240,
+     "t": 0
+    },
+    {
+     "type": "badge",
+     "text": "1963",
+     "y": 650,
+     "t": 0.8,
+     "size": 170
+    },
+    {
+     "type": "image",
+     "path": "copo.png",
+     "x": 880,
+     "y": 300,
+     "h": 140,
+     "t": 0.2,
+     "wobble": 6
+    }
+   ],
+   "min_dur": 5.5
+  },
+  {
+   "bg": "purple",
+   "voice": [
+    {
+     "t": "En primera división se jugaron diez partidos...",
+     "rate": -2,
+     "pitch": 0
+    },
+    {
+     "t": "¡y cayeron sesenta y seis goles!",
+     "rate": 10,
+     "pitch": 40,
+     "fx": "whistle"
+    },
+    {
+     "t": "Más de seis por partido.",
+     "rate": 0,
+     "pitch": 0
+    }
+   ],
+   "elements": [
+    {
+     "type": "title",
+     "text": "10 PARTIDOS",
+     "size": 120,
+     "color": "white",
+     "y": 230,
+     "t": 0
+    },
+    {
+     "type": "badge",
+     "text": "66",
+     "y": 680,
+     "t": 1.4,
+     "size": 240
+    },
+    {
+     "type": "pill",
+     "text": "¡GOLES!",
+     "y": 1050,
+     "t": 2.2,
+     "bg": "yellow",
+     "size": 54
+    }
+   ],
+   "min_dur": 5.5
+  },
+  {
+   "bg": "orange",
+   "voice": [
+    {
+     "t": "El más loco: Fulham, diez; Ipswich, uno.",
+     "rate": 2,
+     "pitch": 10
+    },
+    {
+     "t": "¡Y el Ipswich había sido campeón de liga solo año y medio antes!",
+     "rate": 8,
+     "pitch": 35,
+     "fx": "boing"
+    }
+   ],
+   "elements": [
+    {
+     "type": "badge",
+     "text": "10-1",
+     "y": 620,
+     "t": 0.4,
+     "size": 210
+    },
+    {
+     "type": "pill",
+     "text": "¡EL EXCAMPEÓN!",
+     "y": 1000,
+     "t": 1.8,
+     "bg": "red",
+     "size": 54
+    },
+    {
+     "type": "mascot",
+     "pose": "shock",
+     "x": 860,
+     "y": 1880,
+     "h": 400,
+     "t": 0.4
+    }
+   ],
+   "min_dur": 5.8
+  },
+  {
+   "bg": "green",
+   "voice": [
+    {
+     "t": "Y un jugador del Fulham, Graham Leggat, marcó tres goles...",
+     "rate": 2,
+     "pitch": 10
+    },
+    {
+     "t": "¡en tres minutos!",
+     "rate": 12,
+     "pitch": 45,
+     "fx": "pop"
+    }
+   ],
+   "elements": [
+    {
+     "type": "title",
+     "text": "HAT-TRICK",
+     "size": 140,
+     "color": "yellow",
+     "y": 230,
+     "t": 0
+    },
+    {
+     "type": "badge",
+     "text": "3 MIN",
+     "y": 650,
+     "t": 0.9,
+     "size": 190
+    },
+    {
+     "type": "mascot",
+     "pose": "point",
+     "x": 200,
+     "y": 1880,
+     "h": 400,
+     "t": 0.4,
+     "flip": true
+    }
+   ],
+   "min_dur": 5.0
+  },
+  {
+   "bg": "green",
+   "voice": [
+    {
+     "t": "¿Lo sabías?",
+     "rate": 6,
+     "pitch": 30
+    },
+    {
+     "t": "¡Soy Tikitaka! Feliz Navidad, y síguenos para más curiosidades.",
+     "rate": 8,
+     "pitch": 25,
+     "fx": "pop"
+    }
+   ],
+   "elements": [
+    {
+     "type": "title",
+     "text": "¡FELIZ NAVIDAD!",
+     "size": 120,
+     "color": "yellow",
+     "y": 300,
+     "t": 0
+    },
+    {
+     "type": "pill",
+     "text": "SÍGUENOS PARA MÁS",
+     "y": 560,
+     "t": 0.4,
+     "bg": "red",
+     "size": 56
+    },
+    {
+     "type": "mascot",
+     "pose": "run",
+     "x": 540,
+     "y": 1800,
+     "h": 600,
+     "t": 0,
+     "enter": "run"
+    }
+   ],
+   "min_dur": 4.2
+  }
+ ]
+}
