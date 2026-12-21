@@ -32,7 +32,13 @@ lanzar la cuenta de curiosidades generales de Alberto (aprovechando el empujón 
 - F4 Actualidad de la jornada (el dato curioso del partido de este finde).
 - F5 Tikitaka te enseña (técnica; mide guardados).
 
+## Señales hasta ahora
+- El gancho nuevo baja el abandono en 3 s (27-34 % frente a 35-52 % antes).
+- "Te enseña" (útil, se guarda) es el primer formato que rompe el grupo de prueba: darle más peso.
+
 ## Registro semanal (se rellena cada domingo con los datos de Metricool)
 | Semana | Formato ganador | Abandono 3 s | % visto | Compartidos+guardados /100 | Notas |
 |---|---|---|---|---|---|
 | 14-20 dic | — (base) | 35-52 % | ~25-30 % | ~0,5 | temas flojos |
+| 20 dic (IG) | **F5 Te enseña: penaltis** (con gancho) | 34,2 % | 60 % (16,9 de 28 s) | 0,4 (6 guardados) | 1.421 visitas, 46 likes: primer vídeo que rompe el grupo de prueba |
+| 20 dic (IG) | F1-ish: el penalti lo inventó un portero (con gancho) | 27,3 % | 51 % | 0 | buena retención pero 163 visitas |
