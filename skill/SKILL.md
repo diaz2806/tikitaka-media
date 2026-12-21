@@ -108,7 +108,7 @@ lo tienes): ahí apunta Alberto lo que quiere hacer y va primero. Marca con [x] 
      `videos/AAAA-MM-DD-slug.mp4`, haz commit y push a main. URL pública:
      `https://raw.githubusercontent.com/diaz2806/tikitaka-media/main/videos/<archivo>`.
    - Metricool `createScheduledPost` con blogId `8852471`, un post por vídeo, uno al día a las
-     19:30 (Europe/Madrid), en las redes instagram + tiktok. Campos que funcionan:
+     14:00, 18:00 y 19:30 (Europe/Madrid; las 14:00 siempre con el formato que mejor funcione en LAB.md, ahora "Te enseña"), en las redes instagram + tiktok. Campos que funcionan:
      `media: [url]`, `videoCoverMilliseconds: 600`, `text` (el texto del post),
      `instagramData: {type: "REEL", showReelOnFeed: true, isAiGenerated: true}`,
      `tiktokData: {title: "<título corto>", privacyOption: "PUBLIC_TO_EVERYONE", isAigc: true, autoAddMusic: false}`.

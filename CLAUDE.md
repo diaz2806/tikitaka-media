@@ -7,4 +7,4 @@ Repo de la cuenta @tikitakadatos (curiosidades de fútbol con la mascota Tikitak
 - `tandas/AAAA-MM-DD/` — spec.json de cada vídeo + posts.json de la tanda.
 
 Reglas: datos contrastados (2+ fuentes), nada de imágenes de partidos/escudos/fotos de jugadores,
-voz con números escritos en letras, un vídeo al día a las 19:30.
+voz con números escritos en letras, tres vídeos al día: 14:00 (siempre el formato ganador, ahora "Te enseña"), 18:00 y 19:30.
