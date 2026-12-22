@@ -1,0 +1,38 @@
+{
+ "panenka": [
+  [["El penalti más fácil de parar...",4,-5],["¿seguro?",4,25]],
+  [["Corre como si fueras a reventarla.",6,5]],
+  [["El portero ya se ha tirado...",4,10]],
+  [["y tú, la picas suave por debajo.",0,8]],
+  [["Despacito, y al centro.",-4,15]],
+  [["Se llama Panenka, por el futbolista que la hizo famosa.",6,8]],
+  [["¿Te atreves en tu próximo penalti?",4,24]]
+ ],
+ "sinrosca": [
+  [["Esta falta vuelve loco al portero...",4,-5],["¿sabes por qué?",4,25]],
+  [["Porque el balón no gira.",2,8]],
+  [["Dale casi en el centro del balón.",4,5]],
+  [["Con el empeine, seco, y frena la pierna.",4,5]],
+  [["Sin giro, el aire lo mueve de un lado a otro.",4,5]],
+  [["Va por ahí... no, ¡por allí!",6,28]],
+  [["Guárdalo, pruébalo...",2,10],["y dime si te sale.",4,22]]
+ ],
+ "rasa": [
+  [["La barrera salta...",4,-5],["y ahí está su error.",4,18]],
+  [["Todos esperan un tiro por arriba.",6,5]],
+  [["Dale en el centro, para que no se levante.",4,5]],
+  [["Con el interior, fuerte y raso.",4,5]],
+  [["Ellos saltan... ¡y pasa por debajo!",4,18]],
+  [["El portero ni la ve, ¡y dentro!",8,30]],
+  [["Ojo, que si no saltan, te la comes.",4,8],["¿La tirarías?",4,24]]
+ ],
+ "vaselina": [
+  [["El portero sale a por ti...",4,-5],["¿qué haces?",4,25]],
+  [["Si chutas fuerte y raso, te la para.",4,5]],
+  [["Mete la punta debajo del balón.",4,5]],
+  [["Golpe corto y seco, sin acompañar.",4,5]],
+  [["Sube... y le pasa por encima.",0,15]],
+  [["Y cae ella sola, ¡dentro!",4,30]],
+  [["Se llama vaselina.",2,8],["¿A quién se la harías?",4,24]]
+ ]
+}
