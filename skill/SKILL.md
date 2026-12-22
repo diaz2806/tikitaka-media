@@ -101,6 +101,9 @@ lo tienes): ahí apunta Alberto lo que quiere hacer y va primero. Marca con [x] 
    los fotogramas de `stills/` en una cuadrícula y míralos (textos que se salen, solapes).
 6. **Render**: `python3 scripts/make_video.py spec.json "Titulo del video.mp4"` (unos 45 s por
    vídeo). Comprueba 1–2 fotogramas con ffmpeg `-ss`. Envía el mp4 con el texto del post.
+   Después pasa **siempre** la revisión: `python3 scripts/revisar.py "Titulo del video.mp4"`. Comprueba formato, duración,
+   volumen (-14 LUFS) y picos, y guarda una hoja de fotogramas con las zonas que tapan TikTok e Instagram en rojo:
+   mírala. Si algo falla o hay texto o una cara bajo el rojo, corrige y vuelve a renderizar antes de publicar.
 7. **Tandas**: si pide varios vídeos, investiga todos, escribe todos los specs y renderízalos
    seguidos, para gastar menos mensajes.
 8. **Publicar** (si el usuario lo pide, o si es una tanda para programar):
@@ -145,6 +148,11 @@ lo tienes): ahí apunta Alberto lo que quiere hacer y va primero. Marca con [x] 
 
 Reglas de maquetación: el título arriba, la mascota abajo (el tercio inferior es suyo) y el
 caption entre los dos. Que no se solapen: deja 30 px o más entre las cajas. Un mensaje por escena.
+
+**Zona segura (automática):** el motor recoloca cada escena para que títulos, subtítulos y la cara de Tikitaka no queden
+bajo los botones de la app (13 % de arriba, 22 % de abajo, 17 % de la derecha). Baja los títulos y lo que cuelga de ellos,
+sube la mascota (solo las piernas pueden quedar tapadas) y la encoge si no cabe. Por eso `y` es orientativo. Para
+colocar una escena a mano: `"safe": false` en la escena.
 
 ## Estilo y límites
 - Mascota: Tikitaka, siempre el balón con cara y zapatillas rojas (`assets/mascot/`). Si hacen falta poses
