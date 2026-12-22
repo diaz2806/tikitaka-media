@@ -1,0 +1,7 @@
+node_modules/
+frames/
+*.wav
+*.wav.*
+voz.json
+shots.json
+hoja.png
