@@ -233,3 +233,12 @@ ningún paso manual (la portada es automática).
 - **Series encadenadas:** el cierre de cada "Te enseña" anuncia el siguiente ("PRÓXIMO: …") y el texto del post también.
 - **TikTok va aparte:** cada vídeo se renderiza dos veces, con el mismo cuerpo y otro gancho. Instagram lleva el gancho afirmativo y TikTok una **pregunta o polémica** ("¿Por qué tu chut no tiene fuerza?"). Se publican **dos posts**: uno solo `instagram` (con `instagramData`) y otro solo `tiktok` (con `tiktokData` y **sin** `instagramData`, si no Metricool da error). Vídeos `…-tt.mp4`.
 - **Comentarios:** Alberto responde en la primera hora. Si alguien pregunta algo bueno, apúntalo en IDEAS.md como vídeo-respuesta.
+
+## Publicación por Buffer (desde el 23-12-2026) — sustituye al paso de Metricool
+Metricool gratis solo publica 20 al mes (cuenta una por red), así que **ya no se programa en Metricool**: solo se usa para leer estadísticas.
+- Buffer, organización "My organization" `6b2bcdae2e2b56f64615ff19`. Canales: Instagram `6b2c444b01be4a856cd07db7` (business) y TikTok `6b2c449901be4a856cd08dd4`.
+- Plan gratis: **máximo 10 publicaciones programadas por canal a la vez**. Con 3 vídeos al día la cola dura unos 3 días, así que hay que rellenarla dos veces por semana (miércoles y sábado).
+- Flujo: `upload_asset` con la URL raw del mp4 en GitHub → `create_post` con `schedulingType: automatic`, `mode: customScheduled`, `dueAt` en hora de Madrid y `assets: [{video:{id, metadata:{thumbnailOffset:600}}}]`.
+  - Instagram: `metadata.instagram = {type:'reel', shouldShareToFeed:true, isAiGenerated:true}`.
+  - TikTok: `metadata.tiktok = {title, isAiGenerated:true}` y el vídeo `-tt` con su propio gancho.
+- El primer comentario es de pago en Buffer: la pregunta o la llamada a etiquetar va **dentro del texto**, antes de los hashtags.
