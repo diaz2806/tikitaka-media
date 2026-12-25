@@ -1,0 +1,207 @@
+{
+ "music": "a",
+ "music_vol": 0.2,
+ "scenes": [
+  {
+   "hook": "¡Solo un portero ha ganado el Balón de Oro!",
+   "pose": "shock",
+   "bg": "blue",
+   "min_dur": 2.4,
+   "voice": [
+    {
+     "t": "¡Solo un portero...",
+     "rate": 10,
+     "pitch": 30
+    },
+    {
+     "t": "ha ganado el Balón de Oro!",
+     "rate": 12,
+     "pitch": 45,
+     "fx": "boing"
+    }
+   ],
+   "sub_y": 1150,
+   "image": "balon_oro.png",
+   "image_h": 380,
+   "image_y": 860
+  },
+  {
+   "bg": "blue",
+   "voice": [
+    {
+     "t": "Mil novecientos sesenta y tres.",
+     "rate": 0,
+     "pitch": 5
+    },
+    {
+     "t": "Lev Yashin, portero soviético.",
+     "rate": 0,
+     "pitch": 0
+    }
+   ],
+   "elements": [
+    {
+     "type": "title",
+     "text": "1963",
+     "size": 120,
+     "color": "yellow",
+     "y": 230,
+     "t": 0
+    },
+    {
+     "type": "mascot",
+     "pose": "point",
+     "x": 860,
+     "y": 1880,
+     "h": 420,
+     "t": 0.4
+    }
+   ],
+   "min_dur": 2.6
+  },
+  {
+   "bg": "purple",
+   "voice": [
+    {
+     "t": "Vestía siempre de negro...",
+     "rate": 2,
+     "pitch": 10
+    },
+    {
+     "t": "¡le llamaban la Araña Negra!",
+     "rate": 10,
+     "pitch": 35,
+     "fx": "pop"
+    }
+   ],
+   "elements": [
+    {
+     "type": "title",
+     "text": "LA ARAÑA NEGRA",
+     "size": 110,
+     "color": "white",
+     "y": 230,
+     "t": 0
+    },
+    {
+     "type": "mascot",
+     "pose": "shock",
+     "x": 540,
+     "y": 1880,
+     "h": 560,
+     "t": 0.3
+    }
+   ],
+   "min_dur": 2.8
+  },
+  {
+   "bg": "orange",
+   "voice": [
+    {
+     "t": "Ganó el Balón de Oro por delante de grandes delanteros.",
+     "rate": 2,
+     "pitch": 10
+    }
+   ],
+   "elements": [
+    {
+     "type": "image",
+     "path": "balon_oro.png",
+     "x": 540,
+     "y": 760,
+     "h": 420,
+     "t": 0.3,
+     "wobble": 5
+    },
+    {
+     "type": "title",
+     "text": "¡BALÓN DE ORO!",
+     "size": 120,
+     "color": "yellow",
+     "y": 230,
+     "t": 0
+    }
+   ],
+   "min_dur": 3.0
+  },
+  {
+   "bg": "red",
+   "voice": [
+    {
+     "t": "Desde entonces, ningún portero lo ha vuelto a ganar.",
+     "rate": 4,
+     "pitch": 15
+    },
+    {
+     "t": "¡Hoy el premio al mejor portero lleva su nombre!",
+     "rate": 8,
+     "pitch": 30,
+     "fx": "whistle"
+    }
+   ],
+   "elements": [
+    {
+     "type": "title",
+     "text": "NINGUNO MÁS",
+     "size": 130,
+     "color": "yellow",
+     "y": 230,
+     "t": 0
+    },
+    {
+     "type": "pill",
+     "text": "PREMIO YASHIN",
+     "y": 620,
+     "t": 1.6,
+     "bg": "red",
+     "size": 52
+    }
+   ],
+   "min_dur": 3.4
+  },
+  {
+   "bg": "green",
+   "voice": [
+    {
+     "t": "¿Qué portero se lo merecería?",
+     "rate": 6,
+     "pitch": 28
+    },
+    {
+     "t": "¡Soy Tikitaka! Síguenos para más.",
+     "rate": 8,
+     "pitch": 25,
+     "fx": "pop"
+    }
+   ],
+   "elements": [
+    {
+     "type": "title",
+     "text": "¡SÍGUENOS!",
+     "size": 150,
+     "color": "yellow",
+     "y": 300,
+     "t": 0
+    },
+    {
+     "type": "pill",
+     "text": "PARA MÁS HISTORIAS",
+     "y": 560,
+     "t": 0.4,
+     "bg": "red",
+     "size": 52
+    },
+    {
+     "type": "mascot",
+     "pose": "run",
+     "x": 540,
+     "y": 1800,
+     "h": 600,
+     "t": 0,
+     "enter": "run"
+    }
+   ],
+   "min_dur": 2.8
+  }
+ ]
+}

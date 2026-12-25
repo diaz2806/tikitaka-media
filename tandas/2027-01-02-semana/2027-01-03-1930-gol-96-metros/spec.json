@@ -1,0 +1,215 @@
+{
+ "music": "a",
+ "music_vol": 0.2,
+ "scenes": [
+  {
+   "hook": "¡Un gol desde 96 metros!",
+   "pose": "shock",
+   "bg": "orange",
+   "min_dur": 2.4,
+   "voice": [
+    {
+     "t": "¡Un gol...",
+     "rate": 8,
+     "pitch": 30
+    },
+    {
+     "t": "desde noventa y seis metros!",
+     "rate": 12,
+     "pitch": 45,
+     "fx": "boing"
+    }
+   ],
+   "sub_y": 1150
+  },
+  {
+   "bg": "blue",
+   "voice": [
+    {
+     "t": "Enero de dos mil veintiuno, cuarta división inglesa.",
+     "rate": 0,
+     "pitch": 5
+    }
+   ],
+   "elements": [
+    {
+     "type": "title",
+     "text": "2021",
+     "size": 120,
+     "color": "yellow",
+     "y": 230,
+     "t": 0
+    },
+    {
+     "type": "mascot",
+     "pose": "point",
+     "x": 860,
+     "y": 1880,
+     "h": 420,
+     "t": 0.4
+    }
+   ],
+   "min_dur": 2.6
+  },
+  {
+   "bg": "purple",
+   "voice": [
+    {
+     "t": "Tom King, portero del Newport, saca de puerta...",
+     "rate": 2,
+     "pitch": 10
+    },
+    {
+     "t": "con el viento a favor.",
+     "rate": 6,
+     "pitch": 25
+    }
+   ],
+   "elements": [
+    {
+     "type": "title",
+     "text": "SAQUE DE PUERTA",
+     "size": 100,
+     "color": "white",
+     "y": 230,
+     "t": 0
+    },
+    {
+     "type": "path",
+     "points": [
+      [
+       120,
+       1250
+      ],
+      [
+       540,
+       450
+      ],
+      [
+       960,
+       1150
+      ]
+     ],
+     "t": 0.5,
+     "dur": 1.6,
+     "color": "yellow",
+     "width": 14
+    }
+   ],
+   "min_dur": 3.0
+  },
+  {
+   "bg": "orange",
+   "voice": [
+    {
+     "t": "El balón bota en el área rival...",
+     "rate": 2,
+     "pitch": 10
+    },
+    {
+     "t": "¡y supera al portero!",
+     "rate": 10,
+     "pitch": 40,
+     "fx": "whistle"
+    }
+   ],
+   "elements": [
+    {
+     "type": "title",
+     "text": "¡GOL!",
+     "size": 200,
+     "color": "yellow",
+     "y": 230,
+     "t": 0
+    },
+    {
+     "type": "mascot",
+     "pose": "shock",
+     "x": 540,
+     "y": 1880,
+     "h": 560,
+     "t": 0.3
+    }
+   ],
+   "min_dur": 2.6
+  },
+  {
+   "bg": "red",
+   "voice": [
+    {
+     "t": "Noventa y seis metros: récord Guinness...",
+     "rate": 4,
+     "pitch": 15
+    },
+    {
+     "t": "¡y ni lo celebró!",
+     "rate": 10,
+     "pitch": 35,
+     "fx": "pop"
+    }
+   ],
+   "elements": [
+    {
+     "type": "badge",
+     "text": "96 m",
+     "y": 620,
+     "t": 0.3,
+     "size": 200
+    },
+    {
+     "type": "pill",
+     "text": "RÉCORD GUINNESS",
+     "y": 1000,
+     "t": 1.0,
+     "bg": "red",
+     "size": 52
+    }
+   ],
+   "min_dur": 3.0
+  },
+  {
+   "bg": "green",
+   "voice": [
+    {
+     "t": "¿Desde dónde has marcado tú?",
+     "rate": 6,
+     "pitch": 28
+    },
+    {
+     "t": "¡Soy Tikitaka! Síguenos para más.",
+     "rate": 8,
+     "pitch": 25,
+     "fx": "pop"
+    }
+   ],
+   "elements": [
+    {
+     "type": "title",
+     "text": "¡SÍGUENOS!",
+     "size": 150,
+     "color": "yellow",
+     "y": 300,
+     "t": 0
+    },
+    {
+     "type": "pill",
+     "text": "PARA MÁS HISTORIAS",
+     "y": 560,
+     "t": 0.4,
+     "bg": "red",
+     "size": 52
+    },
+    {
+     "type": "mascot",
+     "pose": "run",
+     "x": 540,
+     "y": 1800,
+     "h": 600,
+     "t": 0,
+     "enter": "run"
+    }
+   ],
+   "min_dur": 2.8
+  }
+ ]
+}

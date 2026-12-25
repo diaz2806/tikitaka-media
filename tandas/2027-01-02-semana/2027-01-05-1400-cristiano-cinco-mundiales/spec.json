@@ -1,0 +1,213 @@
+{
+ "music": "a",
+ "music_vol": 0.2,
+ "scenes": [
+  {
+   "hook": "¡El único que ha marcado en 5 Mundiales!",
+   "pose": "shock",
+   "bg": "purple",
+   "min_dur": 2.4,
+   "voice": [
+    {
+     "t": "¡El único jugador...",
+     "rate": 10,
+     "pitch": 30
+    },
+    {
+     "t": "que ha marcado en cinco Mundiales!",
+     "rate": 12,
+     "pitch": 45,
+     "fx": "boing"
+    }
+   ],
+   "sub_y": 1150,
+   "image": "trofeo.png",
+   "image_h": 380,
+   "image_y": 860
+  },
+  {
+   "bg": "blue",
+   "voice": [
+    {
+     "t": "Pelé, Klose y Seeler se quedaron en cuatro.",
+     "rate": 0,
+     "pitch": 5
+    }
+   ],
+   "elements": [
+    {
+     "type": "title",
+     "text": "SE QUEDARON EN 4",
+     "size": 100,
+     "color": "yellow",
+     "y": 230,
+     "t": 0
+    },
+    {
+     "type": "mascot",
+     "pose": "think",
+     "x": 860,
+     "y": 1880,
+     "h": 420,
+     "t": 0.4
+    }
+   ],
+   "min_dur": 2.8
+  },
+  {
+   "bg": "purple",
+   "voice": [
+    {
+     "t": "Dos mil seis, diez, catorce, dieciocho...",
+     "rate": 2,
+     "pitch": 10
+    }
+   ],
+   "elements": [
+    {
+     "type": "badge",
+     "text": "2006",
+     "y": 480,
+     "t": 0.2,
+     "size": 120
+    },
+    {
+     "type": "badge",
+     "text": "2010",
+     "y": 760,
+     "t": 0.6,
+     "size": 120
+    },
+    {
+     "type": "badge",
+     "text": "2014",
+     "y": 1040,
+     "t": 1.0,
+     "size": 120
+    }
+   ],
+   "min_dur": 2.8
+  },
+  {
+   "bg": "orange",
+   "voice": [
+    {
+     "t": "Y en Catar dos mil veintidós, de penalti contra Ghana...",
+     "rate": 2,
+     "pitch": 10
+    },
+    {
+     "t": "¡Cristiano marca otra vez!",
+     "rate": 10,
+     "pitch": 35,
+     "fx": "whistle"
+    }
+   ],
+   "elements": [
+    {
+     "type": "title",
+     "text": "CATAR 2022",
+     "size": 120,
+     "color": "yellow",
+     "y": 230,
+     "t": 0
+    },
+    {
+     "type": "pill",
+     "text": "¡GOL!",
+     "y": 620,
+     "t": 1.4,
+     "bg": "red",
+     "size": 60
+    }
+   ],
+   "min_dur": 3.0
+  },
+  {
+   "bg": "red",
+   "voice": [
+    {
+     "t": "Cinco Mundiales seguidos marcando.",
+     "rate": 4,
+     "pitch": 15
+    },
+    {
+     "t": "¡Nadie lo había hecho antes!",
+     "rate": 10,
+     "pitch": 35,
+     "fx": "pop"
+    }
+   ],
+   "elements": [
+    {
+     "type": "badge",
+     "text": "5",
+     "y": 620,
+     "t": 0.3,
+     "size": 240
+    },
+    {
+     "type": "pill",
+     "text": "MUNDIALES",
+     "y": 1000,
+     "t": 0.8,
+     "bg": "red",
+     "size": 58
+    },
+    {
+     "type": "mascot",
+     "pose": "shock",
+     "x": 860,
+     "y": 1880,
+     "h": 400,
+     "t": 0.4
+    }
+   ],
+   "min_dur": 3.0
+  },
+  {
+   "bg": "green",
+   "voice": [
+    {
+     "t": "¿Lo hará en un sexto?",
+     "rate": 6,
+     "pitch": 28
+    },
+    {
+     "t": "¡Soy Tikitaka! Síguenos para más.",
+     "rate": 8,
+     "pitch": 25,
+     "fx": "pop"
+    }
+   ],
+   "elements": [
+    {
+     "type": "title",
+     "text": "¡SÍGUENOS!",
+     "size": 150,
+     "color": "yellow",
+     "y": 300,
+     "t": 0
+    },
+    {
+     "type": "pill",
+     "text": "PARA MÁS HISTORIAS",
+     "y": 560,
+     "t": 0.4,
+     "bg": "red",
+     "size": 52
+    },
+    {
+     "type": "mascot",
+     "pose": "run",
+     "x": 540,
+     "y": 1800,
+     "h": 600,
+     "t": 0,
+     "enter": "run"
+    }
+   ],
+   "min_dur": 2.8
+  }
+ ]
+}

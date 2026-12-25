@@ -491,5 +491,259 @@
     24
    ]
   ]
+ ],
+ "rosca": [
+  [
+   [
+    "¿La quieres meter por la escuadra desde fuera?",
+    4,
+    -5
+   ],
+   [
+    "Así.",
+    4,
+    25
+   ]
+  ],
+  [
+   [
+    "Si chutas recto, se la come el portero.",
+    4,
+    5
+   ]
+  ],
+  [
+   [
+    "Golpea en este lado del balón.",
+    4,
+    5
+   ]
+  ],
+  [
+   [
+    "Con el interior, y abre el pie al final.",
+    4,
+    5
+   ]
+  ],
+  [
+   [
+    "Sale hacia fuera...",
+    2,
+    8
+   ],
+   [
+    "y vuelve hacia dentro.",
+    4,
+    18
+   ]
+  ],
+  [
+   [
+    "¡A la escuadra!",
+    8,
+    30
+   ]
+  ],
+  [
+   [
+    "Guárdalo y pruébalo.",
+    4,
+    8
+   ],
+   [
+    "¿Te sale?",
+    4,
+    24
+   ]
+  ]
+ ],
+ "fuerte": [
+  [
+   [
+    "¿Por qué tus chuts no llevan fuerza?",
+    4,
+    -5
+   ],
+   [
+    "Mira esto.",
+    4,
+    25
+   ]
+  ],
+  [
+   [
+    "Si te echas atrás, se va por encima.",
+    4,
+    5
+   ]
+  ],
+  [
+   [
+    "Golpea justo en el centro del balón.",
+    4,
+    5
+   ]
+  ],
+  [
+   [
+    "Con el empeine, tobillo duro y la punta abajo.",
+    4,
+    5
+   ]
+  ],
+  [
+   [
+    "¡Mira cómo sale!",
+    6,
+    18
+   ]
+  ],
+  [
+   [
+    "¡Dentro, y el portero ni se mueve!",
+    8,
+    30
+   ]
+  ],
+  [
+   [
+    "Cuerpo encima del balón, siempre.",
+    4,
+    8
+   ],
+   [
+    "¿Lo pruebas?",
+    4,
+    24
+   ]
+  ]
+ ],
+ "palocorto": [
+  [
+   [
+    "Falta cerca del área...",
+    4,
+    -5
+   ],
+   [
+    "¿adónde la tiras?",
+    4,
+    25
+   ]
+  ],
+  [
+   [
+    "Por el centro, se la come la barrera.",
+    4,
+    5
+   ]
+  ],
+  [
+   [
+    "Golpea por encima del centro.",
+    4,
+    5
+   ]
+  ],
+  [
+   [
+    "Con el empeine, para que baje rápido.",
+    4,
+    5
+   ]
+  ],
+  [
+   [
+    "Sube por encima de la barrera...",
+    2,
+    8
+   ],
+   [
+    "y cae de golpe.",
+    4,
+    18
+   ]
+  ],
+  [
+   [
+    "¡Pegada al palo!",
+    8,
+    30
+   ]
+  ],
+  [
+   [
+    "El portero esperaba otra cosa.",
+    4,
+    8
+   ],
+   [
+    "¿La tirarías así?",
+    4,
+    24
+   ]
+  ]
+ ],
+ "centro": [
+  [
+   [
+    "¿Y si tiras el penalti al centro?",
+    4,
+    -5
+   ],
+   [
+    "Atento.",
+    4,
+    25
+   ]
+  ],
+  [
+   [
+    "El portero casi siempre se tira a un lado.",
+    4,
+    5
+   ]
+  ],
+  [
+   [
+    "Golpea en el centro del balón.",
+    4,
+    5
+   ]
+  ],
+  [
+   [
+    "Con el empeine, fuerte y a media altura.",
+    4,
+    5
+   ]
+  ],
+  [
+   [
+    "El portero ya se ha ido...",
+    2,
+    8
+   ]
+  ],
+  [
+   [
+    "¡Y entra por el medio!",
+    8,
+    30
+   ]
+  ],
+  [
+   [
+    "Eso sí, si se queda quieto, te la para.",
+    4,
+    8
+   ],
+   [
+    "¿Te atreves?",
+    4,
+    24
+   ]
+  ]
  ]
 }

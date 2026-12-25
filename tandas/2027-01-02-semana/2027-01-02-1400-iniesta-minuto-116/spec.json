@@ -1,0 +1,206 @@
+{
+ "music": "a",
+ "music_vol": 0.2,
+ "scenes": [
+  {
+   "hook": "¡El gol que llegó en el minuto 116!",
+   "pose": "shock",
+   "bg": "red",
+   "min_dur": 2.4,
+   "voice": [
+    {
+     "t": "¡El gol más importante de España...",
+     "rate": 10,
+     "pitch": 30
+    },
+    {
+     "t": "llegó en el minuto ciento dieciséis!",
+     "rate": 12,
+     "pitch": 45,
+     "fx": "boing"
+    }
+   ],
+   "sub_y": 1150,
+   "image": "cronometro.png",
+   "image_h": 380,
+   "image_y": 860
+  },
+  {
+   "bg": "blue",
+   "voice": [
+    {
+     "t": "Final del Mundial, dos mil diez. España contra Holanda.",
+     "rate": 0,
+     "pitch": 5
+    }
+   ],
+   "elements": [
+    {
+     "type": "title",
+     "text": "SUDÁFRICA 2010",
+     "size": 110,
+     "color": "yellow",
+     "y": 230,
+     "t": 0
+    },
+    {
+     "type": "mascot",
+     "pose": "point",
+     "x": 860,
+     "y": 1880,
+     "h": 420,
+     "t": 0.4
+    }
+   ],
+   "min_dur": 2.6
+  },
+  {
+   "bg": "purple",
+   "voice": [
+    {
+     "t": "Cero a cero... y prórroga.",
+     "rate": 2,
+     "pitch": 10
+    },
+    {
+     "t": "¡Todo el mundo pensaba en los penaltis!",
+     "rate": 8,
+     "pitch": 30,
+     "fx": "pop"
+    }
+   ],
+   "elements": [
+    {
+     "type": "badge",
+     "text": "0-0",
+     "y": 640,
+     "t": 0.3,
+     "size": 200
+    },
+    {
+     "type": "pill",
+     "text": "¿PENALTIS?",
+     "y": 1000,
+     "t": 1.2,
+     "bg": "red",
+     "size": 56
+    }
+   ],
+   "min_dur": 2.8
+  },
+  {
+   "bg": "orange",
+   "voice": [
+    {
+     "t": "Minuto ciento dieciséis: Cesc se la pone a Iniesta...",
+     "rate": 2,
+     "pitch": 10
+    },
+    {
+     "t": "¡y gol!",
+     "rate": 12,
+     "pitch": 45,
+     "fx": "whistle"
+    }
+   ],
+   "elements": [
+    {
+     "type": "badge",
+     "text": "116'",
+     "y": 620,
+     "t": 0.3,
+     "size": 200
+    },
+    {
+     "type": "image",
+     "path": "cronometro.png",
+     "x": 540,
+     "y": 1050,
+     "h": 260,
+     "t": 0.6
+    }
+   ],
+   "min_dur": 3.0
+  },
+  {
+   "bg": "red",
+   "voice": [
+    {
+     "t": "Faltaban cuatro minutos...",
+     "rate": 2,
+     "pitch": 10
+    },
+    {
+     "t": "¡y España fue campeona del mundo por primera vez!",
+     "rate": 8,
+     "pitch": 30,
+     "fx": "pop"
+    }
+   ],
+   "elements": [
+    {
+     "type": "title",
+     "text": "¡CAMPEONES!",
+     "size": 140,
+     "color": "yellow",
+     "y": 230,
+     "t": 0
+    },
+    {
+     "type": "image",
+     "path": "trofeo.png",
+     "x": 540,
+     "y": 820,
+     "h": 380,
+     "t": 0.4,
+     "wobble": 5
+    }
+   ],
+   "min_dur": 3.0
+  },
+  {
+   "bg": "green",
+   "voice": [
+    {
+     "t": "¿Dónde lo viste tú?",
+     "rate": 6,
+     "pitch": 28
+    },
+    {
+     "t": "¡Soy Tikitaka! Síguenos para más.",
+     "rate": 8,
+     "pitch": 25,
+     "fx": "pop"
+    }
+   ],
+   "elements": [
+    {
+     "type": "title",
+     "text": "¡SÍGUENOS!",
+     "size": 150,
+     "color": "yellow",
+     "y": 300,
+     "t": 0
+    },
+    {
+     "type": "pill",
+     "text": "PARA MÁS HISTORIAS",
+     "y": 560,
+     "t": 0.4,
+     "bg": "red",
+     "size": 52
+    },
+    {
+     "type": "mascot",
+     "pose": "run",
+     "x": 540,
+     "y": 1800,
+     "h": 600,
+     "t": 0,
+     "enter": "run"
+    }
+   ],
+   "min_dur": 2.8
+  }
+ ]
+}

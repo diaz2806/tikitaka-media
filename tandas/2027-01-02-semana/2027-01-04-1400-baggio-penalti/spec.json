@@ -1,0 +1,220 @@
+{
+ "music": "a",
+ "music_vol": 0.2,
+ "scenes": [
+  {
+   "hook": "¡El penalti más triste de la historia!",
+   "pose": "think",
+   "bg": "blue",
+   "min_dur": 2.4,
+   "voice": [
+    {
+     "t": "¡El penalti más triste...",
+     "rate": 10,
+     "pitch": 30
+    },
+    {
+     "t": "de la historia!",
+     "rate": 12,
+     "pitch": 45,
+     "fx": "boing"
+    }
+   ],
+   "sub_y": 1150
+  },
+  {
+   "bg": "blue",
+   "voice": [
+    {
+     "t": "Final del Mundial del noventa y cuatro. Brasil contra Italia.",
+     "rate": 0,
+     "pitch": 5
+    }
+   ],
+   "elements": [
+    {
+     "type": "title",
+     "text": "USA 94",
+     "size": 120,
+     "color": "yellow",
+     "y": 230,
+     "t": 0
+    },
+    {
+     "type": "mascot",
+     "pose": "point",
+     "x": 860,
+     "y": 1880,
+     "h": 420,
+     "t": 0.4
+    }
+   ],
+   "min_dur": 2.6
+  },
+  {
+   "bg": "purple",
+   "voice": [
+    {
+     "t": "Cero a cero después de ciento veinte minutos...",
+     "rate": 2,
+     "pitch": 10
+    },
+    {
+     "t": "¡primera final de un Mundial decidida en penaltis!",
+     "rate": 8,
+     "pitch": 30,
+     "fx": "pop"
+    }
+   ],
+   "elements": [
+    {
+     "type": "badge",
+     "text": "0-0",
+     "y": 600,
+     "t": 0.3,
+     "size": 200
+    },
+    {
+     "type": "pill",
+     "text": "PENALTIS",
+     "y": 1000,
+     "t": 1.2,
+     "bg": "red",
+     "size": 58
+    }
+   ],
+   "min_dur": 3.2
+  },
+  {
+   "bg": "orange",
+   "voice": [
+    {
+     "t": "Le toca a Roberto Baggio, la estrella de Italia...",
+     "rate": 2,
+     "pitch": 10
+    },
+    {
+     "t": "tiene que marcar.",
+     "rate": 6,
+     "pitch": 25
+    }
+   ],
+   "elements": [
+    {
+     "type": "title",
+     "text": "BAGGIO",
+     "size": 150,
+     "color": "yellow",
+     "y": 230,
+     "t": 0
+    },
+    {
+     "type": "mascot",
+     "pose": "think",
+     "x": 540,
+     "y": 1880,
+     "h": 560,
+     "t": 0.3
+    }
+   ],
+   "min_dur": 2.8
+  },
+  {
+   "bg": "red",
+   "voice": [
+    {
+     "t": "Chuta...",
+     "rate": 4,
+     "pitch": 20
+    },
+    {
+     "t": "¡y el balón se va por encima del larguero!",
+     "rate": 8,
+     "pitch": 35,
+     "fx": "boing"
+    },
+    {
+     "t": "Brasil, campeona.",
+     "rate": 0,
+     "pitch": 0
+    }
+   ],
+   "elements": [
+    {
+     "type": "title",
+     "text": "¡FUERA!",
+     "size": 170,
+     "color": "yellow",
+     "y": 230,
+     "t": 0
+    },
+    {
+     "type": "path",
+     "points": [
+      [
+       540,
+       1300
+      ],
+      [
+       560,
+       900
+      ],
+      [
+       600,
+       380
+      ]
+     ],
+     "t": 0.6,
+     "dur": 0.8,
+     "color": "yellow",
+     "width": 14
+    }
+   ],
+   "min_dur": 3.2
+  },
+  {
+   "bg": "green",
+   "voice": [
+    {
+     "t": "¿Lo recordabas?",
+     "rate": 6,
+     "pitch": 28
+    },
+    {
+     "t": "¡Soy Tikitaka! Síguenos para más.",
+     "rate": 8,
+     "pitch": 25,
+     "fx": "pop"
+    }
+   ],
+   "elements": [
+    {
+     "type": "title",
+     "text": "¡SÍGUENOS!",
+     "size": 150,
+     "color": "yellow",
+     "y": 300,
+     "t": 0
+    },
+    {
+     "type": "pill",
+     "text": "PARA MÁS HISTORIAS",
+     "y": 560,
+     "t": 0.4,
+     "bg": "red",
+     "size": 52
+    },
+    {
+     "type": "mascot",
+     "pose": "run",
+     "x": 540,
+     "y": 1800,
+     "h": 600,
+     "t": 0,
+     "enter": "run"
+    }
+   ],
+   "min_dur": 2.8
+  }
+ ]
+}

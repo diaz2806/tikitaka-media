@@ -1,0 +1,205 @@
+{
+ "music": "a",
+ "music_vol": 0.2,
+ "scenes": [
+  {
+   "hook": "¡Campeón un año y descendido al siguiente!",
+   "pose": "shock",
+   "bg": "red",
+   "min_dur": 2.4,
+   "voice": [
+    {
+     "t": "¡Ganó la liga...",
+     "rate": 10,
+     "pitch": 30
+    },
+    {
+     "t": "y al año siguiente bajó a segunda!",
+     "rate": 12,
+     "pitch": 45,
+     "fx": "boing"
+    }
+   ],
+   "sub_y": 1150,
+   "image": "trofeo.png",
+   "image_h": 380,
+   "image_y": 860
+  },
+  {
+   "bg": "blue",
+   "voice": [
+    {
+     "t": "Manchester City, mil novecientos treinta y siete:",
+     "rate": 0,
+     "pitch": 5
+    },
+    {
+     "t": "campeón de Inglaterra por primera vez.",
+     "rate": 0,
+     "pitch": 0
+    }
+   ],
+   "elements": [
+    {
+     "type": "title",
+     "text": "1937",
+     "size": 120,
+     "color": "yellow",
+     "y": 230,
+     "t": 0
+    },
+    {
+     "type": "image",
+     "path": "trofeo.png",
+     "x": 540,
+     "y": 780,
+     "h": 380,
+     "t": 0.4
+    }
+   ],
+   "min_dur": 3.0
+  },
+  {
+   "bg": "purple",
+   "voice": [
+    {
+     "t": "Al año siguiente...",
+     "rate": 2,
+     "pitch": 10
+    },
+    {
+     "t": "¡fue el equipo que más goles marcó!",
+     "rate": 8,
+     "pitch": 30,
+     "fx": "pop"
+    }
+   ],
+   "elements": [
+    {
+     "type": "title",
+     "text": "MÁXIMO GOLEADOR",
+     "size": 100,
+     "color": "white",
+     "y": 230,
+     "t": 0
+    },
+    {
+     "type": "badge",
+     "text": "80",
+     "y": 700,
+     "t": 0.8,
+     "size": 190
+    }
+   ],
+   "min_dur": 2.8
+  },
+  {
+   "bg": "orange",
+   "voice": [
+    {
+     "t": "Pero acabó penúltimo...",
+     "rate": 2,
+     "pitch": 10
+    },
+    {
+     "t": "¡y descendió!",
+     "rate": 10,
+     "pitch": 40,
+     "fx": "boing"
+    }
+   ],
+   "elements": [
+    {
+     "type": "title",
+     "text": "¡DESCENSO!",
+     "size": 150,
+     "color": "yellow",
+     "y": 230,
+     "t": 0
+    },
+    {
+     "type": "mascot",
+     "pose": "shock",
+     "x": 540,
+     "y": 1880,
+     "h": 560,
+     "t": 0.3
+    }
+   ],
+   "min_dur": 2.4
+  },
+  {
+   "bg": "red",
+   "voice": [
+    {
+     "t": "Es el único campeón inglés que ha bajado justo al año siguiente.",
+     "rate": 4,
+     "pitch": 15
+    }
+   ],
+   "elements": [
+    {
+     "type": "title",
+     "text": "EL ÚNICO",
+     "size": 150,
+     "color": "yellow",
+     "y": 230,
+     "t": 0
+    },
+    {
+     "type": "mascot",
+     "pose": "think",
+     "x": 860,
+     "y": 1880,
+     "h": 400,
+     "t": 0.4
+    }
+   ],
+   "min_dur": 3.0
+  },
+  {
+   "bg": "green",
+   "voice": [
+    {
+     "t": "¿Conocías esta historia?",
+     "rate": 6,
+     "pitch": 28
+    },
+    {
+     "t": "¡Soy Tikitaka! Síguenos para más.",
+     "rate": 8,
+     "pitch": 25,
+     "fx": "pop"
+    }
+   ],
+   "elements": [
+    {
+     "type": "title",
+     "text": "¡SÍGUENOS!",
+     "size": 150,
+     "color": "yellow",
+     "y": 300,
+     "t": 0
+    },
+    {
+     "type": "pill",
+     "text": "PARA MÁS HISTORIAS",
+     "y": 560,
+     "t": 0.4,
+     "bg": "red",
+     "size": 52
+    },
+    {
+     "type": "mascot",
+     "pose": "run",
+     "x": 540,
+     "y": 1800,
+     "h": 600,
+     "t": 0,
+     "enter": "run"
+    }
+   ],
+   "min_dur": 2.8
+  }
+ ]
+}

@@ -2,7 +2,7 @@ import * as T from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 const q = new URLSearchParams(location.search), K = +(q.get('k') || 1), W = 1080 * K, H = 1920 * K, V3 = (x, y, z) => new T.Vector3(x, y, z);
-const TR = q.get('t'), BZ = { panenka: -9, vaselina: -6, escuadra: -9, colocado: -9 }[TR] || 0; // el balón está en (0, r, BZ)
+const TR = q.get('t'), BZ = { panenka: -9, vaselina: -6, escuadra: -9, colocado: -9, centro: -9 }[TR] || 0; // el balón está en (0, r, BZ)
 const voz = await (await fetch('voz.json')).json();
 await document.fonts.load('800 60px Archivo');
 const R = new T.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true }); R.setPixelRatio(1); R.setSize(W, H, false);
@@ -59,7 +59,7 @@ const gk = player('#f0b429', '#22252b', '#3a2416'); gk.position.set(-.3, .12, -1
 // portería y red
 const post = mat('#fbfbf8', { roughness: .25 }); for (const x of [-3.66, 3.66]) add(new T.CylinderGeometry(.1, .1, 2.54, 20), post, [x, 1.27, -20]);
 const bar = add(new T.CylinderGeometry(.1, .1, 7.52, 20), post, [0, 2.5, -20]); bar.rotation.z = Math.PI / 2;
-const net = [], nm = new T.LineBasicMaterial({ color: '#f4f4f0', transparent: true, opacity: .55 }), BU = V3({ panenka: .15, sinrosca: -2.4, rasa: 2.7, vaselina: 1.3, escuadra: -3.0, colocado: 3.1, cruzado: -3.1, trivela: 2.6 }[TR], { panenka: .8, sinrosca: 1.45, rasa: .4, vaselina: .7, escuadra: 2.15, colocado: .4, cruzado: .4, trivela: 1.3 }[TR], -21.9);
+const net = [], nm = new T.LineBasicMaterial({ color: '#f4f4f0', transparent: true, opacity: .55 }), BU = V3({ panenka: .15, sinrosca: -2.4, rasa: 2.7, vaselina: 1.3, escuadra: -3.0, colocado: 3.1, cruzado: -3.1, trivela: 2.6, rosca: -2.9, fuerte: 2.8, palocorto: -2.6, centro: 0 }[TR], { panenka: .8, sinrosca: 1.45, rasa: .4, vaselina: .7, escuadra: 2.15, colocado: .4, cruzado: .4, trivela: 1.3, rosca: 2.0, fuerte: 2.1, palocorto: 1.7, centro: 1.2 }[TR], -21.9);
 const nd = (x, y, k) => { const d = Math.hypot(x - BU.x, y - BU.y); return -21.6 - k * 1.0 * Math.exp(-d * d * 1.6); };
 const lines = []; for (let x = -3.66; x <= 3.67; x += .244) lines.push([x, null]); for (let y = 0; y <= 2.5; y += .25) lines.push([null, y]);
 for (const [x, y] of lines) { const n = 30, geo = new T.BufferGeometry(); geo.setAttribute('position', new T.BufferAttribute(new Float32Array((n + 1) * 3), 3)); const l = new T.Line(geo, nm); l.frustumCulled = false; l.userData = { x, y, n }; S.add(l); net.push(l); }
@@ -79,7 +79,7 @@ const ball = new T.Group(), skin = new T.Group(); ball.add(skin); S.add(ball); a
 const face = new T.Group(); ball.add(face); for (const x of [-.1, .1]) { const e = add(new T.SphereGeometry(.082, 28, 20), mat('#ffffff', { roughness: .12 }), [x, .06, .262], face); e.scale.set(1, 1.2, .5); const p = add(new T.SphereGeometry(.043, 20, 16), mat('#101010', { roughness: .08 }), [x * .86, .055, .3], face); p.scale.z = .5; add(new T.SphereGeometry(.013, 10, 8), new T.MeshBasicMaterial({ color: '#fff' }), [x * .86 + .015, .08, .32], face); const b = add(new T.CapsuleGeometry(.014, .08, 6, 10), mat('#101010'), [x * 1.08, .19, .235], face); b.rotation.z = Math.PI / 2 + Math.sign(x) * -.25; }
 { const m = add(new T.TorusGeometry(.065, .014, 10, 28, Math.PI), mat('#101010'), [0, -.055, .292], face); m.rotation.z = Math.PI; m.rotation.x = .2; }
 // punto de golpeo
-const hitDir = { panenka: V3(0, -.42, .9), sinrosca: V3(.03, -.1, 1), rasa: V3(.04, .04, 1), vaselina: V3(0, -.46, .88), escuadra: V3(0, -.14, 1), colocado: V3(.05, .04, 1), cruzado: V3(.07, .04, 1), trivela: V3(-.38, .05, 1) }[TR].normalize(), dot = new T.Group(); ball.add(dot); const hm = new T.MeshBasicMaterial({ color: '#ff3b2f', transparent: true, depthTest: true, side: T.DoubleSide });
+const hitDir = { panenka: V3(0, -.42, .9), sinrosca: V3(.03, -.1, 1), rasa: V3(.04, .04, 1), vaselina: V3(0, -.46, .88), escuadra: V3(0, -.14, 1), colocado: V3(.05, .04, 1), cruzado: V3(.07, .04, 1), trivela: V3(-.38, .05, 1), rosca: V3(.32, .05, 1), fuerte: V3(0, -.05, 1), palocorto: V3(0, .3, 1), centro: V3(0, -.1, 1) }[TR].normalize(), dot = new T.Group(); ball.add(dot); const hm = new T.MeshBasicMaterial({ color: '#ff3b2f', transparent: true, depthTest: true, side: T.DoubleSide });
 const d1 = new T.Mesh(new T.CircleGeometry(.055, 40), hm), d2 = new T.Mesh(new T.RingGeometry(.08, .095, 48), hm.clone()); dot.add(d1, d2); dot.position.copy(hitDir).multiplyScalar(r + .012); dot.lookAt(hitDir.clone().multiplyScalar(5));
 
 // bota (interior del pie derecho)
@@ -105,13 +105,17 @@ const path = {
   escuadra: () => new T.CubicBezierCurve3(V3(0, r, BZ), V3(-.8, 1.2, -13), V3(-2.0, 2.05, -18), V3(-3.0, 2.15, -21.75)),
   colocado: () => new T.CubicBezierCurve3(V3(0, r, BZ), V3(.8, r, -13), V3(2.0, r, -18), V3(3.1, r, -21.75)),
   cruzado: () => new T.CubicBezierCurve3(V3(0, r, 0), V3(-.6, r, -8), V3(-1.8, r, -15), V3(-3.1, r, -21.75)),
+  rosca: () => new T.CatmullRomCurve3([V3(0, r, 0), V3(.9, 1.6, -5), V3(1.0, 2.6, -10), V3(.2, 2.9, -15), V3(-1.6, 2.5, -19), V3(-2.9, 2.0, -21.75)]),
+  fuerte: () => new T.CubicBezierCurve3(V3(0, r, 0), V3(.6, 1.0, -7), V3(1.8, 1.9, -15), V3(2.8, 2.1, -21.75)),
+  palocorto: () => new T.CubicBezierCurve3(V3(0, r, 0), V3(-.6, 3.5, -7), V3(-1.6, 3.7, -13), V3(-2.6, 1.7, -21.75)),
+  centro: () => new T.CubicBezierCurve3(V3(0, r, BZ), V3(0, 1.0, -13), V3(0, 1.2, -18), V3(0, 1.2, -21.75)),
   trivela: () => new T.CatmullRomCurve3([V3(0, r, 0), V3(-1.2, 1.6, -4.5), V3(-1.6, 2.65, -9.2), V3(-.6, 2.9, -13), V3(1.2, 2.3, -17.5), V3(2.6, 1.3, -21.75)]),
 }[TR](), PN = 160, pp = path.getSpacedPoints(PN);
 const tg = new T.BufferGeometry(); tg.setAttribute('position', new T.BufferAttribute(new Float32Array((PN + 1) * 6), 3)); { const ix = []; for (let i = 0; i < PN; i++) ix.push(i * 2, i * 2 + 1, i * 2 + 2, i * 2 + 1, i * 2 + 3, i * 2 + 2); tg.setIndex(ix); }
 const trail = new T.Mesh(tg, new T.MeshBasicMaterial({ color: '#ffd23c', side: T.DoubleSide, transparent: true, opacity: .92 })); trail.frustumCulled = false; S.add(trail);
 const guia = new T.Group(); S.add(guia); { // trayectoria falsa, a puntos: lo que esperan o lo que no hay que hacer
-  const g = TR === 'rasa' ? new T.CubicBezierCurve3(V3(0, r, 0), V3(-.4, 4.6, -6), V3(-.2, 4.8, -13), V3(1.8, 1.9, -20)) : TR === 'cruzado' ? new T.CubicBezierCurve3(V3(0, r, 0), V3(-.5, 3.0, -8), V3(-1, 4.2, -15), V3(-1.5, 3.8, -21)) : TR === 'escuadra' ? new T.LineCurve3(V3(0, r, BZ), V3(-1.5, .7, -19.2)) : TR === 'trivela' ? new T.LineCurve3(V3(0, r, 0), V3(0, 1.5, -9)) : new T.LineCurve3(V3(0, r, BZ), V3(.1, .75, -11.4));
-  const n = TR === 'rasa' ? 34 : TR === 'cruzado' ? 24 : 12; for (let i = 1; i <= n; i++) { const m = new T.Mesh(new T.SphereGeometry(.11, 12, 10), new T.MeshBasicMaterial({ color: TR === 'rasa' ? '#ffd23c' : '#ff5a4a' })); m.position.copy(g.getPointAt(i / n)); guia.add(m); } }
+  const g = TR === 'rasa' ? new T.CubicBezierCurve3(V3(0, r, 0), V3(-.4, 4.6, -6), V3(-.2, 4.8, -13), V3(1.8, 1.9, -20)) : TR === 'cruzado' ? new T.CubicBezierCurve3(V3(0, r, 0), V3(-.5, 3.0, -8), V3(-1, 4.2, -15), V3(-1.5, 3.8, -21)) : TR === 'escuadra' ? new T.LineCurve3(V3(0, r, BZ), V3(-1.5, .7, -19.2)) : TR === 'trivela' || TR === 'palocorto' ? new T.LineCurve3(V3(0, r, 0), V3(0, 1.5, -9)) : TR === 'rosca' ? new T.LineCurve3(V3(0, r, 0), V3(0, 1.3, -18.9)) : TR === 'fuerte' ? new T.CubicBezierCurve3(V3(0, r, 0), V3(.3, 3.0, -8), V3(.8, 4.4, -15), V3(1.2, 4.0, -21)) : TR === 'centro' ? new T.LineCurve3(V3(0, r, BZ), V3(-2.6, .5, -19.4)) : new T.LineCurve3(V3(0, r, BZ), V3(.1, .75, -11.4));
+  const n = TR === 'rasa' ? 34 : TR === 'cruzado' || TR === 'fuerte' ? 24 : 12; for (let i = 1; i <= n; i++) { const m = new T.Mesh(new T.SphereGeometry(.11, 12, 10), new T.MeshBasicMaterial({ color: TR === 'rasa' ? '#ffd23c' : '#ff5a4a' })); m.position.copy(g.getPointAt(i / n)); guia.add(m); } }
 const air = new T.Group(); ball.parent.add(air); for (let i = 0; i < 3; i++) { const a = new T.Group(), m = new T.MeshBasicMaterial({ color: '#bfe6ff', transparent: true, opacity: .9 }); const c = new T.Mesh(new T.CylinderGeometry(.022, .022, .42, 10), m), h = new T.Mesh(new T.ConeGeometry(.07, .15, 16), m); c.rotation.z = h.rotation.z = Math.PI / 2; h.position.x = -.27; a.add(c, h); a.position.set(0, (i - 1) * .2, 0); air.add(a); }
 const cam = new T.PerspectiveCamera(42, W / H, .05, 90);
 function setTrail(u, w = .045) { const n = Math.max(1, Math.round(u * PN)), a = tg.attributes.position, up = V3(0, 1, 0); for (let i = 0; i <= PN; i++) { const k = Math.min(i, n), p = pp[k], tn = pp[Math.min(PN, k + 1)].clone().sub(pp[Math.max(0, k - 1)]).normalize(), sd = cam.position.clone().sub(p).cross(tn).normalize().multiplyScalar(w * (.25 + .75 * k / n)); a.setXYZ(i * 2, p.x + sd.x, p.y + sd.y, p.z + sd.z); a.setXYZ(i * 2 + 1, p.x - sd.x, p.y - sd.y, p.z - sd.z); } a.needsUpdate = true; tg.setDrawRange(0, n * 6); trail.visible = u > .01; if (window.CUT) tg.setDrawRange(Math.max(0, n - window.CUT) * 6, Math.min(n, window.CUT) * 6); }
@@ -123,7 +127,7 @@ const G = TR === 'panenka' ? 4 : 5, TC = TR === 'panenka' ? 1.45 : 1.12; // esce
 function pose(t) {
   let i = SH.length - 1; while (i && t < SH[i].t) i--; const D = SH[i].d, own = t - SH[i].t, k = Math.min(1, own / D), L = t - SH[Math.min(i, G)].t;
   face.visible = dot.visible = air.visible = boot.visible = stay.visible = guia.visible = false; rods.forEach(x => x.visible = false); setNet(0); let u = 0, spin = 0, show = 0, look = V3(0, 1, -12); cam.fov = 42; window.CUT = 0;
-  const falta = TR === 'sinrosca' || TR === 'rasa' || TR === 'trivela', O = V3(0, 0, BZ), at0 = (x, y, z) => V3(x, y, z).add(O), wv = Math.sin(L * 9);
+  const falta = TR === 'sinrosca' || TR === 'rasa' || TR === 'trivela' || TR === 'palocorto', O = V3(0, 0, BZ), at0 = (x, y, z) => V3(x, y, z).add(O), wv = Math.sin(L * 9);
   gk.position.set(0, .12, -19.2); gk.rotation.set(0, 0, 0); wall.forEach(p => { p.visible = falta; p.position.y = .12; });
   const tirarse = (a, d) => { gk.position.x = d * 1.55 * a; gk.position.y = .12 + .25 * Math.sin(Math.PI * Math.min(1, a)); gk.rotation.z = -d * 1.25 * a; };
   const saltar = (a, b, h = .85) => wall.forEach((p, j) => p.position.y = .12 + h * Math.sin(Math.PI * sm(a + j * .02, b + j * .02, L)));
@@ -207,6 +211,14 @@ function pose(t) {
     if (i === 4) { seguir(.2, .74); spin = -u * 20; }
     if (i >= 5) { gol(.3); spin = -u * 20; tirarse(sm(.6, 1.2, L) * .8, 1); gk.position.x -= .9; }
   }
+  const GEN = { rosca: ['interior', .1, -1, 1.2, 20], fuerte: ['empeine', .1, 1, .6, 6], palocorto: ['empeine', .05, -1, 1.1, -8], centro: ['empeine', .08, -1, 0, 6] }[TR];
+  if (GEN) { const [tipo, vel, dir, late, sp] = GEN, pen = TR === 'centro';
+    if (i === 0) { u = corto(pen ? .5 : .55, 1.5); show = u; spin = u * sp; cam.position.set(-.5 + k * .3, pen ? 2.0 : 2.3, BZ + 5.2 - k * .5); look = V3(BU.x * .4, 1.4, -14); cam.fov = 38; }
+    if (i === 1) { cam.position.set(-4.4 + k * .4, 4.6, BZ + 6.4); look = V3(-.1, 1.5, BZ - 8); cam.fov = 46; guia.visible = true; guia.children.forEach((m, j) => m.visible = j < (L - .2) * (guia.children.length + 1)); if (pen) tirarse(sm(.8, 1.5, L) * .9, -1); }
+    if (i === 2) punto();
+    if (i === 3) { golpe(tipo, 1.0, vel); spin = Math.max(0, L - 1.0) * sp; }
+    if (i === 4) { seguir(.2, .72); spin = u * sp * 3; if (pen) tirarse(sm(0, .6, L), -1); }
+    if (i >= 5) { gol(pen ? .45 : .35, 1.12); spin = u * sp * 3; if (pen) tirarse(1, -1); else if (TR !== 'fuerte') tirarse(sm(.55, 1.15, L) * .8, dir); } }
   if (i > G || i === G && L > TC + .4) show = 0;
   const b = at(u); ball.position.copy(b); if (i >= G && L > TC) { const f = L - TC; ball.position.y = Math.max(r, b.y - 3.6 * f * f); ball.position.z += .0; ball.position.z += .0 * f; face.visible = f > .3; face.scale.setScalar(sm(.3, .5, f) || .001); face.rotation.x = -.2; look.lerp(ball.position.clone().add(V3(0, .02, 0)), sm(.05, .6, f)); cam.position.lerp(ball.position.clone().add(V3(.35, .5, -1.75)), sm(.1, .85, f)); const tc = cam.position.clone().sub(ball.position); ball.rotation.set(0, Math.atan2(tc.x, tc.z), 0); } else ball.rotation.set(0, 0, 0);
   if (face.visible) skin.quaternion.setFromUnitVectors(hex[4], V3(0, .1, 1).normalize()); else skin.rotation.set(.35 - spin * .12, spin + .5, .15); cam.updateProjectionMatrix(); cam.lookAt(look); setTrail(show);
