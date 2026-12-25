@@ -36,9 +36,14 @@ lanzar la cuenta de curiosidades generales de Alberto (aprovechando el empujón 
 - El gancho nuevo baja el abandono en 3 s (27-34 % frente a 35-52 % antes).
 - "Te enseña" (útil, se guarda) es el primer formato que rompe el grupo de prueba: darle más peso.
 
+- **Los trucos en 3D (futbolín) son el formato ganador en Instagram**: falta en curva (22 dic) 2.302 visitas y 32 guardados; Panenka (24 dic) 1.617 visitas. Los "Te enseña" en 2D bajaron a ~110-145.
+- TikTok sigue flojo con cualquier formato (40-250 visitas).
+
 ## Registro semanal (se rellena cada domingo con los datos de Metricool)
 | Semana | Formato ganador | Abandono 3 s | % visto | Compartidos+guardados /100 | Notas |
 |---|---|---|---|---|---|
 | 14-20 dic | — (base) | 35-52 % | ~25-30 % | ~0,5 | temas flojos |
 | 20 dic (IG) | **F5 Te enseña: penaltis** (con gancho) | 34,2 % | 60 % (16,9 de 28 s) | 0,4 (6 guardados) | 1.421 visitas, 46 likes: primer vídeo que rompe el grupo de prueba |
+| 22 dic (IG) | **3D: falta en curva** (18:00) | 30,2 % | — | 1,4 (32 guardados) | 2.302 visitas, 62 likes |
+| 24 dic (IG) | **3D: Panenka** (18:00) | 30,7 % | — | — | 1.617 visitas |
 | 20 dic (IG) | F1-ish: el penalti lo inventó un portero (con gancho) | 27,3 % | 51 % | 0 | buena retención pero 163 visitas |

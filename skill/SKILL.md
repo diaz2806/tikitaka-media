@@ -242,3 +242,7 @@ Metricool gratis solo publica 20 al mes (cuenta una por red), así que **ya no s
   - Instagram: `metadata.instagram = {type:'reel', shouldShareToFeed:true, isAiGenerated:true}`.
   - TikTok: `metadata.tiktok = {title, isAiGenerated:true}` y el vídeo `-tt` con su propio gancho.
 - El primer comentario es de pago en Buffer: la pregunta o la llamada a etiquetar va **dentro del texto**, antes de los hashtags.
+
+## Tanda 27 dic - 1 ene (25-12-2026)
+- 18:00 = truco en 3D (motor `skill/futbolin3d`, trucos nuevos: escuadra, colocado, cruzado, trivela). 14:00 y 19:30 = historias 2D con nombre propio.
+- Buffer: 4 por canal programados y el resto en **borrador con su hora**. Para rellenar la cola: pasar los borradores a programados (`edit_post` con `mode: customScheduled`, misma `dueAt`, `saveToDraft: false`) cuando haya hueco (máx. 10 por canal). Todo está en `tandas/2026-12-25-semana/posts.json`.
