@@ -246,3 +246,8 @@ Metricool gratis solo publica 20 al mes (cuenta una por red), así que **ya no s
 ## Tanda 27 dic - 1 ene (25-12-2026)
 - 18:00 = truco en 3D (motor `skill/futbolin3d`, trucos nuevos: escuadra, colocado, cruzado, trivela). 14:00 y 19:30 = historias 2D con nombre propio.
 - Buffer: 4 por canal programados y el resto en **borrador con su hora**. Para rellenar la cola: pasar los borradores a programados (`edit_post` con `mode: customScheduled`, misma `dueAt`, `saveToDraft: false`) cuando haya hueco (máx. 10 por canal). Todo está en `tandas/2026-12-25-semana/posts.json`.
+
+## Tanda 2–5 ene 2027
+- 18:00 = truco 3D nuevo cada día (rosca, fuerte, palocorto, centro en `futbolin3d/trucos.js`). 14:00 y 19:30 = historias 2D con nombre propio (Iniesta 116', Alisson, Messi 91, Tom King 96 m, Baggio 94, City 1938, Cristiano 5 Mundiales, Yashin).
+- Todo subido a Buffer como BORRADOR con su dueAt; la tarea diaria "Rellenar cola de Buffer Tikitaka" (19:56) los va programando hasta 10 por canal.
+- Datos contrastados con 2+ fuentes (FIFA/RFEF/UEFA, Guinness, Sky, ESPN, FC Barcelona, Wikipedia).
