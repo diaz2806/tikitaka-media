@@ -10,7 +10,8 @@ out = sys.argv[1] if len(sys.argv) > 1 else sys.exit(__doc__)
 test = out == 'prueba'
 truco = sys.argv[2] if len(sys.argv) > 2 else ''  # p. ej. olimpico: usa olimpico.js y audio_olimpico.py
 pagina = f'e={truco or "escena"}'; audio = [f'audio{"_" + truco if truco else ""}.py']
-if truco and not os.path.exists(truco + '.js'): pagina, audio = f'e=trucos&t={truco}', ['audio_trucos.py', truco]  # los de trucos.json
+if truco.startswith('h_'): pagina, audio = f'e=historia&s={truco[2:]}', ['audio_historia.py', truco[2:]]  # historias.json
+elif truco and not os.path.exists(truco + '.js'): pagina, audio = f'e=trucos&t={truco}', ['audio_trucos.py', truco]  # los de trucos.json
 class Q(http.server.SimpleHTTPRequestHandler):
     def log_message(self, *a): pass
 srv = http.server.ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(Q, directory=os.path.dirname(os.path.abspath(__file__))))

@@ -13,3 +13,6 @@ Tikitaka con cara. Primer vídeo: `videos/2026-12-22-1800-te-ensena-faltas-3d.mp
   Para añadir uno: sus frases en `trucos.json` y, en `trucos.js`, su trayectoria, su punto de golpeo y su bloque en `pose`.
 
 Es un experimento: compáralo con los "Te enseña" normales (abandono en 3 s, % visto, guardados) antes de hacerlo plantilla.
+
+- **Historias** (sin truco, para las 18:00 y 19:30): `historia.js` + `historias.json`. `python3 voz_historia.py estambul`,
+  `python3 render.py prueba h_estambul`, `python3 render.py video.mp4 h_estambul`. Planos y campos: ver `skill/SKILL.md` (tanda 6–9 ene).

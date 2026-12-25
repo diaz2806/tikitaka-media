@@ -1,0 +1,781 @@
+{
+ "estambul": {
+  "scenes": [
+   {
+    "shot": "marcador",
+    "voz": [
+     [
+      "¡Perdían tres a cero en el descanso...",
+      10,
+      30
+     ],
+     [
+      "y ganaron la Champions!",
+      12,
+      45
+     ]
+    ],
+    "txt": "¡PERDÍAN 3-0…|Y GANARON!"
+   },
+   {
+    "shot": "mesa",
+    "voz": [
+     [
+      "Final de dos mil cinco: Milan contra Liverpool.",
+      0,
+      5
+     ]
+    ]
+   },
+   {
+    "shot": "gol",
+    "voz": [
+     [
+      "Al descanso, tres a cero para el Milan.",
+      2,
+      10
+     ]
+    ],
+    "to": [
+     -2.6,
+     1.6
+    ],
+    "txt": "3-0"
+   },
+   {
+    "shot": "golfrente",
+    "voz": [
+     [
+      "Pero el Liverpool marca tres goles...",
+      2,
+      10
+     ],
+     [
+      "¡en seis minutos!",
+      10,
+      40
+     ]
+    ],
+    "to": [
+     2.7,
+     0.6
+    ]
+   },
+   {
+    "shot": "parada",
+    "voz": [
+     [
+      "Penaltis: Dudek para el último...",
+      4,
+      15
+     ]
+    ],
+    "lado": -1
+   },
+   {
+    "shot": "copa",
+    "voz": [
+     [
+      "¡y el Liverpool es campeón de Europa!",
+      8,
+      30
+     ]
+    ]
+   },
+   {
+    "shot": "cara",
+    "voz": [
+     [
+      "¿Has visto una remontada así?",
+      4,
+      24
+     ]
+    ]
+   }
+  ]
+ },
+ "leicester": {
+  "scenes": [
+   {
+    "shot": "copa",
+    "voz": [
+     [
+      "¡Las apuestas lo pagaban cinco mil a uno...",
+      10,
+      30
+     ],
+     [
+      "y fue campeón!",
+      12,
+      45
+     ]
+    ],
+    "txt": "¡5.000 A 1…|Y CAMPEÓN!"
+   },
+   {
+    "shot": "mesa",
+    "voz": [
+     [
+      "Leicester, verano de dos mil quince.",
+      0,
+      5
+     ]
+    ]
+   },
+   {
+    "shot": "marcador",
+    "voz": [
+     [
+      "Un año antes iba último...",
+      2,
+      10
+     ],
+     [
+      "y se salvó de milagro.",
+      6,
+      25
+     ]
+    ],
+    "txt": "ÚLTIMO"
+   },
+   {
+    "shot": "golfrente",
+    "voz": [
+     [
+      "Nadie daba un duro por ellos...",
+      2,
+      10
+     ]
+    ],
+    "to": [
+     -2.5,
+     1.2
+    ]
+   },
+   {
+    "shot": "muro",
+    "voz": [
+     [
+      "pero ganaron partido tras partido...",
+      4,
+      15
+     ]
+    ]
+   },
+   {
+    "shot": "copa",
+    "voz": [
+     [
+      "¡y fueron campeones de la Premier!",
+      8,
+      30
+     ]
+    ]
+   },
+   {
+    "shot": "cara",
+    "voz": [
+     [
+      "¿Habrías apostado por ellos?",
+      4,
+      24
+     ]
+    ]
+   }
+  ]
+ },
+ "sukur": {
+  "scenes": [
+   {
+    "shot": "marcador",
+    "voz": [
+     [
+      "¡Un gol en un Mundial...",
+      10,
+      30
+     ],
+     [
+      "a los once segundos!",
+      12,
+      45
+     ]
+    ],
+    "txt": "¡GOL A LOS|11 SEGUNDOS!"
+   },
+   {
+    "shot": "mesa",
+    "voz": [
+     [
+      "Dos mil dos: Turquía contra Corea del Sur.",
+      0,
+      5
+     ]
+    ]
+   },
+   {
+    "shot": "golfrente",
+    "voz": [
+     [
+      "El partido acaba de empezar...",
+      2,
+      10
+     ],
+     [
+      "¡y Hakan Shukur marca!",
+      10,
+      40
+     ]
+    ],
+    "to": [
+     1.9,
+     0.8
+    ]
+   },
+   {
+    "shot": "gol",
+    "voz": [
+     [
+      "Once segundos: el gol más rápido de los Mundiales.",
+      4,
+      15
+     ]
+    ],
+    "to": [
+     1.9,
+     0.8
+    ],
+    "txt": "11''"
+   },
+   {
+    "shot": "muro",
+    "voz": [
+     [
+      "Y todavía nadie lo ha batido.",
+      4,
+      15
+     ]
+    ]
+   },
+   {
+    "shot": "marcador",
+    "voz": [
+     [
+      "Turquía ganó tres a dos...",
+      2,
+      10
+     ],
+     [
+      "¡y fue tercera del Mundial!",
+      8,
+      30
+     ]
+    ],
+    "txt": "3-2"
+   },
+   {
+    "shot": "cara",
+    "voz": [
+     [
+      "¿Cuánto tardas tú en marcar?",
+      4,
+      24
+     ]
+    ]
+   }
+  ]
+ },
+ "ronaldinho": {
+  "scenes": [
+   {
+    "shot": "muro",
+    "voz": [
+     [
+      "¡El Bernabéu se puso en pie...",
+      10,
+      30
+     ],
+     [
+      "para aplaudir a un jugador del Barça!",
+      12,
+      45
+     ]
+    ],
+    "txt": "¡EL BERNABÉU|LE APLAUDIÓ!"
+   },
+   {
+    "shot": "mesa",
+    "voz": [
+     [
+      "Dos mil cinco: Real Madrid contra Barça.",
+      0,
+      5
+     ]
+    ]
+   },
+   {
+    "shot": "golfrente",
+    "voz": [
+     [
+      "Ronaldinho se va de dos defensas...",
+      2,
+      10
+     ],
+     [
+      "¡y gol!",
+      12,
+      45
+     ]
+    ],
+    "to": [
+     -2.4,
+     0.7
+    ]
+   },
+   {
+    "shot": "gol",
+    "voz": [
+     [
+      "Marca otro, y el Barça gana cero a tres.",
+      4,
+      15
+     ]
+    ],
+    "to": [
+     2.6,
+     1.5
+    ],
+    "txt": "0-3"
+   },
+   {
+    "shot": "muro",
+    "voz": [
+     [
+      "Y la grada del Madrid...",
+      4,
+      15
+     ],
+     [
+      "¡le despide con una ovación!",
+      10,
+      35
+     ]
+    ]
+   },
+   {
+    "shot": "cara",
+    "voz": [
+     [
+      "¿Lo recuerdas?",
+      4,
+      20
+     ],
+     [
+      "¿Dónde lo viste tú?",
+      4,
+      26
+     ]
+    ]
+   }
+  ]
+ },
+ "alaves": {
+  "scenes": [
+   {
+    "shot": "marcador",
+    "voz": [
+     [
+      "¡Una final europea...",
+      10,
+      30
+     ],
+     [
+      "que acabó cinco a cuatro!",
+      12,
+      45
+     ]
+    ],
+    "txt": "¡UNA FINAL|5-4!"
+   },
+   {
+    "shot": "mesa",
+    "voz": [
+     [
+      "Dos mil uno: Liverpool contra Alavés.",
+      0,
+      5
+     ]
+    ]
+   },
+   {
+    "shot": "gol",
+    "voz": [
+     [
+      "El Alavés empata dos veces...",
+      2,
+      10
+     ],
+     [
+      "¡cuatro a cuatro!",
+      10,
+      40
+     ]
+    ],
+    "to": [
+     -2.5,
+     0.9
+    ],
+    "txt": "4-4"
+   },
+   {
+    "shot": "marcador",
+    "voz": [
+     [
+      "Prórroga con gol de oro...",
+      2,
+      10
+     ],
+     [
+      "y el Alavés, con nueve.",
+      6,
+      25
+     ]
+    ],
+    "txt": "GOL DE ORO"
+   },
+   {
+    "shot": "golfrente",
+    "voz": [
+     [
+      "Falta, centro...",
+      4,
+      15
+     ],
+     [
+      "¡y gol en propia puerta!",
+      10,
+      40
+     ]
+    ],
+    "to": [
+     1.6,
+     1.9
+    ],
+    "alto": 0.6
+   },
+   {
+    "shot": "copa",
+    "voz": [
+     [
+      "El Liverpool, campeón de la Copa de la UEFA.",
+      6,
+      25
+     ]
+    ]
+   },
+   {
+    "shot": "cara",
+    "voz": [
+     [
+      "¿Conocías esta final?",
+      4,
+      24
+     ]
+    ]
+   }
+  ]
+ },
+ "grecia": {
+  "scenes": [
+   {
+    "shot": "copa",
+    "voz": [
+     [
+      "¡Nadie daba un duro por Grecia...",
+      10,
+      30
+     ],
+     [
+      "y ganó la Eurocopa!",
+      12,
+      45
+     ]
+    ],
+    "txt": "¡NADIE CREÍA|EN GRECIA!"
+   },
+   {
+    "shot": "mesa",
+    "voz": [
+     [
+      "Eurocopa dos mil cuatro, en Portugal.",
+      0,
+      5
+     ]
+    ]
+   },
+   {
+    "shot": "golfrente",
+    "voz": [
+     [
+      "En el debut, gana a la anfitriona, Portugal.",
+      2,
+      10
+     ]
+    ],
+    "to": [
+     2.5,
+     0.7
+    ]
+   },
+   {
+    "shot": "parada",
+    "voz": [
+     [
+      "Y llega a la final...",
+      2,
+      10
+     ],
+     [
+      "¡otra vez contra Portugal!",
+      8,
+      30
+     ]
+    ],
+    "lado": 1
+   },
+   {
+    "shot": "gol",
+    "voz": [
+     [
+      "Cabezazo de Charisteas: uno a cero.",
+      4,
+      15
+     ]
+    ],
+    "to": [
+     -1.8,
+     2.0
+    ],
+    "alto": 1.2,
+    "txt": "1-0"
+   },
+   {
+    "shot": "copa",
+    "voz": [
+     [
+      "¡Grecia, campeona de Europa!",
+      10,
+      35
+     ]
+    ]
+   },
+   {
+    "shot": "cara",
+    "voz": [
+     [
+      "¿La mayor sorpresa de la historia?",
+      4,
+      24
+     ]
+    ]
+   }
+  ]
+ },
+ "maracanazo": {
+  "scenes": [
+   {
+    "shot": "muro",
+    "voz": [
+     [
+      "¡Casi doscientas mil personas...",
+      10,
+      30
+     ],
+     [
+      "en completo silencio!",
+      12,
+      45
+     ]
+    ],
+    "quieto": true,
+    "txt": "¡UN ESTADIO|EN SILENCIO!"
+   },
+   {
+    "shot": "mesa",
+    "voz": [
+     [
+      "Mundial de mil novecientos cincuenta, en el Maracaná.",
+      0,
+      5
+     ]
+    ]
+   },
+   {
+    "shot": "marcador",
+    "voz": [
+     [
+      "A Brasil le valía el empate para ser campeón.",
+      2,
+      10
+     ]
+    ],
+    "txt": "EMPATE|= CAMPEÓN"
+   },
+   {
+    "shot": "gol",
+    "voz": [
+     [
+      "Brasil marca primero...",
+      2,
+      10
+     ],
+     [
+      "pero Uruguay empata.",
+      6,
+      25
+     ]
+    ],
+    "to": [
+     -2.6,
+     0.7
+    ],
+    "txt": "1-1"
+   },
+   {
+    "shot": "golfrente",
+    "voz": [
+     [
+      "Minuto setenta y nueve...",
+      4,
+      15
+     ],
+     [
+      "¡gol de Ghiggia!",
+      10,
+      40
+     ]
+    ],
+    "to": [
+     3.0,
+     0.5
+    ]
+   },
+   {
+    "shot": "copa",
+    "voz": [
+     [
+      "Uruguay, campeona del mundo.",
+      8,
+      30
+     ]
+    ]
+   },
+   {
+    "shot": "cara",
+    "voz": [
+     [
+      "¿Conocías el Maracanazo?",
+      4,
+      24
+     ]
+    ]
+   }
+  ]
+ },
+ "zidane": {
+  "scenes": [
+   {
+    "shot": "tarjeta",
+    "voz": [
+     [
+      "¡Le expulsaron...",
+      10,
+      30
+     ],
+     [
+      "en el último partido de su carrera!",
+      12,
+      45
+     ]
+    ],
+    "txt": "¡ROJA EN SU|ÚLTIMO PARTIDO!"
+   },
+   {
+    "shot": "mesa",
+    "voz": [
+     [
+      "Final del Mundial dos mil seis: Francia contra Italia.",
+      0,
+      5
+     ]
+    ]
+   },
+   {
+    "shot": "golfrente",
+    "voz": [
+     [
+      "Zidane abre el marcador...",
+      2,
+      10
+     ],
+     [
+      "¡a lo Panenka!",
+      8,
+      30
+     ]
+    ],
+    "to": [
+     0.2,
+     1.9
+    ],
+    "alto": 1.6
+   },
+   {
+    "shot": "tarjeta",
+    "voz": [
+     [
+      "Minuto ciento diez: cabezazo a Materazzi.",
+      4,
+      15
+     ],
+     [
+      "¡Roja!",
+      10,
+      40
+     ]
+    ],
+    "txt": "110'"
+   },
+   {
+    "shot": "parada",
+    "voz": [
+     [
+      "Italia gana en los penaltis...",
+      2,
+      10
+     ]
+    ],
+    "lado": 1
+   },
+   {
+    "shot": "oro",
+    "voz": [
+     [
+      "y aun así, Zidane fue elegido mejor jugador del Mundial.",
+      6,
+      25
+     ]
+    ]
+   },
+   {
+    "shot": "cara",
+    "voz": [
+     [
+      "¿Qué habrías hecho tú?",
+      4,
+      24
+     ]
+    ]
+   }
+  ]
+ }
+}

@@ -251,3 +251,12 @@ Metricool gratis solo publica 20 al mes (cuenta una por red), así que **ya no s
 - 18:00 = truco 3D nuevo cada día (rosca, fuerte, palocorto, centro en `futbolin3d/trucos.js`). 14:00 y 19:30 = historias 2D con nombre propio (Iniesta 116', Alisson, Messi 91, Tom King 96 m, Baggio 94, City 1938, Cristiano 5 Mundiales, Yashin).
 - Todo subido a Buffer como BORRADOR con su dueAt; la tarea diaria "Rellenar cola de Buffer Tikitaka" (19:56) los va programando hasta 10 por canal.
 - Datos contrastados con 2+ fuentes (FIFA/RFEF/UEFA, Guinness, Sky, ESPN, FC Barcelona, Wikipedia).
+
+## Tanda 6–9 ene 2027 (25-12-2026) — todo en 3D por el listón de calidad
+- 14:00 = truco 3D nuevo (CLAUDE.md: el formato ganador va a las 14:00): `paradinha`, `bote`, `zurdo` (la rosca en espejo: `MIR` voltea la imagen, no los subtítulos) y `mediavolea`, en `futbolin3d/trucos.js`/`trucos.json`.
+- 18:00 y 19:30 = **historias en el futbolín 3D** (nuevo, sustituye a las historias 2D, que no pasan el listón: fondo plano, más de 5 palabras en pantalla y más de 20 s).
+  - Motor: `futbolin3d/historia.js` + `historias.json` (una entrada por historia, una escena por plano). Planos: `mesa`, `marcador`, `muro` (`quieto`), `gol`/`golfrente` (`to:[x,y]`, `alto`), `parada` (`lado`), `copa`, `oro`, `tarjeta`, `cara` (siempre la última, con la pregunta).
+  - `txt` = rótulo grande (≤5 palabras, `|` parte la línea); en las escenas con rótulo no salen subtítulos, para no pasar de 5 palabras en pantalla. La escena 0 lleva siempre rótulo (se entiende sin sonido).
+  - `python3 voz_historia.py CLAVE`, `python3 render.py prueba h_CLAVE` (hoja) y `python3 render.py video.mp4 h_CLAVE`. Apunta a 15–20 s (unas 12–14 s de voz en 6–7 escenas).
+- Las historias 2D de esta tanda se renderizaron primero y se rehicieron en 3D; `tandas/2027-01-06-semana/build.py` queda solo como guion.
+- edge-tts en la nube: si falla con "certificate verify failed", añade `/root/.ccr/ca-bundle.crt` al `cacert.pem` de certifi (lo usa edge-tts).
