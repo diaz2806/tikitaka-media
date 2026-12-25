@@ -1,0 +1,211 @@
+{
+ "music": "a",
+ "music_vol": 0.2,
+ "scenes": [
+  {
+   "hook": "¡Un portero con 131 goles!",
+   "pose": "shock",
+   "bg": "orange",
+   "min_dur": 2.4,
+   "voice": [
+    {
+     "t": "¡Un portero...",
+     "rate": 8,
+     "pitch": 30
+    },
+    {
+     "t": "con más de ciento treinta goles!",
+     "rate": 12,
+     "pitch": 45,
+     "fx": "boing"
+    }
+   ],
+   "sub_y": 1150,
+   "elements": []
+  },
+  {
+   "bg": "blue",
+   "voice": [
+    {
+     "t": "Rogério Ceni, portero del São Paulo.",
+     "rate": 0,
+     "pitch": 5
+    }
+   ],
+   "elements": [
+    {
+     "type": "title",
+     "text": "ROGÉRIO CENI",
+     "size": 110,
+     "color": "yellow",
+     "y": 230,
+     "t": 0
+    },
+    {
+     "type": "mascot",
+     "pose": "point",
+     "x": 860,
+     "y": 1880,
+     "h": 420,
+     "t": 0.4
+    }
+   ],
+   "min_dur": 2.6
+  },
+  {
+   "bg": "purple",
+   "voice": [
+    {
+     "t": "Tiraba las faltas...",
+     "rate": 2,
+     "pitch": 10
+    },
+    {
+     "t": "¡y los penaltis de su equipo!",
+     "rate": 8,
+     "pitch": 30,
+     "fx": "pop"
+    }
+   ],
+   "elements": [
+    {
+     "type": "pill",
+     "text": "FALTAS Y PENALTIS",
+     "y": 620,
+     "t": 0.4,
+     "bg": "red",
+     "size": 54
+    },
+    {
+     "type": "mascot",
+     "pose": "wave",
+     "x": 540,
+     "y": 1880,
+     "h": 560,
+     "t": 0.3
+    }
+   ],
+   "min_dur": 2.6
+  },
+  {
+   "bg": "orange",
+   "voice": [
+    {
+     "t": "Ciento treinta y un goles, según su club.",
+     "rate": 2,
+     "pitch": 10
+    },
+    {
+     "t": "¡Más que muchos delanteros!",
+     "rate": 10,
+     "pitch": 35,
+     "fx": "boing"
+    }
+   ],
+   "elements": [
+    {
+     "type": "badge",
+     "text": "131",
+     "y": 640,
+     "t": 0.3,
+     "size": 230
+    },
+    {
+     "type": "pill",
+     "text": "GOLES",
+     "y": 1000,
+     "t": 0.8,
+     "bg": "red",
+     "size": 60
+    }
+   ],
+   "min_dur": 3.0
+  },
+  {
+   "bg": "red",
+   "voice": [
+    {
+     "t": "En dos mil cinco marcó veintiuno...",
+     "rate": 2,
+     "pitch": 10
+    },
+    {
+     "t": "¡y fue el máximo goleador de su equipo!",
+     "rate": 8,
+     "pitch": 30,
+     "fx": "whistle"
+    }
+   ],
+   "elements": [
+    {
+     "type": "badge",
+     "text": "21",
+     "y": 620,
+     "t": 0.3,
+     "size": 200
+    },
+    {
+     "type": "pill",
+     "text": "MÁXIMO GOLEADOR",
+     "y": 1000,
+     "t": 1.2,
+     "bg": "red",
+     "size": 54
+    },
+    {
+     "type": "mascot",
+     "pose": "shock",
+     "x": 860,
+     "y": 1880,
+     "h": 400,
+     "t": 0.4
+    }
+   ],
+   "min_dur": 3.0
+  },
+  {
+   "bg": "green",
+   "voice": [
+    {
+     "t": "¿Tu portero tira las faltas?",
+     "rate": 6,
+     "pitch": 28
+    },
+    {
+     "t": "¡Soy Tikitaka! Síguenos para más.",
+     "rate": 8,
+     "pitch": 25,
+     "fx": "pop"
+    }
+   ],
+   "elements": [
+    {
+     "type": "title",
+     "text": "¡SÍGUENOS!",
+     "size": 150,
+     "color": "yellow",
+     "y": 300,
+     "t": 0
+    },
+    {
+     "type": "pill",
+     "text": "PARA MÁS HISTORIAS",
+     "y": 560,
+     "t": 0.4,
+     "bg": "red",
+     "size": 52
+    },
+    {
+     "type": "mascot",
+     "pose": "run",
+     "x": 540,
+     "y": 1800,
+     "h": 600,
+     "t": 0,
+     "enter": "run"
+    }
+   ],
+   "min_dur": 2.8
+  }
+ ]
+}

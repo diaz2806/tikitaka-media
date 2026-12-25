@@ -1,0 +1,222 @@
+{
+ "music": "a",
+ "music_vol": 0.2,
+ "scenes": [
+  {
+   "hook": "¡Perdieron 149-0 a propósito!",
+   "pose": "shock",
+   "bg": "red",
+   "min_dur": 2.4,
+   "voice": [
+    {
+     "t": "¡Perdieron ciento cuarenta y nueve a cero...",
+     "rate": 10,
+     "pitch": 30
+    },
+    {
+     "t": "a propósito!",
+     "rate": 12,
+     "pitch": 45,
+     "fx": "boing"
+    }
+   ],
+   "sub_y": 1150
+  },
+  {
+   "bg": "blue",
+   "voice": [
+    {
+     "t": "Madagascar, dos mil dos.",
+     "rate": 0,
+     "pitch": 5
+    },
+    {
+     "t": "El Emyrne se queda sin título tras un penalti polémico.",
+     "rate": 0,
+     "pitch": 0
+    }
+   ],
+   "elements": [
+    {
+     "type": "title",
+     "text": "MADAGASCAR",
+     "size": 120,
+     "color": "yellow",
+     "y": 230,
+     "t": 0
+    },
+    {
+     "type": "badge",
+     "text": "2002",
+     "y": 700,
+     "t": 0.3,
+     "size": 170
+    },
+    {
+     "type": "mascot",
+     "pose": "think",
+     "x": 860,
+     "y": 1880,
+     "h": 420,
+     "t": 0.4
+    }
+   ],
+   "min_dur": 3.0
+  },
+  {
+   "bg": "purple",
+   "voice": [
+    {
+     "t": "En el siguiente partido decidieron protestar...",
+     "rate": 2,
+     "pitch": 10
+    },
+    {
+     "t": "¡a lo grande!",
+     "rate": 10,
+     "pitch": 35,
+     "fx": "pop"
+    }
+   ],
+   "elements": [
+    {
+     "type": "title",
+     "text": "¿PROTESTA?",
+     "size": 150,
+     "color": "white",
+     "y": 230,
+     "t": 0
+    },
+    {
+     "type": "mascot",
+     "pose": "shock",
+     "x": 540,
+     "y": 1880,
+     "h": 560,
+     "t": 0.3
+    }
+   ],
+   "min_dur": 2.6
+  },
+  {
+   "bg": "orange",
+   "voice": [
+    {
+     "t": "¡Metiéndose goles en propia puerta!",
+     "rate": 10,
+     "pitch": 35,
+     "fx": "boing"
+    },
+    {
+     "t": "Uno tras otro, en cada saque de centro.",
+     "rate": 0,
+     "pitch": 0
+    }
+   ],
+   "elements": [
+    {
+     "type": "badge",
+     "text": "149",
+     "y": 640,
+     "t": 0.3,
+     "size": 230
+    },
+    {
+     "type": "pill",
+     "text": "AUTOGOLES",
+     "y": 1000,
+     "t": 0.8,
+     "bg": "red",
+     "size": 60
+    }
+   ],
+   "min_dur": 3.0
+  },
+  {
+   "bg": "red",
+   "voice": [
+    {
+     "t": "El rival, mirando sin saber qué hacer.",
+     "rate": 2,
+     "pitch": 10
+    },
+    {
+     "t": "Y al entrenador le cayeron tres años de sanción.",
+     "rate": 6,
+     "pitch": 25,
+     "fx": "whistle"
+    }
+   ],
+   "elements": [
+    {
+     "type": "badge",
+     "text": "3 AÑOS",
+     "y": 640,
+     "t": 0.6,
+     "size": 170
+    },
+    {
+     "type": "pill",
+     "text": "DE SANCIÓN",
+     "y": 1000,
+     "t": 1.4,
+     "bg": "red",
+     "size": 56
+    },
+    {
+     "type": "mascot",
+     "pose": "think",
+     "x": 860,
+     "y": 1880,
+     "h": 400,
+     "t": 0.4
+    }
+   ],
+   "min_dur": 3.0
+  },
+  {
+   "bg": "green",
+   "voice": [
+    {
+     "t": "¿Qué te parece la protesta?",
+     "rate": 6,
+     "pitch": 28
+    },
+    {
+     "t": "¡Soy Tikitaka! Síguenos para más.",
+     "rate": 8,
+     "pitch": 25,
+     "fx": "pop"
+    }
+   ],
+   "elements": [
+    {
+     "type": "title",
+     "text": "¡SÍGUENOS!",
+     "size": 150,
+     "color": "yellow",
+     "y": 300,
+     "t": 0
+    },
+    {
+     "type": "pill",
+     "text": "PARA MÁS HISTORIAS",
+     "y": 560,
+     "t": 0.4,
+     "bg": "red",
+     "size": 52
+    },
+    {
+     "type": "mascot",
+     "pose": "run",
+     "x": 540,
+     "y": 1800,
+     "h": 600,
+     "t": 0,
+     "enter": "run"
+    }
+   ],
+   "min_dur": 2.8
+  }
+ ]
+}

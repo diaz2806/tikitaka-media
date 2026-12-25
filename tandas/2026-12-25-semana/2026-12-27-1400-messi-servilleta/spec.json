@@ -1,0 +1,235 @@
+{
+ "music": "a",
+ "music_vol": 0.2,
+ "scenes": [
+  {
+   "hook": "¡Messi fichó en una servilleta!",
+   "pose": "shock",
+   "bg": "red",
+   "min_dur": 2.4,
+   "voice": [
+    {
+     "t": "¡El primer contrato de Messi...",
+     "rate": 10,
+     "pitch": 30
+    },
+    {
+     "t": "se escribió en una servilleta!",
+     "rate": 12,
+     "pitch": 45,
+     "fx": "boing"
+    }
+   ],
+   "sub_y": 1150,
+   "image": "servilleta.png",
+   "image_h": 380,
+   "image_y": 860
+  },
+  {
+   "bg": "blue",
+   "voice": [
+    {
+     "t": "Año dos mil. Messi tenía trece años...",
+     "rate": 0,
+     "pitch": 5
+    },
+    {
+     "t": "y el Barça no se decidía.",
+     "rate": 0,
+     "pitch": 0
+    }
+   ],
+   "elements": [
+    {
+     "type": "title",
+     "text": "AÑO 2000",
+     "size": 120,
+     "color": "yellow",
+     "y": 230,
+     "t": 0
+    },
+    {
+     "type": "badge",
+     "text": "13 AÑOS",
+     "y": 700,
+     "t": 0.3,
+     "size": 170
+    },
+    {
+     "type": "mascot",
+     "pose": "think",
+     "x": 860,
+     "y": 1880,
+     "h": 420,
+     "t": 0.4
+    }
+   ],
+   "min_dur": 2.6
+  },
+  {
+   "bg": "purple",
+   "voice": [
+    {
+     "t": "Su familia avisó: o firmaban...",
+     "rate": 2,
+     "pitch": 10
+    },
+    {
+     "t": "o se iban a otro club.",
+     "rate": 8,
+     "pitch": 25,
+     "fx": "pop"
+    }
+   ],
+   "elements": [
+    {
+     "type": "title",
+     "text": "ULTIMÁTUM",
+     "size": 140,
+     "color": "white",
+     "y": 230,
+     "t": 0
+    },
+    {
+     "type": "pill",
+     "text": "¿FIRMAN O NO?",
+     "y": 620,
+     "t": 0.6,
+     "bg": "red",
+     "size": 54
+    },
+    {
+     "type": "mascot",
+     "pose": "shock",
+     "x": 540,
+     "y": 1880,
+     "h": 560,
+     "t": 0.3
+    }
+   ],
+   "min_dur": 2.6
+  },
+  {
+   "bg": "orange",
+   "voice": [
+    {
+     "t": "En una comida, Carles Rexach cogió lo que tenía a mano...",
+     "rate": 2,
+     "pitch": 10
+    },
+    {
+     "t": "¡una servilleta!",
+     "rate": 12,
+     "pitch": 40,
+     "fx": "boing"
+    }
+   ],
+   "elements": [
+    {
+     "type": "title",
+     "text": "¡SERVILLETA!",
+     "size": 120,
+     "color": "yellow",
+     "y": 230,
+     "t": 0
+    },
+    {
+     "type": "image",
+     "path": "servilleta.png",
+     "x": 540,
+     "y": 760,
+     "h": 520,
+     "t": 0.6,
+     "wobble": 4
+    }
+   ],
+   "min_dur": 3.0
+  },
+  {
+   "bg": "red",
+   "voice": [
+    {
+     "t": "Años después se subastó...",
+     "rate": 0,
+     "pitch": 5
+    },
+    {
+     "t": "¡por casi novecientos mil euros!",
+     "rate": 10,
+     "pitch": 35,
+     "fx": "whistle"
+    }
+   ],
+   "elements": [
+    {
+     "type": "badge",
+     "text": "890.000 €",
+     "y": 650,
+     "t": 0.5,
+     "size": 150
+    },
+    {
+     "type": "pill",
+     "text": "LA SERVILLETA MÁS CARA",
+     "y": 1000,
+     "t": 1.2,
+     "bg": "red",
+     "size": 46
+    },
+    {
+     "type": "mascot",
+     "pose": "shock",
+     "x": 860,
+     "y": 1880,
+     "h": 400,
+     "t": 0.4
+    }
+   ],
+   "min_dur": 2.6
+  },
+  {
+   "bg": "green",
+   "voice": [
+    {
+     "t": "¿La habrías firmado tú?",
+     "rate": 6,
+     "pitch": 28
+    },
+    {
+     "t": "¡Soy Tikitaka! Síguenos para más.",
+     "rate": 8,
+     "pitch": 25,
+     "fx": "pop"
+    }
+   ],
+   "elements": [
+    {
+     "type": "title",
+     "text": "¡SÍGUENOS!",
+     "size": 150,
+     "color": "yellow",
+     "y": 300,
+     "t": 0
+    },
+    {
+     "type": "pill",
+     "text": "PARA MÁS HISTORIAS",
+     "y": 560,
+     "t": 0.4,
+     "bg": "red",
+     "size": 52
+    },
+    {
+     "type": "mascot",
+     "pose": "run",
+     "x": 540,
+     "y": 1800,
+     "h": 600,
+     "t": 0,
+     "enter": "run"
+    }
+   ],
+   "min_dur": 2.8
+  }
+ ]
+}

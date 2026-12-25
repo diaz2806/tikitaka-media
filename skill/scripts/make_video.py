@@ -109,7 +109,9 @@ def badge(txt, size=170, c=(255,200,30)):
         d.ellipse((cc-r+10, cc-r+16, cc+r+10, cc+r+16), fill=(20,20,20))
         d.ellipse((cc-r, cc-r, cc+r, cc+r), fill=c, outline=(20,20,20), width=12)
         d.ellipse((cc-r+28, cc-r+28, cc+r-28, cc+r-28), outline=(255,235,140), width=8)
-        d.text((cc, cc+size*0.08), txt, font=font(size), fill=(255,255,255), anchor='mm', stroke_width=9, stroke_fill=(20,20,20))
+        fs = size
+        while fs > 40 and d.textlength(txt, font=font(fs)) > 2*r - 110: fs -= 4
+        d.text((cc, cc+fs*0.08), txt, font=font(fs), fill=(255,255,255), anchor='mm', stroke_width=9, stroke_fill=(20,20,20))
         return im
     return cached(('badge', txt, size, c), mk)
 
@@ -349,68 +351,6 @@ def draw_element(fr, e, t, base_dir):
     elif ty == 'head':
         draw_head(fr, e, t)
 
-# ---------------- zona segura ----------------
-# TikTok e Instagram tapan con sus botones y textos el 13 % de arriba, el 22 % de abajo y el 17 % de la derecha.
-# El margen de arriba cuenta con el zoom de cámara (4,5 %), que empuja los títulos hacia fuera.
-SAFE_TOP, SAFE_BOTTOM, SAFE_SUB_W = 285, 1498, 700
-FACE = 0.62        # la cara y las manos de Tikitaka ocupan el 62 % de arriba; las piernas sí pueden quedar tapadas
-
-def _half(e, base_dir):
-    """Mitad de la altura de un elemento, para saber dónde empieza y acaba."""
-    ty = e['type']
-    if ty == 'title': return text_block(e['text'], e.get('size', 130), col('yellow'), maxw=e.get('maxw', 1000)).height/2
-    if ty == 'badge': return e.get('size', 170)*1.25 + 20
-    if ty == 'pill': return e.get('size', 54)*0.8 + 10
-    if ty == 'pitch': return e.get('h', 820)/2
-    if ty in ('boot', 'head'): return 330*e.get('scale', 1)
-    if ty == 'image': return e['h']/2 if 'h' in e else load_img(os.path.join(base_dir, e['path']), e.get('cutout', False)).height/2
-    return 60
-
-def _y(e): return e.get('y', {'title': 230, 'badge': 640, 'pill': 560, 'image': 640, 'icons': 470, 'pitch': 830, 'boot': 800, 'head': 800, 'caption': 1100}.get(e['type'], 640))
-def _bottom(e, base_dir):
-    if e['type'] == 'icons': return _y(e) + ((e.get('count', 40)-1)//e.get('cols', 10))*150 + 75
-    return _y(e) + _half(e, base_dir)
-
-def safe_layout(scene, base_dir):
-    """Recoloca la escena para que nada importante quede bajo los botones de la app. "safe": false en la escena lo desactiva."""
-    if scene.get('safe') is False or 'cover' in scene or 'autocover' in scene: return scene
-    sc = json.loads(json.dumps(scene))
-    if 'hook' in sc:
-        img = sc.get('image')
-        if img: sc['size'] = min(sc.get('size', 140), 115); sc['image_h'] = min(sc.get('image_h', 420), 340)
-        half = text_block(sc['hook'].upper(), sc.get('size', 140), col('white'), maxw=1000).height/2
-        sc['text_y'] = max(sc.get('text_y', 360), SAFE_TOP + half)
-        low = sc['text_y'] + half
-        if img:
-            sc['image_y'] = low - 10 + sc['image_h']/2; low = sc['image_y'] + sc['image_h']/2
-        h = min(sc.get('mascot_h', 640), max(300, (SAFE_BOTTOM - low - 150)/FACE))
-        sc['mascot_h'] = int(h); sc['_base'] = SAFE_BOTTOM + (1-FACE)*h
-        sc['sub_y'] = (low + SAFE_BOTTOM - FACE*h)/2 if SAFE_BOTTOM - FACE*h - low < 260 else SAFE_BOTTOM - FACE*h - 85
-        return sc
-    els = sc.get('elements', [])
-    titles = [e for e in els if e['type'] == 'title' and _y(e) < 600]
-    rest = [e for e in els if e not in titles and e['type'] not in ('mascot', 'path')]
-    if titles:
-        low = 0
-        for e in titles:
-            h = _half(e, base_dir); e['y'] = max(_y(e), SAFE_TOP + h); low = max(low, e['y'] + h)
-        tops = [_y(e) - (75 if e['type'] == 'icons' else _half(e, base_dir)) for e in rest]
-        move = max(0, low + 5 - min(tops)) if tops else 0
-        for e in rest: e['y'] = _y(e) + move
-        for e in els:
-            if e['type'] == 'path': e['points'] = [[x, y+move] for x, y in e['points']]
-    low = max([_bottom(e, base_dir) for e in rest + titles] or [SAFE_TOP])
-    mascots = [e for e in els if e['type'] == 'mascot']
-    big = [m for m in mascots if 300 < m.get('x', 540) < 780]
-    for m in mascots:
-        h = m.get('h', 500)
-        if m in big: h = min(h, max(260, (SAFE_BOTTOM - low - 150)/FACE))
-        m['h'] = int(h); m['y'] = min(m.get('y', 1850), SAFE_BOTTOM + (1-FACE)*h)
-    want = sc.get('sub_y', max([1290] + [_bottom(e, base_dir) + 90 for e in rest if e['type'] in ('pitch', 'boot', 'head', 'image')]))
-    if mascots: want = min(want, min(m['y'] - m['h'] for m in mascots) - 75)
-    sc['sub_y'] = min(max(want, min(low + 80, SAFE_BOTTOM - 75)), SAFE_BOTTOM - 75)
-    return sc
-
 def hook(scene, t, base_dir):
     """Arranque viral: desde el fotograma 0 hay texto enorme, Tikitaka y movimiento (sin portada quieta ni flash)."""
     fr = bg(scene.get('bg', 'red'), t*3)               # rayos girando rápido
@@ -425,7 +365,7 @@ def hook(scene, t, base_dir):
     m = cached(('m', scene.get('pose', 'shock')), lambda: Image.open(os.path.join(MASCOT_DIR, scene.get('pose', 'shock')+'.png')).convert('RGBA'))
     hh = scene.get('mascot_h', 640); k = ease_out(t/0.35)
     mm = m.resize((int(m.width*hh/m.height), hh), Image.BILINEAR)
-    fr.alpha_composite(mm, (int(scene.get('mascot_x', 540) - mm.width/2), int(scene.get('_base', 1900) - hh*k + math.sin(t*7)*12)))
+    fr.alpha_composite(mm, (int(scene.get('mascot_x', 540) - mm.width/2), int(1900 - hh*k + math.sin(t*7)*12)))
     return camera(fr, t*2, 6)
 
 def autocover(scene, t):
@@ -455,8 +395,7 @@ def draw_words(fr, scene, t):
         big = [e for e in scene.get('elements', []) if e.get('type') in ('pitch', 'boot', 'head')]
         sy = max([1290] + [e.get('y', 830) + e.get('h', 820)/2 + 150 for e in big if e['type'] == 'pitch']
                  + [e.get('y', 800) + 380*e.get('scale', 1) + 60 for e in big if e['type'] != 'pitch'])
-    fit = min(1, SAFE_SUB_W/im.width) if scene.get('safe') is not False else 1  # que no llegue a la columna de botones
-    paste_scaled(fr, im, W/2, sy, (0.85 + 0.15*k)*fit)
+    paste_scaled(fr, im, W/2, sy, 0.85 + 0.15*k)
 
 def camera(fr, t, dur):
     z = 1.0 + 0.045*(t/max(dur, 0.1))
@@ -596,17 +535,12 @@ def pop_times(scene):
             ts.append(e.get('t', 0))
     return sorted(set(ts))
 
-LUFS = -14  # volumen al que TikTok e Instagram igualan los vídeos
-def loudness(f):
-    r = subprocess.run(['ffmpeg', '-hide_banner', '-nostats', '-i', f, '-af', 'ebur128', '-f', 'null', '-'], capture_output=True, text=True, errors='ignore').stderr
-    return float(r.rsplit('I:', 1)[1].split('LUFS')[0])
-
 # ---------------- main ----------------
 def main():
     spec_path, out = sys.argv[1], sys.argv[2]; stills = '--stills' in sys.argv
     spec = json.load(open(spec_path)); base_dir = os.path.dirname(os.path.abspath(spec_path))
     work = os.path.join(base_dir, 'build'); os.makedirs(work, exist_ok=True)
-    scenes = [safe_layout(sc, base_dir) for sc in spec['scenes']]
+    scenes = spec['scenes']
     for sc in scenes: sc['_subs'] = spec.get('subtitles', True) and sc.get('subtitles', True)
     if stills:
         sd = os.path.join(base_dir, 'stills'); os.makedirs(sd, exist_ok=True)
@@ -658,9 +592,7 @@ def main():
     wav = os.path.join(work, 'mix.wav')
     with wave.open(wav, 'wb') as w:
         w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((mix*32767).astype(np.int16).tobytes())
-    gain = LUFS - loudness(wav)
     subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', silent, '-i', wav, '-map', '0:v', '-map', '1:a', '-c:v', 'copy',
-                    '-af', f'volume={gain:.2f}dB,aresample=176400,alimiter=limit=0.84:level=false:attack=3:release=60,aresample={SR}',
                     '-c:a', 'aac', '-b:a', '160k', '-shortest', out], check=True)
     print('OK', out, f'{T:.1f}s')
 

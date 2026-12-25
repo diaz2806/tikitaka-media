@@ -1,0 +1,202 @@
+{
+ "music": "a",
+ "music_vol": 0.2,
+ "scenes": [
+  {
+   "hook": "¡El gol 1000 de Pelé fue de penalti!",
+   "pose": "shock",
+   "bg": "blue",
+   "min_dur": 2.4,
+   "voice": [
+    {
+     "t": "¡El gol mil de Pelé...",
+     "rate": 10,
+     "pitch": 30
+    },
+    {
+     "t": "fue de penalti!",
+     "rate": 12,
+     "pitch": 45,
+     "fx": "boing"
+    }
+   ],
+   "sub_y": 1150,
+   "elements": []
+  },
+  {
+   "bg": "blue",
+   "voice": [
+    {
+     "t": "Mil novecientos sesenta y nueve. Maracaná.",
+     "rate": 0,
+     "pitch": 5
+    }
+   ],
+   "elements": [
+    {
+     "type": "title",
+     "text": "MARACANÁ",
+     "size": 120,
+     "color": "yellow",
+     "y": 230,
+     "t": 0
+    },
+    {
+     "type": "badge",
+     "text": "1969",
+     "y": 700,
+     "t": 0.3,
+     "size": 170
+    },
+    {
+     "type": "mascot",
+     "pose": "point",
+     "x": 860,
+     "y": 1880,
+     "h": 420,
+     "t": 0.4
+    }
+   ],
+   "min_dur": 2.6
+  },
+  {
+   "bg": "purple",
+   "voice": [
+    {
+     "t": "Le faltaba uno para llegar a mil...",
+     "rate": 2,
+     "pitch": 10
+    },
+    {
+     "t": "y más de sesenta y cinco mil personas mirando.",
+     "rate": 0,
+     "pitch": 0
+    }
+   ],
+   "elements": [
+    {
+     "type": "badge",
+     "text": "65.000",
+     "y": 640,
+     "t": 0.3,
+     "size": 170
+    },
+    {
+     "type": "pill",
+     "text": "ESPERANDO",
+     "y": 1000,
+     "t": 1.0,
+     "bg": "red",
+     "size": 56
+    }
+   ],
+   "min_dur": 3.0
+  },
+  {
+   "bg": "orange",
+   "voice": [
+    {
+     "t": "Le hacen penalti...",
+     "rate": 2,
+     "pitch": 10
+    },
+    {
+     "t": "¡y lo marca!",
+     "rate": 12,
+     "pitch": 45,
+     "fx": "whistle"
+    }
+   ],
+   "elements": [
+    {
+     "type": "title",
+     "text": "¡GOL 1000!",
+     "size": 150,
+     "color": "yellow",
+     "y": 230,
+     "t": 0
+    }
+   ],
+   "min_dur": 2.6
+  },
+  {
+   "bg": "red",
+   "voice": [
+    {
+     "t": "Ese mismo día, el Apolo doce aterrizaba en la Luna...",
+     "rate": 2,
+     "pitch": 10
+    },
+    {
+     "t": "¡y Brasil solo miraba a Pelé!",
+     "rate": 8,
+     "pitch": 30,
+     "fx": "pop"
+    }
+   ],
+   "elements": [
+    {
+     "type": "title",
+     "text": "Y LA LUNA...",
+     "size": 130,
+     "color": "white",
+     "y": 230,
+     "t": 0
+    },
+    {
+     "type": "mascot",
+     "pose": "think",
+     "x": 540,
+     "y": 1880,
+     "h": 560,
+     "t": 0.3
+    }
+   ],
+   "min_dur": 3.2
+  },
+  {
+   "bg": "green",
+   "voice": [
+    {
+     "t": "¡Feliz año! ¿Sabías esto?",
+     "rate": 6,
+     "pitch": 28
+    },
+    {
+     "t": "¡Soy Tikitaka! Síguenos para más.",
+     "rate": 8,
+     "pitch": 25,
+     "fx": "pop"
+    }
+   ],
+   "elements": [
+    {
+     "type": "title",
+     "text": "¡SÍGUENOS!",
+     "size": 150,
+     "color": "yellow",
+     "y": 300,
+     "t": 0
+    },
+    {
+     "type": "pill",
+     "text": "PARA MÁS HISTORIAS",
+     "y": 560,
+     "t": 0.4,
+     "bg": "red",
+     "size": 52
+    },
+    {
+     "type": "mascot",
+     "pose": "run",
+     "x": 540,
+     "y": 1800,
+     "h": 600,
+     "t": 0,
+     "enter": "run"
+    }
+   ],
+   "min_dur": 2.8
+  }
+ ]
+}

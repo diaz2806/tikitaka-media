@@ -1,0 +1,241 @@
+{
+ "music": "a",
+ "music_vol": 0.2,
+ "scenes": [
+  {
+   "hook": "¡Un gol con un balón de playa!",
+   "pose": "shock",
+   "bg": "orange",
+   "min_dur": 2.4,
+   "voice": [
+    {
+     "t": "¡Este gol entró...",
+     "rate": 10,
+     "pitch": 30
+    },
+    {
+     "t": "gracias a un balón de playa!",
+     "rate": 12,
+     "pitch": 45,
+     "fx": "boing"
+    }
+   ],
+   "sub_y": 1150,
+   "image": "balon_playa.png",
+   "image_h": 380,
+   "image_y": 860
+  },
+  {
+   "bg": "blue",
+   "voice": [
+    {
+     "t": "Sunderland contra Liverpool, dos mil nueve.",
+     "rate": 0,
+     "pitch": 5
+    },
+    {
+     "t": "Alguien lanza un balón de playa al campo.",
+     "rate": 0,
+     "pitch": 0
+    }
+   ],
+   "elements": [
+    {
+     "type": "title",
+     "text": "2009",
+     "size": 120,
+     "color": "yellow",
+     "y": 230,
+     "t": 0
+    },
+    {
+     "type": "image",
+     "path": "balon_playa.png",
+     "x": 540,
+     "y": 760,
+     "h": 360,
+     "t": 0.8,
+     "wobble": 8
+    }
+   ],
+   "min_dur": 2.6
+  },
+  {
+   "bg": "purple",
+   "voice": [
+    {
+     "t": "Chuta Darren Bent...",
+     "rate": 4,
+     "pitch": 15
+    },
+    {
+     "t": "¡y su disparo choca con el de playa!",
+     "rate": 10,
+     "pitch": 35,
+     "fx": "boing"
+    }
+   ],
+   "elements": [
+    {
+     "type": "title",
+     "text": "¡CHOCA!",
+     "size": 160,
+     "color": "white",
+     "y": 230,
+     "t": 0
+    },
+    {
+     "type": "image",
+     "path": "balon_playa.png",
+     "x": 640,
+     "y": 860,
+     "h": 220,
+     "t": 0.2
+    },
+    {
+     "type": "path",
+     "points": [
+      [
+       200,
+       1150
+      ],
+      [
+       560,
+       880
+      ],
+      [
+       330,
+       700
+      ]
+     ],
+     "t": 0.4,
+     "dur": 1.1,
+     "color": "yellow",
+     "width": 14
+    }
+   ],
+   "min_dur": 2.8
+  },
+  {
+   "bg": "orange",
+   "voice": [
+    {
+     "t": "El portero se despista...",
+     "rate": 2,
+     "pitch": 10
+    },
+    {
+     "t": "¡y entra!",
+     "rate": 12,
+     "pitch": 45,
+     "fx": "whistle"
+    }
+   ],
+   "elements": [
+    {
+     "type": "title",
+     "text": "¡GOL!",
+     "size": 200,
+     "color": "yellow",
+     "y": 230,
+     "t": 0
+    },
+    {
+     "type": "mascot",
+     "pose": "shock",
+     "x": 540,
+     "y": 1880,
+     "h": 560,
+     "t": 0.3
+    }
+   ],
+   "min_dur": 2.2
+  },
+  {
+   "bg": "red",
+   "voice": [
+    {
+     "t": "El árbitro lo dio por bueno, pero no valía.",
+     "rate": 2,
+     "pitch": 10
+    },
+    {
+     "t": "¡Y a él lo bajaron una semana a segunda!",
+     "rate": 8,
+     "pitch": 30,
+     "fx": "pop"
+    }
+   ],
+   "elements": [
+    {
+     "type": "badge",
+     "text": "NO VALÍA",
+     "y": 620,
+     "t": 0.3,
+     "size": 150
+    },
+    {
+     "type": "pill",
+     "text": "ÁRBITRO CASTIGADO",
+     "y": 1000,
+     "t": 1.4,
+     "bg": "red",
+     "size": 50
+    },
+    {
+     "type": "mascot",
+     "pose": "think",
+     "x": 860,
+     "y": 1880,
+     "h": 400,
+     "t": 0.4
+    }
+   ],
+   "min_dur": 3.0
+  },
+  {
+   "bg": "green",
+   "voice": [
+    {
+     "t": "¿Lo habrías anulado tú?",
+     "rate": 6,
+     "pitch": 28
+    },
+    {
+     "t": "¡Soy Tikitaka! Síguenos para más.",
+     "rate": 8,
+     "pitch": 25,
+     "fx": "pop"
+    }
+   ],
+   "elements": [
+    {
+     "type": "title",
+     "text": "¡SÍGUENOS!",
+     "size": 150,
+     "color": "yellow",
+     "y": 300,
+     "t": 0
+    },
+    {
+     "type": "pill",
+     "text": "PARA MÁS HISTORIAS",
+     "y": 560,
+     "t": 0.4,
+     "bg": "red",
+     "size": 52
+    },
+    {
+     "type": "mascot",
+     "pose": "run",
+     "x": 540,
+     "y": 1800,
+     "h": 600,
+     "t": 0,
+     "enter": "run"
+    }
+   ],
+   "min_dur": 2.8
+  }
+ ]
+}

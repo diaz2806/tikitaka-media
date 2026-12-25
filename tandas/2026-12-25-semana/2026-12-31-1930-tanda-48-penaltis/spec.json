@@ -1,0 +1,208 @@
+{
+ "music": "a",
+ "music_vol": 0.2,
+ "scenes": [
+  {
+   "hook": "¡Una tanda de 48 penaltis!",
+   "pose": "shock",
+   "bg": "blue",
+   "min_dur": 2.4,
+   "voice": [
+    {
+     "t": "¡Una tanda de penaltis...",
+     "rate": 10,
+     "pitch": 30
+    },
+    {
+     "t": "de cuarenta y ocho lanzamientos!",
+     "rate": 12,
+     "pitch": 45,
+     "fx": "boing"
+    }
+   ],
+   "sub_y": 1150
+  },
+  {
+   "bg": "blue",
+   "voice": [
+    {
+     "t": "Copa de Namibia, dos mil cinco. Empate a dos.",
+     "rate": 0,
+     "pitch": 5
+    }
+   ],
+   "elements": [
+    {
+     "type": "title",
+     "text": "NAMIBIA 2005",
+     "size": 110,
+     "color": "yellow",
+     "y": 230,
+     "t": 0
+    },
+    {
+     "type": "badge",
+     "text": "2-2",
+     "y": 700,
+     "t": 0.3,
+     "size": 170
+    },
+    {
+     "type": "mascot",
+     "pose": "think",
+     "x": 860,
+     "y": 1880,
+     "h": 420,
+     "t": 0.4
+    }
+   ],
+   "min_dur": 2.6
+  },
+  {
+   "bg": "purple",
+   "voice": [
+    {
+     "t": "Penalti... y otro... y otro...",
+     "rate": 2,
+     "pitch": 10
+    },
+    {
+     "t": "¡y otro!",
+     "rate": 10,
+     "pitch": 40,
+     "fx": "pop"
+    }
+   ],
+   "elements": [
+    {
+     "type": "badge",
+     "text": "48",
+     "y": 640,
+     "t": 0.3,
+     "size": 230
+    },
+    {
+     "type": "pill",
+     "text": "PENALTIS",
+     "y": 1000,
+     "t": 1.0,
+     "bg": "red",
+     "size": 60
+    }
+   ],
+   "min_dur": 2.6
+  },
+  {
+   "bg": "orange",
+   "voice": [
+    {
+     "t": "Ganó el KK Palace, diecisiete a dieciséis.",
+     "rate": 2,
+     "pitch": 10
+    },
+    {
+     "t": "¡Y fallaron quince!",
+     "rate": 10,
+     "pitch": 35,
+     "fx": "boing"
+    }
+   ],
+   "elements": [
+    {
+     "type": "badge",
+     "text": "17-16",
+     "y": 600,
+     "t": 0.3,
+     "size": 190
+    },
+    {
+     "type": "pill",
+     "text": "15 FALLOS",
+     "y": 1000,
+     "t": 1.4,
+     "bg": "red",
+     "size": 56
+    }
+   ],
+   "min_dur": 2.8
+  },
+  {
+   "bg": "red",
+   "voice": [
+    {
+     "t": "Fue récord del mundo...",
+     "rate": 2,
+     "pitch": 10
+    },
+    {
+     "t": "hasta que dos equipos ingleses llegaron a cincuenta y cuatro.",
+     "rate": 6,
+     "pitch": 25,
+     "fx": "whistle"
+    }
+   ],
+   "elements": [
+    {
+     "type": "badge",
+     "text": "54",
+     "y": 620,
+     "t": 1.4,
+     "size": 220
+    },
+    {
+     "type": "mascot",
+     "pose": "shock",
+     "x": 860,
+     "y": 1880,
+     "h": 400,
+     "t": 0.4
+    }
+   ],
+   "min_dur": 3.2
+  },
+  {
+   "bg": "green",
+   "voice": [
+    {
+     "t": "¿Tú marcas los penaltis?",
+     "rate": 6,
+     "pitch": 28
+    },
+    {
+     "t": "¡Soy Tikitaka! Síguenos para más.",
+     "rate": 8,
+     "pitch": 25,
+     "fx": "pop"
+    }
+   ],
+   "elements": [
+    {
+     "type": "title",
+     "text": "¡SÍGUENOS!",
+     "size": 150,
+     "color": "yellow",
+     "y": 300,
+     "t": 0
+    },
+    {
+     "type": "pill",
+     "text": "PARA MÁS HISTORIAS",
+     "y": 560,
+     "t": 0.4,
+     "bg": "red",
+     "size": 52
+    },
+    {
+     "type": "mascot",
+     "pose": "run",
+     "x": 540,
+     "y": 1800,
+     "h": 600,
+     "t": 0,
+     "enter": "run"
+    }
+   ],
+   "min_dur": 2.8
+  }
+ ]
+}
