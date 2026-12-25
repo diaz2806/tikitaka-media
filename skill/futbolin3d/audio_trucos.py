@@ -16,6 +16,7 @@ if tr=='vaselina': [put(x,kick(),.1+k*.22,.25) for k in range(6)]
 else: put(x,kick(),.02);put(x,rush(1.2 if pan else .9),.03)
 if pan: [put(x,kick(),sh[1][0]+.12+k*.285,.4) for k in range(int(sh[1][1]/.285))];put(x,rush(.7),sh[2][0]+.25,.8)
 else: put(x,rush(1.2),sh[1][0]+.2,.4);put(x,m._sfx('pop'),sh[2][0]+.25,.8)
+if tr=='paradinha': [put(x,kick(),sh[1][0]+.12+k*.285,.4) for k in range(int(sh[1][1]*.5/.285))]
 put(x,kick(),sh[3][0]+.98,.5 if tr in('panenka','vaselina') else 1)
 if not pan: put(x,rush(sh[4][1]-.3),sh[4][0]+.15,.5)
 put(x,rush(1.1),sh[g][0]+.1);put(x,net(),tc-.02,1.6);put(x,kick(),tc-.02,.35);put(x,kick(),tc+.5,.4)

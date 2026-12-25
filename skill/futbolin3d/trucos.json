@@ -745,5 +745,259 @@
     24
    ]
   ]
+ ],
+ "paradinha": [
+  [
+   [
+    "¿Se puede parar en mitad de un penalti?",
+    4,
+    -5
+   ],
+   [
+    "Sí, pero ojo.",
+    4,
+    25
+   ]
+  ],
+  [
+   [
+    "Frena un poco en la carrera...",
+    2,
+    8
+   ],
+   [
+    "y espera a que se tire.",
+    4,
+    18
+   ]
+  ],
+  [
+   [
+    "Golpe en el centro del balón.",
+    4,
+    5
+   ]
+  ],
+  [
+   [
+    "Con el interior, raso y al otro lado.",
+    4,
+    5
+   ]
+  ],
+  [
+   [
+    "En Brasil lo llaman paradinha.",
+    4,
+    10
+   ]
+  ],
+  [
+   [
+    "¡Y el portero, en el otro palo!",
+    8,
+    30
+   ]
+  ],
+  [
+   [
+    "Eso sí: si te paras al final de la carrera, es amarilla.",
+    4,
+    8
+   ],
+   [
+    "¿Te atreves?",
+    4,
+    24
+   ]
+  ]
+ ],
+ "bote": [
+  [
+   [
+    "El chut que más odian los porteros...",
+    4,
+    -5
+   ],
+   [
+    "¿sabes cuál es?",
+    4,
+    25
+   ]
+  ],
+  [
+   [
+    "A media altura, te lo bloca seguro.",
+    4,
+    5
+   ]
+  ],
+  [
+   [
+    "Golpea un pelín por encima del centro.",
+    4,
+    5
+   ]
+  ],
+  [
+   [
+    "Con el empeine, fuerte y hacia el suelo.",
+    4,
+    5
+   ]
+  ],
+  [
+   [
+    "Que bote justo delante del portero...",
+    2,
+    8
+   ]
+  ],
+  [
+   [
+    "¡Y no llega!",
+    8,
+    30
+   ]
+  ],
+  [
+   [
+    "Con el césped mojado, todavía peor para él.",
+    4,
+    8
+   ],
+   [
+    "¿Lo pruebas?",
+    4,
+    24
+   ]
+  ]
+ ],
+ "zurdo": [
+  [
+   [
+    "¿Eres zurdo?",
+    4,
+    -5
+   ],
+   [
+    "Esta rosca es para ti.",
+    4,
+    25
+   ]
+  ],
+  [
+   [
+    "Si chutas recto, se la come el portero.",
+    4,
+    5
+   ]
+  ],
+  [
+   [
+    "Golpea en este lado del balón.",
+    4,
+    5
+   ]
+  ],
+  [
+   [
+    "Con el interior de la izquierda, y abre el pie al final.",
+    4,
+    5
+   ]
+  ],
+  [
+   [
+    "Sale hacia fuera...",
+    2,
+    8
+   ],
+   [
+    "y vuelve hacia dentro.",
+    4,
+    18
+   ]
+  ],
+  [
+   [
+    "¡A la escuadra!",
+    8,
+    30
+   ]
+  ],
+  [
+   [
+    "Zurdos, ¿dónde estáis?",
+    4,
+    8
+   ],
+   [
+    "¡Decídmelo aquí abajo!",
+    4,
+    24
+   ]
+  ]
+ ],
+ "mediavolea": [
+  [
+   [
+    "El golpeo más bonito del fútbol...",
+    4,
+    -5
+   ],
+   [
+    "¡la media volea!",
+    6,
+    25
+   ]
+  ],
+  [
+   [
+    "Si le das tarde, se te va a las nubes.",
+    4,
+    5
+   ]
+  ],
+  [
+   [
+    "Golpea en el centro del balón.",
+    4,
+    5
+   ]
+  ],
+  [
+   [
+    "Justo cuando bota: rodilla encima y empeine.",
+    4,
+    5
+   ]
+  ],
+  [
+   [
+    "¡Mira qué tensa sale!",
+    6,
+    18
+   ]
+  ],
+  [
+   [
+    "¡Golazo!",
+    8,
+    30
+   ]
+  ],
+  [
+   [
+    "Practícala contra una pared.",
+    4,
+    8
+   ],
+   [
+    "¿Te sale?",
+    4,
+    24
+   ]
+  ]
  ]
 }
