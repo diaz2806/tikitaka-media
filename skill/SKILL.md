@@ -260,3 +260,12 @@ Metricool gratis solo publica 20 al mes (cuenta una por red), así que **ya no s
   - `python3 voz_historia.py CLAVE`, `python3 render.py prueba h_CLAVE` (hoja) y `python3 render.py video.mp4 h_CLAVE`. Apunta a 15–20 s (unas 12–14 s de voz en 6–7 escenas).
 - Las historias 2D de esta tanda se renderizaron primero y se rehicieron en 3D; `tandas/2027-01-06-semana/build.py` queda solo como guion.
 - edge-tts en la nube: si falla con "certificate verify failed", añade `/root/.ccr/ca-bundle.crt` al `cacert.pem` de certifi (lo usa edge-tts).
+
+## Trucos 3D en Blender (desde 26 dic 2026) — sustituye a futbolin3d para los trucos
+`skill/blender3d/`: estadio nocturno con focos, gradas con público, vallas LED "TIKITAKA DATOS", césped con briznas, red que se deforma, bota y cara de Tikitaka. Misma coreografía y frases que `futbolin3d/trucos.json`.
+1. Voz: en `futbolin3d/`, `EDGE_CA=~/.ccr/ca-bundle.crt python3 voz_trucos.py TRUCO`; copia `voz.json` y `v0..v6.wav` a una carpeta del truco (DIR).
+2. Prueba: `python3 blender3d/truco.py TRUCO prueba DIR/voz.json DIR/p 40` (14 fotogramas sueltos; míralos con el listón de CLAUDE.md).
+3. Render: `SPP=12 python3 blender3d/truco.py TRUCO video DIR/voz.json DIR/v 40` (~12 s por fotograma en 2 núcleos: ~80 min por vídeo de 14 s).
+4. Montaje: `python3 blender3d/compose.py TRUCO DIR salida.mp4` (escala a 1080x1920, brillo de focos, viñeta, subtítulos Archivo, audio del motor web).
+Trucos soportados: rosca, fuerte, palocorto, centro (los "GEN"). Para uno nuevo: trayectoria en PATH, guía en GUIA y entrada en GEN/BU/hitDir.
+Necesita `pip install bpy` (Blender 5.3 como módulo de Python).
