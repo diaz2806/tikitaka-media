@@ -777,5 +777,693 @@
     ]
    }
   ]
+ },
+ "iniesta": {
+  "scenes": [
+   {
+    "shot": "marcador",
+    "voz": [
+     [
+      "¡El gol más importante de España...",
+      10,
+      30
+     ],
+     [
+      "llegó en el minuto ciento dieciséis!",
+      12,
+      45
+     ]
+    ],
+    "txt": "MINUTO 116|¡EL GOL!"
+   },
+   {
+    "shot": "mesa",
+    "voz": [
+     [
+      "Final del Mundial de dos mil diez, contra Holanda.",
+      0,
+      5
+     ]
+    ]
+   },
+   {
+    "shot": "marcador",
+    "voz": [
+     [
+      "Cero a cero, y prórroga.",
+      2,
+      10
+     ],
+     [
+      "Todos pensaban en los penaltis.",
+      4,
+      15
+     ]
+    ],
+    "txt": "0-0|¿PENALTIS?",
+    "nobal": true
+   },
+   {
+    "shot": "golfrente",
+    "voz": [
+     [
+      "Cesc se la pone a Iniesta...",
+      2,
+      10
+     ],
+     [
+      "¡y gol!",
+      12,
+      45
+     ]
+    ],
+    "to": [
+     2.4,
+     0.6
+    ]
+   },
+   {
+    "shot": "copa",
+    "voz": [
+     [
+      "¡España, campeona del mundo por primera vez!",
+      8,
+      30
+     ]
+    ],
+    "txt": "¡CAMPEONES!"
+   },
+   {
+    "shot": "cara",
+    "voz": [
+     [
+      "¿Dónde lo viste tú?",
+      4,
+      24
+     ]
+    ]
+   }
+  ]
+ },
+ "alisson": {
+  "scenes": [
+   {
+    "shot": "marcador",
+    "voz": [
+     [
+      "¡Un portero marcó de cabeza...",
+      10,
+      30
+     ],
+     [
+      "en el minuto noventa y cinco!",
+      12,
+      45
+     ]
+    ],
+    "txt": "¡GOL DEL|PORTERO!"
+   },
+   {
+    "shot": "mesa",
+    "voz": [
+     [
+      "Dos mil veintiuno. El Liverpool necesita ganar sí o sí.",
+      0,
+      5
+     ]
+    ]
+   },
+   {
+    "shot": "marcador",
+    "voz": [
+     [
+      "Uno a uno, último córner...",
+      2,
+      10
+     ],
+     [
+      "y sube hasta el portero.",
+      6,
+      25
+     ]
+    ],
+    "txt": "1-1|MINUTO 95",
+    "nobal": true
+   },
+   {
+    "shot": "gol",
+    "voz": [
+     [
+      "Alisson remata de cabeza...",
+      2,
+      10
+     ],
+     [
+      "¡y gol!",
+      12,
+      45
+     ]
+    ],
+    "to": [
+     -2.0,
+     1.9
+    ],
+    "alto": 1.0
+   },
+   {
+    "shot": "marcador",
+    "voz": [
+     [
+      "El primer portero del Liverpool en marcar en toda su historia.",
+      4,
+      15
+     ]
+    ],
+    "txt": "EL PRIMERO|EN 129 AÑOS",
+    "nobal": true
+   },
+   {
+    "shot": "cara",
+    "voz": [
+     [
+      "¿Tu portero sube a los córners?",
+      4,
+      24
+     ]
+    ]
+   }
+  ]
+ },
+ "messi91": {
+  "scenes": [
+   {
+    "shot": "oro",
+    "voz": [
+     [
+      "¡Noventa y un goles...",
+      10,
+      30
+     ],
+     [
+      "en un solo año!",
+      12,
+      45
+     ]
+    ],
+    "txt": "91 GOLES|EN UN AÑO"
+   },
+   {
+    "shot": "mesa",
+    "voz": [
+     [
+      "El récord era de Gerd Müller: ochenta y cinco goles, en mil novecientos setenta y dos.",
+      0,
+      5
+     ]
+    ]
+   },
+   {
+    "shot": "marcador",
+    "voz": [
+     [
+      "Cuarenta años sin que nadie se acercara...",
+      2,
+      10
+     ]
+    ],
+    "txt": "85|DURANTE 40 AÑOS"
+   },
+   {
+    "shot": "golfrente",
+    "voz": [
+     [
+      "Hasta que en dos mil doce, Messi marca setenta y nueve con el Barça...",
+      2,
+      10
+     ],
+     [
+      "¡y doce con Argentina!",
+      8,
+      30
+     ]
+    ],
+    "to": [
+     -2.5,
+     0.5
+    ]
+   },
+   {
+    "shot": "oro",
+    "voz": [
+     [
+      "¡Noventa y uno en total!",
+      8,
+      30
+     ]
+    ],
+    "txt": "91"
+   },
+   {
+    "shot": "cara",
+    "voz": [
+     [
+      "¿Alguien lo superará?",
+      4,
+      24
+     ]
+    ]
+   }
+  ]
+ },
+ "tomking": {
+  "scenes": [
+   {
+    "shot": "marcador",
+    "voz": [
+     [
+      "¡Un gol...",
+      10,
+      30
+     ],
+     [
+      "desde noventa y seis metros!",
+      12,
+      45
+     ]
+    ],
+    "txt": "GOL DESDE|96 METROS"
+   },
+   {
+    "shot": "mesa",
+    "voz": [
+     [
+      "Enero de dos mil veintiuno, cuarta división inglesa.",
+      0,
+      5
+     ]
+    ]
+   },
+   {
+    "shot": "gol",
+    "voz": [
+     [
+      "El portero Tom King saca de puerta...",
+      2,
+      10
+     ],
+     [
+      "con el viento a favor.",
+      4,
+      15
+     ]
+    ],
+    "to": [
+     1.2,
+     0.5
+    ],
+    "alto": 4.0
+   },
+   {
+    "shot": "golfrente",
+    "voz": [
+     [
+      "El balón bota en el área...",
+      2,
+      10
+     ],
+     [
+      "¡y supera al otro portero!",
+      10,
+      40
+     ]
+    ],
+    "to": [
+     1.6,
+     0.4
+    ],
+    "para": true
+   },
+   {
+    "shot": "marcador",
+    "voz": [
+     [
+      "Récord Guinness.",
+      6,
+      25
+     ],
+     [
+      "¡Y ni lo celebró!",
+      8,
+      30
+     ]
+    ],
+    "txt": "RÉCORD|GUINNESS",
+    "nobal": true
+   },
+   {
+    "shot": "cara",
+    "voz": [
+     [
+      "¿Desde dónde has marcado tú?",
+      4,
+      24
+     ]
+    ]
+   }
+  ]
+ },
+ "baggio": {
+  "scenes": [
+   {
+    "shot": "marcador",
+    "voz": [
+     [
+      "¡El penalti más triste...",
+      10,
+      30
+     ],
+     [
+      "de la historia!",
+      12,
+      45
+     ]
+    ],
+    "txt": "EL PENALTI|MÁS TRISTE"
+   },
+   {
+    "shot": "mesa",
+    "voz": [
+     [
+      "Final del Mundial del noventa y cuatro: Brasil contra Italia.",
+      0,
+      5
+     ]
+    ]
+   },
+   {
+    "shot": "marcador",
+    "voz": [
+     [
+      "Cero a cero.",
+      2,
+      10
+     ],
+     [
+      "Por primera vez, una final se decide en penaltis.",
+      4,
+      15
+     ]
+    ],
+    "txt": "0-0|PENALTIS",
+    "nobal": true
+   },
+   {
+    "shot": "gol",
+    "voz": [
+     [
+      "Le toca a Baggio, la estrella de Italia...",
+      2,
+      10
+     ],
+     [
+      "¡y se va por encima del larguero!",
+      8,
+      35
+     ]
+    ],
+    "to": [
+     0.4,
+     3.6
+    ],
+    "alto": 1.0
+   },
+   {
+    "shot": "copa",
+    "voz": [
+     [
+      "Brasil, campeona del mundo.",
+      4,
+      15
+     ]
+    ]
+   },
+   {
+    "shot": "cara",
+    "voz": [
+     [
+      "¿Lo recordabas?",
+      4,
+      24
+     ]
+    ]
+   }
+  ]
+ },
+ "city38": {
+  "scenes": [
+   {
+    "shot": "copa",
+    "voz": [
+     [
+      "¡Ganó la liga...",
+      10,
+      30
+     ],
+     [
+      "y al año siguiente bajó a segunda!",
+      12,
+      45
+     ]
+    ],
+    "txt": "CAMPEÓN…|¡Y DESCENDIDO!"
+   },
+   {
+    "shot": "mesa",
+    "voz": [
+     [
+      "Manchester City, mil novecientos treinta y siete: campeón de Inglaterra.",
+      0,
+      5
+     ]
+    ]
+   },
+   {
+    "shot": "golfrente",
+    "voz": [
+     [
+      "Al año siguiente, fue el equipo que más goles marcó...",
+      2,
+      10
+     ]
+    ],
+    "to": [
+     2.6,
+     0.8
+    ]
+   },
+   {
+    "shot": "parada",
+    "voz": [
+     [
+      "Pero acabó penúltimo...",
+      2,
+      10
+     ],
+     [
+      "¡y descendió!",
+      10,
+      40
+     ]
+    ],
+    "lado": 1,
+    "txt": "¡DESCENSO!"
+   },
+   {
+    "shot": "marcador",
+    "voz": [
+     [
+      "Es el único campeón inglés que bajó justo al año siguiente.",
+      4,
+      15
+     ]
+    ],
+    "txt": "EL ÚNICO",
+    "nobal": true
+   },
+   {
+    "shot": "cara",
+    "voz": [
+     [
+      "¿Conocías esta historia?",
+      4,
+      24
+     ]
+    ]
+   }
+  ]
+ },
+ "cristiano5": {
+  "scenes": [
+   {
+    "shot": "marcador",
+    "voz": [
+     [
+      "¡El único jugador...",
+      10,
+      30
+     ],
+     [
+      "que ha marcado en cinco Mundiales!",
+      12,
+      45
+     ]
+    ],
+    "txt": "GOL EN|5 MUNDIALES"
+   },
+   {
+    "shot": "mesa",
+    "voz": [
+     [
+      "Pelé, Klose y Seeler se quedaron en cuatro.",
+      0,
+      5
+     ]
+    ]
+   },
+   {
+    "shot": "golfrente",
+    "voz": [
+     [
+      "Dos mil seis, diez, catorce, dieciocho...",
+      2,
+      10
+     ]
+    ],
+    "to": [
+     -2.2,
+     1.2
+    ]
+   },
+   {
+    "shot": "gol",
+    "voz": [
+     [
+      "Y en Catar dos mil veintidós, de penalti contra Ghana...",
+      2,
+      10
+     ],
+     [
+      "¡marca otra vez!",
+      10,
+      40
+     ]
+    ],
+    "to": [
+     2.8,
+     0.5
+    ]
+   },
+   {
+    "shot": "marcador",
+    "voz": [
+     [
+      "Cinco Mundiales seguidos marcando. Nadie lo había hecho antes.",
+      4,
+      15
+     ]
+    ],
+    "txt": "NADIE ANTES|QUE ÉL",
+    "nobal": true
+   },
+   {
+    "shot": "cara",
+    "voz": [
+     [
+      "¿Lo hará en un sexto?",
+      4,
+      24
+     ]
+    ]
+   }
+  ]
+ },
+ "yashin": {
+  "scenes": [
+   {
+    "shot": "oro",
+    "voz": [
+     [
+      "¡Solo un portero...",
+      10,
+      30
+     ],
+     [
+      "ha ganado el Balón de Oro!",
+      12,
+      45
+     ]
+    ],
+    "txt": "EL ÚNICO|PORTERO DE ORO"
+   },
+   {
+    "shot": "mesa",
+    "voz": [
+     [
+      "Mil novecientos sesenta y tres. Lev Yashin, portero soviético.",
+      0,
+      5
+     ]
+    ]
+   },
+   {
+    "shot": "parada",
+    "voz": [
+     [
+      "Vestía siempre de negro...",
+      2,
+      10
+     ],
+     [
+      "¡le llamaban la Araña Negra!",
+      10,
+      35
+     ]
+    ],
+    "lado": 1
+   },
+   {
+    "shot": "parada",
+    "voz": [
+     [
+      "Lo paraba todo... y ganó el Balón de Oro.",
+      4,
+      15
+     ]
+    ],
+    "lado": -1
+   },
+   {
+    "shot": "marcador",
+    "voz": [
+     [
+      "Desde entonces, ningún portero lo ha vuelto a ganar.",
+      4,
+      15
+     ]
+    ],
+    "txt": "NINGUNO MÁS",
+    "nobal": true
+   },
+   {
+    "shot": "cara",
+    "voz": [
+     [
+      "¿Qué portero se lo merecería?",
+      4,
+      24
+     ]
+    ]
+   }
+  ]
  }
 }

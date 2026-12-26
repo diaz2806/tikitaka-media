@@ -10,10 +10,11 @@ HERE = os.path.dirname(os.path.abspath(__file__)); F3 = os.path.join(HERE, '..',
 W, H, FPS = 1080, 1920, 30
 voz = json.load(open(os.path.join(D, 'voz.json'))); SH = json.load(open(os.path.join(D, 'v', 'shots.json')))
 # audio: el mismo mezclador que el motor web (voz + golpes + red + música)
-for i in range(len(voz)): shutil.copy(os.path.join(D, f'v{i}.wav'), os.path.join(F3, f'v{i}.wav'))
-shutil.copy(os.path.join(D, 'v', 'shots.json'), os.path.join(F3, 'shots.json'))
-lufs = float(subprocess.run([sys.executable, 'audio_trucos.py', TR], cwd=F3, capture_output=True, text=True, check=True).stdout.split()[0])
-shutil.copy(os.path.join(F3, 'mix.wav'), os.path.join(D, 'mix.wav'))
+A = os.path.join(HERE, '..', '_aud_' + TR); os.makedirs(A, exist_ok=True)  # carpeta propia: no pisa futbolin3d
+for i in range(len(voz)): shutil.copy(os.path.join(D, f'v{i}.wav'), os.path.join(A, f'v{i}.wav'))
+shutil.copy(os.path.join(D, 'v', 'shots.json'), os.path.join(A, 'shots.json')); shutil.copy(os.path.join(F3, 'audio_trucos.py'), A)
+lufs = float(subprocess.run([sys.executable, 'audio_trucos.py', TR], cwd=A, capture_output=True, text=True, check=True).stdout.split()[0])
+shutil.copy(os.path.join(A, 'mix.wav'), os.path.join(D, 'mix.wav')); shutil.rmtree(A)
 # subtítulos (port de subs() de trucos.js)
 FONT = ImageFont.truetype(os.path.join(F3, 'node_modules/@fontsource/archivo/files/archivo-latin-800-normal.woff'), 74)
 END = re.compile(r'[.,?!…]$')

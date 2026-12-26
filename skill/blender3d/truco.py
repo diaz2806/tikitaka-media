@@ -484,6 +484,10 @@ for o in bpy.data.objects:
             for kp in fc.keyframe_points: kp.interpolation = 'LINEAR'
 
 # ---------------------------------------------------------------- render
+for m_ in bpy.data.materials:  # las superficies que brillan no se muestrean como luces (mucho más rápido, casi igual)
+    if m_.name not in ('lamp',):
+        try: m_.cycles.emission_sampling = 'NONE'
+        except Exception: pass
 R = sc.render; R.engine = 'CYCLES'; R.resolution_x, R.resolution_y = 1080, 1920; R.resolution_percentage = PCT; R.fps = FPS
 cy = sc.cycles; cy.device = 'CPU'; cy.samples = int(os.environ.get('SPP', 16)); cy.adaptive_threshold = .06; cy.use_denoising = True; cy.denoiser = 'OPENIMAGEDENOISE'
 cy.max_bounces = 4; cy.diffuse_bounces = 2; cy.glossy_bounces = 2; cy.transmission_bounces = 2; cy.caustics_reflective = cy.caustics_refractive = False
