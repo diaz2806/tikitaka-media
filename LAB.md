@@ -41,6 +41,8 @@ lanzar la cuenta de curiosidades generales de Alberto (aprovechando el empujón 
 
 - **27 dic (IG): gol olímpico 3D, 15.370 visitas** (11,5 s de media, 45 guardados): curiosidad + truco. Desde el 1 ene, 14:00 y 18:00 con ese formato; 19:30 historia 3D como control.
 
+- **TikTok (29 dic):** de ~600 (primeros días) a ~240 con 2 vídeos al día, y desde el 22 dic, al pasar a 3 al día, todo se queda en 60-90 visitas, sea cual sea el formato (el gol olímpico: 15.370 en IG y 84 en TikTok). Como el techo es igual para todo, apunta a la cuenta y no al vídeo. Prueba desde el 30 dic: TikTok solo 2 al día (curiosidad + truco a las 14:00 y truco a las 18:00); las historias de TikTok quedan en borrador con la etiqueta "TikTok pausa" (movidas a febrero). Revisar el 5 ene: si no pasa de ~100, mirar el estado de la cuenta en la app.
+
 ## Registro semanal (se rellena cada domingo con los datos de Metricool)
 | Semana | Formato ganador | Abandono 3 s | % visto | Compartidos+guardados /100 | Notas |
 |---|---|---|---|---|---|

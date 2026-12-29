@@ -282,3 +282,7 @@ Alberto: "la clave es cosas que pueda cambiar la gente para mejorar en el juego 
   `audio_trucos.py`). Gol olímpico con otra voz: `voz_olimpico_origen.py` (olimpico.js lee `txt` de voz.json).
 - Render: ~8 min por vídeo (no hace falta Blender). Tanda: `tandas/2027-01-01-curiosidad-truco/posts.json` (sustituye a las
   historias de las 14:00 y 18:00 del 1 al 9 ene; las 19:30 siguen siendo historia 3D para comparar).
+
+## TikTok (29-12-2026)
+- Máximo 2 al día en TikTok (14:00 y 18:00, solo trucos). Las historias van solo a Instagram: en TikTok se dejan en borrador con la etiqueta "TikTok pausa" (tag 6b3402ca83506ddadddff0a6) y una fecha lejana, para que la tarea diaria no las programe.
+- Orden diario desde el 30 dic: 14:00 curiosidad + truco (nuevo), 18:00 truco 3D anterior, 19:30 historia (solo IG).
