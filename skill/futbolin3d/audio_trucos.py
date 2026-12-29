@@ -11,7 +11,8 @@ def net():
     t=tt(.5);n=rng.standard_normal(len(t));n=n-np.convolve(n,np.ones(12)/12,'same');return n*np.exp(-t*9)*.16*np.minimum(1,t*60)
 def rush(d):
     t=tt(d);n=np.convolve(rng.standard_normal(len(t)),np.ones(22)/22,'same');return n*np.sin(np.pi*t/d)**2*.55
-tr=sys.argv[1];pan=tr=='panenka';g=4 if pan else 5;tc=sh[g][0]+(1.45 if pan else 1.12)
+AL={'zurdo':'rosca','beckham':'vaselina','ronaldinho':'rasa','zidane':'mediavolea','cristiano':'sinrosca','rcarlos':'trivela','baggio':'colocado','ghiggia':'cruzado','ceni':'rosca'}
+tr=AL.get(sys.argv[1],sys.argv[1]);pan=tr=='panenka';g=4 if pan else 5;tc=sh[g][0]+(1.45 if pan else 1.12)
 if tr=='vaselina': [put(x,kick(),.1+k*.22,.25) for k in range(6)]
 else: put(x,kick(),.02);put(x,rush(1.2 if pan else .9),.03)
 if pan: [put(x,kick(),sh[1][0]+.12+k*.285,.4) for k in range(int(sh[1][1]/.285))];put(x,rush(.7),sh[2][0]+.25,.8)

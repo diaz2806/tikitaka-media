@@ -269,3 +269,16 @@ Metricool gratis solo publica 20 al mes (cuenta una por red), así que **ya no s
 4. Montaje: `python3 blender3d/compose.py TRUCO DIR salida.mp4` (escala a 1080x1920, brillo de focos, viñeta, subtítulos Archivo, audio del motor web).
 Trucos soportados: rosca, fuerte, palocorto, centro (los "GEN"). Para uno nuevo: trayectoria en PATH, guía en GUIA y entrada en GEN/BU/hitDir.
 Necesita `pip install bpy` (Blender 5.3 como módulo de Python).
+
+## Formato "curiosidad + truco" (29-12-2026) — el ganador, va a las 14:00 y 18:00
+Datos: el gol olímpico 3D (27 dic) hizo 15.370 visitas en IG (11.548 de alcance, 45 guardados, 11,5 s de media). Arranca con
+una curiosidad o mito ("Desde el córner no se puede marcar… ¿seguro?") y acaba en el truco. Las historias puras se quedan en ~120.
+Alberto: "la clave es cosas que pueda cambiar la gente para mejorar en el juego junto a curiosidades".
+- Estructura (7 escenas del futbolín 3D): 0 = curiosidad con nombre propio como gancho; 1–5 = el truco (qué no hacer, punto de
+  golpeo, golpeo, vuelo, gol); 6 = se cierra el bucle con el dato (fecha, partido) y una pregunta.
+- Motor: `futbolin3d/trucos.js` tiene alias `AL` (nombre → [coreografía, espejo]): `beckham` (vaselina), `ronaldinho` (rasa,
+  espejo), `zidane` (media volea zurda), `cristiano` (sin rosca), `rcarlos` (trivela zurda), `baggio` (colocado), `ghiggia`
+  (cruzado, espejo), `ceni` (rosca con barrera). Para uno nuevo: frases en `trucos.json` y entrada en `AL` (y en `AL` de
+  `audio_trucos.py`). Gol olímpico con otra voz: `voz_olimpico_origen.py` (olimpico.js lee `txt` de voz.json).
+- Render: ~8 min por vídeo (no hace falta Blender). Tanda: `tandas/2027-01-01-curiosidad-truco/posts.json` (sustituye a las
+  historias de las 14:00 y 18:00 del 1 al 9 ene; las 19:30 siguen siendo historia 3D para comparar).

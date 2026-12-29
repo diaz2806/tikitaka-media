@@ -39,6 +39,8 @@ lanzar la cuenta de curiosidades generales de Alberto (aprovechando el empujón 
 - **Los trucos en 3D (futbolín) son el formato ganador en Instagram**: falta en curva (22 dic) 2.302 visitas y 32 guardados; Panenka (24 dic) 1.617 visitas. Los "Te enseña" en 2D bajaron a ~110-145.
 - TikTok sigue flojo con cualquier formato (40-250 visitas).
 
+- **27 dic (IG): gol olímpico 3D, 15.370 visitas** (11,5 s de media, 45 guardados): curiosidad + truco. Desde el 1 ene, 14:00 y 18:00 con ese formato; 19:30 historia 3D como control.
+
 ## Registro semanal (se rellena cada domingo con los datos de Metricool)
 | Semana | Formato ganador | Abandono 3 s | % visto | Compartidos+guardados /100 | Notas |
 |---|---|---|---|---|---|

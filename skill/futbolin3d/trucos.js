@@ -2,7 +2,8 @@ import * as T from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 const q = new URLSearchParams(location.search), K = +(q.get('k') || 1), W = 1080 * K, H = 1920 * K, V3 = (x, y, z) => new T.Vector3(x, y, z);
-const TR0 = q.get('t'), MIR = TR0 === 'zurdo', TR = MIR ? 'rosca' : TR0, BZ = { paradinha: -9, panenka: -9, vaselina: -6, escuadra: -9, colocado: -9, centro: -9 }[TR] || 0; // el balón está en (0, r, BZ)
+const AL = { zurdo: ['rosca', 1], beckham: ['vaselina', 0], ronaldinho: ['rasa', 1], zidane: ['mediavolea', 1], cristiano: ['sinrosca', 0], rcarlos: ['trivela', 1], baggio: ['colocado', 0], ghiggia: ['cruzado', 1], ceni: ['rosca', 0] }; // alias: [coreografía, espejo]
+const TR0 = q.get('t'), MIR = !!(AL[TR0] || [])[1], TR = (AL[TR0] || [TR0])[0], BZ = { paradinha: -9, panenka: -9, vaselina: -6, escuadra: -9, colocado: -9, centro: -9 }[TR] || 0; // el balón está en (0, r, BZ)
 const voz = await (await fetch('voz.json')).json();
 await document.fonts.load('800 60px Archivo');
 const R = new T.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true }); R.setPixelRatio(1); R.setSize(W, H, false);
@@ -130,7 +131,7 @@ const G = TR === 'panenka' ? 4 : 5, TC = TR === 'panenka' ? 1.45 : 1.12; // esce
 function pose(t) {
   let i = SH.length - 1; while (i && t < SH[i].t) i--; const D = SH[i].d, own = t - SH[i].t, k = Math.min(1, own / D), L = t - SH[Math.min(i, G)].t;
   face.visible = dot.visible = air.visible = boot.visible = stay.visible = guia.visible = false; rods.forEach(x => x.visible = false); setNet(0); let u = 0, spin = 0, show = 0, look = V3(0, 1, -12); cam.fov = 42; window.CUT = 0;
-  const falta = TR === 'sinrosca' || TR === 'rasa' || TR === 'trivela' || TR === 'palocorto', O = V3(0, 0, BZ), at0 = (x, y, z) => V3(x, y, z).add(O), wv = Math.sin(L * 9);
+  const falta = TR === 'sinrosca' || TR === 'rasa' || TR === 'trivela' || TR === 'palocorto' || TR0 === 'ceni', O = V3(0, 0, BZ), at0 = (x, y, z) => V3(x, y, z).add(O), wv = Math.sin(L * 9);
   gk.position.set(0, .12, -19.2); gk.rotation.set(0, 0, 0); wall.forEach(p => { p.visible = falta; p.position.y = .12; });
   const tirarse = (a, d) => { gk.position.x = d * 1.55 * a; gk.position.y = .12 + .25 * Math.sin(Math.PI * Math.min(1, a)); gk.rotation.z = -d * 1.25 * a; };
   const saltar = (a, b, h = .85) => wall.forEach((p, j) => p.position.y = .12 + h * Math.sin(Math.PI * sm(a + j * .02, b + j * .02, L)));
